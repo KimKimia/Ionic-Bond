@@ -107,3 +107,20 @@ The owner's sign-up attempt returned "You're not eligible for an Azure free acco
 - **Not signed up for pay-as-you-go.** That route bills the card. S0 is required for publishing rights; it would cost only cents, but it is still a real charge and needs the owner's explicit approval.
 - Do not create extra accounts to get round eligibility (the offer is limited to one per new customer). The owner may ask Microsoft support why, if they wish.
 - Recommended next step: the **own-voice Scene 1 test** (US$0, full rights, native Malaysian pronunciation). Paid fallbacks, only with explicit approval: Azure pay-as-you-go S0 (cents) or ElevenLabs Starter (about US$6 for one month).
+
+---
+
+## UPDATE 6: Own-voice Scene 1 test (2026-12-04)
+
+- Take 1 (iPhone Voice Memos, Bluetooth on): voice not captured. Fixed by switching Bluetooth off.
+- Take 2 file: 52 s, 48 kHz, 3 complete takes. Raw speech about −26 LUFS. Steady fan/aircon hum (about 94 Hz with harmonics at 188 and 375 Hz) plus broadband hiss at about −48 dBFS.
+- Clean-up chain (all free, no new installs):
+  1. High-pass filter at 70 Hz.
+  2. Spectral-gating denoise with the noise profile taken from the first 1.5 s (`tools/audio/denoise.py`, 20 dB reduction).
+  3. Narrow notches on the hum frequencies.
+  4. Gentle compression and a small presence boost.
+  5. Two-pass loudness normalisation to −16 LUFS, true peak −1.5 dBTP.
+- Result: background reduced from about 21 dB below the voice to about 35 dB below it.
+- Pace: 14.2–15.4 s of speech per take, against the 16 s scene target and the 15.4 s estimate. The full narration should fit the 163 s plan.
+- Pitch variation is about 10 semitones (5–95 %) in every take, a lively, expressive delivery.
+- Raw and processed recordings are **not** stored in the public repository until the owner decides.
