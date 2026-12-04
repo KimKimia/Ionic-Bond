@@ -1,6 +1,6 @@
 {
  "note": "Timing of the owner's recorded narration (audio itself is private and not in this repo). Line times are seconds from the start of each scene's narration clip.",
- "status": "proposed (scene-length rebalance awaiting approval)",
+ "status": "approved 2026-12-04 (owner may re-record lines later)",
  "scenes": [
   {
    "id": 1,

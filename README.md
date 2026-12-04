@@ -5,7 +5,7 @@
 Process shown: Atom → Electron transfer → Ion formation → Electrostatic attraction → Ionic lattice (NaCl).
 
 ## Status
-Stage 3 – narration script v1 drafted (awaiting review). Stages 1–2 approved.
+Stages 1–3 approved (script v1.1, narration recorded in the owner's own voice – audio kept private). Next: Stage 4 storyboard.
 
 ## Folders
 | Folder | Contents |

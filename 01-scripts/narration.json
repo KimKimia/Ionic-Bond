@@ -1,6 +1,6 @@
 {
   "title": "Ikatan Ion: Dari Atom ke Kisi Ionik",
-  "version": "v1",
+  "version": "v1.1",
   "language": "ms-MY",
   "notes": "Single source of truth for narration, subtitles and timing. 'spoken' is what the AI voice reads (numbers as words); 'bm' and 'en' are the subtitle lines.",
   "scenes": [
@@ -48,7 +48,7 @@
       "id": 2,
       "titleBM": "Kenali atom",
       "titleEN": "Meet the atoms",
-      "targetSeconds": 25,
+      "targetSeconds": 27,
       "lines": [
         {
           "id": "2.1",
@@ -90,7 +90,7 @@
       "id": 3,
       "titleBM": "Pemindahan elektron",
       "titleEN": "Electron transfer",
-      "targetSeconds": 30,
+      "targetSeconds": 27,
       "lines": [
         {
           "id": "3.1",
@@ -134,7 +134,7 @@
       "id": 4,
       "titleBM": "Pembentukan ion",
       "titleEN": "Formation of ions",
-      "targetSeconds": 30,
+      "targetSeconds": 34,
       "lines": [
         {
           "id": "4.1",
@@ -177,7 +177,7 @@
       "id": 5,
       "titleBM": "Tarikan elektrostatik",
       "titleEN": "Electrostatic attraction",
-      "targetSeconds": 18,
+      "targetSeconds": 17,
       "lines": [
         {
           "id": "5.1",
@@ -209,7 +209,7 @@
       "id": 6,
       "titleBM": "Kisi ionik",
       "titleEN": "Ionic lattice",
-      "targetSeconds": 26,
+      "targetSeconds": 25,
       "lines": [
         {
           "id": "6.1",
@@ -268,14 +268,15 @@
         "Atom → Pemindahan elektron → Ion → Tarikan elektrostatik → Kisi ionik",
         "(Atom → Electron transfer → Ion → Electrostatic attraction → Ionic lattice)"
       ],
-      "visual": "Five mini-panels light up left to right using the same visuals as the scenes; KANTA zooms back out to the salt crystals on line 7.4. End card (about 3 s, no narration): title, credits and the AI-voice disclosure.",
-      "science": "Complete chain required by the brief. Line 7.4 answers the opening question (new substance, new properties)."
+      "visual": "Five mini-panels light up left to right using the same visuals as the scenes; KANTA zooms back out to the salt crystals on line 7.2. End card (about 3 s, no narration): title and subject line (no voice credit).",
+      "science": "Complete chain required by the brief. Line 7.2 answers the opening question (new substance, new properties)."
     }
   ],
   "endCard": {
     "seconds": 3,
-    "bm": "Suara latar dijana AI (Microsoft Azure AI Speech)",
-    "en": "AI-generated voiceover (Microsoft Azure AI Speech)"
+    "bm": "Kimia Tingkatan 4 KSSM · Ikatan Ion",
+    "en": "Form 4 KSSM Chemistry · Ionic Bonding",
+    "note": "No voice credit (owner's choice, 2026-12-04). Narration recorded by the owner; no AI voice is used."
   },
   "pronunciation": [
     [

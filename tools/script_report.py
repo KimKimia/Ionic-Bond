@@ -47,7 +47,7 @@ for sc in data["scenes"]:
             f"**Visual:** {sc['visual']}", "", f"**Semakan sains / Science check:** {sc['science']}", ""]
     diffs = [l for l in sc["lines"] if l["spoken"] != l["bm"]]
     if diffs:
-        out.append("**Sebutan suara (AI reads):** " + " · ".join(f"{l['id']}: “{l['spoken']}”" for l in diffs))
+        out.append("**Sebutan (spoken as):** " + " · ".join(f"{l['id']}: “{l['spoken']}”" for l in diffs))
         out.append("")
 ec = data["endCard"]; total_t += ec["seconds"]
 summary.append(f"| Kad akhir (End card) | {ec['seconds']} s | – | – |")
