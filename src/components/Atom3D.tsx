@@ -26,10 +26,11 @@ export const shellRadius = (s: Species, shell: number) =>
   ((shell + 1) / s.shells.length) * s.displayScale * WORLD_UNIT;
 
 // Positions of every electron (used by scenes to animate a specific electron).
-export const electronPlacements = (s: Species): ElectronPlacement[] => {
+// sizeMul scales shell radii only (used for the atom -> ion size morph); nucleus and electrons keep their size.
+export const electronPlacements = (s: Species, sizeMul = 1): ElectronPlacement[] => {
   const out: ElectronPlacement[] = [];
   s.shells.forEach((layout, shell) => {
-    const r = shellRadius(s, shell);
+    const r = shellRadius(s, shell) * sizeMul;
     (Object.keys(layout) as Slot[]).forEach((slot) => {
       const list = layout[slot] ?? [];
       const spread = 0.17 / r; // constant gap between the two electrons of a pair
@@ -78,7 +79,8 @@ export const Electron3D: React.FC<{
   transferred?: boolean;
   scale?: number;
   pulse?: number;
-}> = ({ position, transferred = false, scale = 1, pulse = 0 }) => (
+  glow?: number;
+}> = ({ position, transferred = false, scale = 1, pulse = 0, glow = 0 }) => (
   <group position={position} scale={scale}>
     <mesh>
       <sphereGeometry args={[ELECTRON_RADIUS, 32, 32]} />
@@ -90,6 +92,7 @@ export const Electron3D: React.FC<{
       />
     </mesh>
     <Glow color={COLOURS.electron} size={0.7 + pulse * 0.1} opacity={0.6} />
+    {glow > 0.001 ? <Glow color={COLOURS.electron} size={0.9 + glow * 1.0} opacity={0.7 * Math.min(1, glow)} /> : null}
     {transferred ? (
       <>
         <mesh>
@@ -112,6 +115,15 @@ export type Atom3DProps = {
   hideElectron?: (p: ElectronPlacement) => boolean; // scenes animate some electrons separately
   appear?: number; // 0..1 overall fade/scale-in
   pulse?: number;
+  // ---- animation controls used by the scenes ----
+  sizeMul?: number; // scales shells + boundary only (nucleus/electrons unchanged)
+  boundaryR?: number; // override of the boundary sphere radius (atom -> ion morph)
+  shellOpacity?: number[]; // per-shell ring opacity factor 0..1
+  shellGlow?: number[]; // per-shell extra brightness 0..1 (e.g. when the arrangement is spoken)
+  electronAppear?: (p: ElectronPlacement, i: number) => number; // per-electron 0..1 (scale-in)
+  electronGlow?: (p: ElectronPlacement, i: number) => number; // per-electron highlight 0..1
+  badgeOpacity?: number;
+  nucleusGlow?: number;
 };
 
 export const Atom3D: React.FC<Atom3DProps> = ({
@@ -124,11 +136,20 @@ export const Atom3D: React.FC<Atom3DProps> = ({
   hideElectron,
   appear = 1,
   pulse = 0,
+  sizeMul = 1,
+  boundaryR,
+  shellOpacity,
+  shellGlow,
+  electronAppear,
+  electronGlow,
+  badgeOpacity = 1,
+  nucleusGlow = 0,
 }) => {
   const element = species.id.startsWith("Na") ? "Na" : "Cl";
   const colour = element === "Na" ? COLOURS.sodium : COLOURS.chlorine;
-  const R = species.displayScale * WORLD_UNIT;
-  const placements = electronPlacements(species);
+  const R = species.displayScale * WORLD_UNIT * sizeMul;
+  const BR = boundaryR ?? R + 0.32;
+  const placements = electronPlacements(species, sizeMul);
 
   return (
     <group position={position} scale={appear}>
@@ -145,32 +166,43 @@ export const Atom3D: React.FC<Atom3DProps> = ({
         />
       </mesh>
       <Glow color={colour} size={NUCLEUS_RADIUS[element] * 3.6} opacity={0.4} />
+      {nucleusGlow > 0.001 ? <Glow color="#ffffff" size={NUCLEUS_RADIUS[element] * (4 + 3 * nucleusGlow)} opacity={0.55 * Math.min(1, nucleusGlow)} /> : null}
       <TextSprite text={element} size={1.0} position={[0, 0, NUCLEUS_RADIUS[element] + 0.05]} />
 
       {showShells
-        ? species.shells.map((_, i) => (
-            <mesh key={i}>
-              <torusGeometry args={[shellRadius(species, i), 0.018, 16, 220]} />
-              <meshBasicMaterial color={COLOURS.shell} transparent opacity={0.55} />
-            </mesh>
-          ))
+        ? species.shells.map((_, i) => {
+            const so = shellOpacity?.[i] ?? 1;
+            const sg = shellGlow?.[i] ?? 0;
+            if (so <= 0.001) return null;
+            return (
+              <mesh key={i}>
+                <torusGeometry args={[shellRadius(species, i) * sizeMul, 0.018 + 0.03 * sg, 16, 220]} />
+                <meshBasicMaterial color={sg > 0.01 ? "#d6ecff" : COLOURS.shell} transparent opacity={Math.min(1, (0.55 + 0.45 * sg) * so)} />
+              </mesh>
+            );
+          })
         : null}
 
-      {placements.map((p, i) =>
-        hideElectron?.(p) ? null : (
+      {placements.map((p, i) => {
+        if (hideElectron?.(p)) return null;
+        const a = electronAppear ? electronAppear(p, i) : 1;
+        if (a <= 0.001) return null;
+        return (
           <Electron3D
             key={i}
             position={p.position}
             pulse={pulse}
+            scale={a}
+            glow={electronGlow ? electronGlow(p, i) : 0}
             transferred={markTransferred && species.id === "Cl-" && p.origin === "Na"}
           />
-        ),
-      )}
+        );
+      })}
 
       {/* Relative size: soft translucent boundary */}
       {showBoundary ? (
         <mesh>
-          <sphereGeometry args={[R + 0.32, 64, 64]} />
+          <sphereGeometry args={[BR, 64, 64]} />
           <meshPhysicalMaterial
             color={colour}
             transparent
@@ -183,12 +215,13 @@ export const Atom3D: React.FC<Atom3DProps> = ({
         </mesh>
       ) : null}
 
-      {showChargeBadge && species.charge !== 0 ? (
+      {showChargeBadge && species.charge !== 0 && badgeOpacity > 0.001 ? (
         <TextSprite
           text={species.charge > 0 ? "+" : "−"}
           color={species.charge > 0 ? COLOURS.positive : COLOURS.negative}
           size={1.6}
-          position={[R * 0.82, R * 0.82, 0.2]}
+          position={[BR * 0.75, BR * 0.75, 0.2]}
+          opacity={badgeOpacity}
         />
       ) : null}
     </group>

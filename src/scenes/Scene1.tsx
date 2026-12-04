@@ -10,6 +10,7 @@ import { Chem } from "../Chem";
 import { fontFamily } from "../fonts";
 import { COLOURS } from "../science/constants";
 import { Subtitles, sceneCues, NARRATION_OFFSET } from "../components/Subtitles";
+import type { SceneProps } from "./common";
 
 export const SCENE1_SECONDS = 16;
 const ease = Easing.bezier(0.45, 0, 0.25, 1);
@@ -100,7 +101,7 @@ const Warp: React.FC<{ t: number; W: number; H: number }> = ({ t, W, H }) => {
   );
 };
 
-export const Scene1: React.FC = () => {
+export const Scene1: React.FC<SceneProps> = ({ music = true, subs = true, audio = true }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const t = frame / fps;
@@ -234,37 +235,41 @@ export const Scene1: React.FC = () => {
         <div style={{ fontSize: 28, color: COLOURS.label, textShadow: "0 0 12px #000" }}>(Zooming into the particle world)</div>
       </Label>
 
-      <Subtitles cues={sceneCues(1)} />
+      {subs ? <Subtitles cues={sceneCues(1)} /> : null}
 
-      {/* audio: narration (owner's own voice, private), SFX and music (original, generated in code) */}
-      <Sequence from={Math.round(NARRATION_OFFSET * fps)}>
-        <Audio src={staticFile("audio/voice/scene1.wav")} />
-      </Sequence>
-      <Audio src={staticFile("audio/music/bed.ogg")} volume={(f) => interpolate(f, [0, 15, 13.9 * fps, 14.5 * fps], [0, 1, 1, 0.75], { extrapolateRight: "clamp" })} />
-      <Sequence from={Math.round(3.5 * fps)}>
-        <Audio src={staticFile("audio/sfx/whoosh.wav")} volume={0.22} />
-      </Sequence>
-      <Sequence from={Math.round(7.2 * fps)}>
-        <Audio src={staticFile("audio/sfx/whoosh.wav")} volume={0.22} />
-      </Sequence>
-      <Sequence from={Math.round(7.95 * fps)}>
-        <Audio src={staticFile("audio/sfx/fwoomp.wav")} volume={0.35} />
-      </Sequence>
-      <Sequence from={Math.round(9.2 * fps)}>
-        <Audio src={staticFile("audio/sfx/sparkle.wav")} volume={0.14} />
-      </Sequence>
-      <Sequence from={Math.round(11.95 * fps)}>
-        <Audio src={staticFile("audio/sfx/whoosh.wav")} volume={0.18} />
-      </Sequence>
-      <Sequence from={Math.round(12.7 * fps)}>
-        <Audio src={staticFile("audio/sfx/blip.wav")} volume={0.18} />
-      </Sequence>
-      <Sequence from={Math.round(13.0 * fps)}>
-        <Audio src={staticFile("audio/sfx/pop.wav")} volume={0.2} />
-      </Sequence>
-      <Sequence from={Math.round(14.0 * fps)}>
-        <Audio src={staticFile("audio/sfx/rise.wav")} volume={0.28} />
-      </Sequence>
+      {audio ? (
+        <>
+          {/* audio: narration (owner's own voice, private), SFX and music (original, generated in code) */}
+          <Sequence from={Math.round(NARRATION_OFFSET * fps)}>
+            <Audio src={staticFile("audio/voice/scene1.wav")} />
+          </Sequence>
+          {music ? <Audio src={staticFile("audio/music/bed.ogg")} volume={(f) => interpolate(f, [0, 15, 13.9 * fps, 14.5 * fps], [0, 1, 1, 0.75], { extrapolateRight: "clamp" })} /> : null}
+          <Sequence from={Math.round(3.5 * fps)}>
+            <Audio src={staticFile("audio/sfx/whoosh.wav")} volume={0.22} />
+          </Sequence>
+          <Sequence from={Math.round(7.2 * fps)}>
+            <Audio src={staticFile("audio/sfx/whoosh.wav")} volume={0.22} />
+          </Sequence>
+          <Sequence from={Math.round(7.95 * fps)}>
+            <Audio src={staticFile("audio/sfx/fwoomp.wav")} volume={0.35} />
+          </Sequence>
+          <Sequence from={Math.round(9.2 * fps)}>
+            <Audio src={staticFile("audio/sfx/sparkle.wav")} volume={0.14} />
+          </Sequence>
+          <Sequence from={Math.round(11.95 * fps)}>
+            <Audio src={staticFile("audio/sfx/whoosh.wav")} volume={0.18} />
+          </Sequence>
+          <Sequence from={Math.round(12.7 * fps)}>
+            <Audio src={staticFile("audio/sfx/blip.wav")} volume={0.18} />
+          </Sequence>
+          <Sequence from={Math.round(13.0 * fps)}>
+            <Audio src={staticFile("audio/sfx/pop.wav")} volume={0.2} />
+          </Sequence>
+          <Sequence from={Math.round(14.0 * fps)}>
+            <Audio src={staticFile("audio/sfx/rise.wav")} volume={0.28} />
+          </Sequence>
+        </>
+      ) : null}
     </AbsoluteFill>
   );
 };

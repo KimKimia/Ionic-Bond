@@ -6,6 +6,13 @@ import { MascotConcepts } from "./reference/MascotConcepts";
 import { Keyframe } from "./storyboard/Keyframe";
 import { Board } from "./storyboard/Board";
 import { Scene1, SCENE1_SECONDS } from "./scenes/Scene1";
+import { Scene2, SCENE2_SECONDS } from "./scenes/Scene2";
+import { Scene3, SCENE3_SECONDS } from "./scenes/Scene3";
+import { Scene4, SCENE4_SECONDS } from "./scenes/Scene4";
+import { Scene5, SCENE5_SECONDS } from "./scenes/Scene5";
+import { Scene6, SCENE6_SECONDS } from "./scenes/Scene6";
+import { Scene7, SCENE7_SECONDS, EndCard, END_SECONDS } from "./scenes/Scene7";
+import { Full, FULL_SECONDS } from "./scenes/Full";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -18,6 +25,14 @@ export const RemotionRoot: React.FC = () => {
       <Still id="MascotConcepts" component={MascotConcepts} width={1920} height={1080} />
       {/* Scene production */}
       <Composition id="Scene1" component={Scene1} durationInFrames={SCENE1_SECONDS * 30} fps={30} width={1920} height={1080} />
+      <Composition id="Scene2" component={Scene2} durationInFrames={SCENE2_SECONDS * 30} fps={30} width={1920} height={1080} />
+      <Composition id="Scene3" component={Scene3} durationInFrames={SCENE3_SECONDS * 30} fps={30} width={1920} height={1080} />
+      <Composition id="Scene4" component={Scene4} durationInFrames={SCENE4_SECONDS * 30} fps={30} width={1920} height={1080} />
+      <Composition id="Scene5" component={Scene5} durationInFrames={SCENE5_SECONDS * 30} fps={30} width={1920} height={1080} />
+      <Composition id="Scene6" component={Scene6} durationInFrames={SCENE6_SECONDS * 30} fps={30} width={1920} height={1080} />
+      <Composition id="Scene7" component={Scene7} durationInFrames={SCENE7_SECONDS * 30} fps={30} width={1920} height={1080} />
+      <Composition id="EndCard" component={EndCard} durationInFrames={END_SECONDS * 30} fps={30} width={1920} height={1080} />
+      <Composition id="Full" component={Full} durationInFrames={FULL_SECONDS * 30} fps={30} width={1920} height={1080} />
       {/* Stage 4 storyboard */}
       <Still id="KF16" component={Keyframe} width={1920} height={1080} defaultProps={{ id: "2A", guides: true }} />
       <Still id="KF9" component={Keyframe} width={1080} height={1920} defaultProps={{ id: "2A", guides: true }} />

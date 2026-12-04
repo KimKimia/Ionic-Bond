@@ -17,6 +17,7 @@ export type Lattice3DProps = {
   dimOthers?: number; // when highlighting: opacity of ions that are not the centre or its 6 neighbours
   ionScale?: number; // 1 = expanded view default
   appear?: (i: number, j: number, k: number) => number; // per-ion 0..1, for build-up animations
+  highlight?: number; // 0..1 animated version of highlightCentre (overrides it when given)
 };
 
 export const Lattice3D: React.FC<Lattice3DProps> = ({
@@ -27,7 +28,10 @@ export const Lattice3D: React.FC<Lattice3DProps> = ({
   dimOthers = 0.06,
   ionScale = 1,
   appear,
+  highlight,
 }) => {
+  const hl = highlight ?? (highlightCentre ? 1 : 0);
+  highlightCentre = hl > 0.001;
   const half = (n - 1) / 2;
   const rCl = spacing * 0.36 * ionScale;
   const rNa = rCl * LATTICE.ionRadiusRatio;
@@ -45,8 +49,13 @@ export const Lattice3D: React.FC<Lattice3DProps> = ({
         const isCentre = i === centre[0] && j === centre[1] && k === centre[2];
         const isNeighbour =
           Math.abs(i - centre[0]) + Math.abs(j - centre[1]) + Math.abs(k - centre[2]) === 1;
+        const base = outer ? outerFade : 1;
         const opacity =
-          highlightCentre && !isCentre && !isNeighbour ? dimOthers : outer && !(highlightCentre && isNeighbour) ? outerFade : 1;
+          highlightCentre && !isCentre && !isNeighbour
+            ? base + (dimOthers - base) * hl
+            : highlightCentre && isNeighbour
+              ? base + (1 - base) * hl
+              : base;
         const colour = isNa ? COLOURS.sodium : COLOURS.chlorine;
         ions.push(
           <group key={`${i}-${j}-${k}`} position={[(i - half) * spacing, (j - half) * spacing, (k - half) * spacing]} scale={a}>
@@ -55,7 +64,7 @@ export const Lattice3D: React.FC<Lattice3DProps> = ({
               <meshPhysicalMaterial
                 color={colour}
                 emissive={colour}
-                emissiveIntensity={isCentre && highlightCentre ? 0.6 : 0.22}
+                emissiveIntensity={isCentre && highlightCentre ? 0.22 + 0.38 * hl : 0.22}
                 roughness={0.3}
                 clearcoat={0.8}
                 transparent={opacity < 1}
@@ -63,7 +72,7 @@ export const Lattice3D: React.FC<Lattice3DProps> = ({
                 depthWrite={opacity >= 1}
               />
             </mesh>
-            {isCentre && highlightCentre ? <Glow color={colour} size={rCl * 4} opacity={0.5} /> : null}
+            {isCentre && highlightCentre ? <Glow color={colour} size={rCl * 4} opacity={0.5 * hl} /> : null}
           </group>,
         );
       }
@@ -77,6 +86,7 @@ export const Lattice3D: React.FC<Lattice3DProps> = ({
     dirs.forEach((d, di) => {
       for (let s = 1; s <= 5; s++) {
         const t = s / 6;
+        if (t > hl * 1.2) continue; // dots grow outwards from the centre ion
         dots.push(
           <mesh key={`${di}-${s}`} position={[d[0] * spacing * t, d[1] * spacing * t, d[2] * spacing * t]}>
             <sphereGeometry args={[0.035, 12, 12]} />
