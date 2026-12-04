@@ -85,3 +85,16 @@ Owner's situation: no ads or sponsorship now, but the work **may be commercialis
 **Recommendation:** if commercial use is a real possibility, avoid any free plan that is non-commercial. Choose **Azure S0 on free credit** (zero cost), or **one month of ElevenLabs Starter** (about US$6, only with explicit approval) if the more expressive voice matters more.
 
 Sources: ElevenLabs "Can I publish the content I generate on the platform?" and "What happens to my content after my subscription ends?" (help centre, checked 2026-12-04).
+
+---
+
+## UPDATE 4: Google Flow (Veo) audio (2026-12-04)
+
+Owner asked whether Google Flow's AI sound could be used. **Not recommended for the narration.**
+- Flow makes **short video clips (about 8 s) with sound**. It is not a narration tool: the voice is generated per clip, so one consistent narrator across about 2.5 minutes is not guaranteed, and exact wording and timing cannot be controlled.
+- Malay pronunciation of the science terms is unproven. AI video models can garble words (see reference video 2).
+- Free tier: 50 credits a day, roughly 5 "Lite" clips. About 20 clips plus retakes would take several days, and free users can be blocked at peak times.
+- Rights: Google says it does not claim ownership of generated content, but free-tier commercial terms were not confirmed. Outputs carry an invisible SynthID watermark, and a visible watermark may be added.
+- Possible minor use: ambience or sound effects only, if ever needed. The current plan is procedurally generated SFX.
+
+Sources: Google Flow help (support.google.com/flow/answer/16353333), Flow FAQ (labs.google/fx/tools/flow/faq), third-party pricing summaries (checked 2026-12-04).
