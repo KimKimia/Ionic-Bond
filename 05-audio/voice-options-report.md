@@ -98,3 +98,12 @@ Owner asked whether Google Flow's AI sound could be used. **Not recommended for 
 - Possible minor use: ambience or sound effects only, if ever needed. The current plan is procedurally generated SFX.
 
 Sources: Google Flow help (support.google.com/flow/answer/16353333), Flow FAQ (labs.google/fx/tools/flow/faq), third-party pricing summaries (checked 2026-12-04).
+
+---
+
+## UPDATE 5: Azure free account not available (2026-12-04)
+
+The owner's sign-up attempt returned "You're not eligible for an Azure free account" and offered pay-as-you-go instead.
+- **Not signed up for pay-as-you-go.** That route bills the card. S0 is required for publishing rights; it would cost only cents, but it is still a real charge and needs the owner's explicit approval.
+- Do not create extra accounts to get round eligibility (the offer is limited to one per new customer). The owner may ask Microsoft support why, if they wish.
+- Recommended next step: the **own-voice Scene 1 test** (US$0, full rights, native Malaysian pronunciation). Paid fallbacks, only with explicit approval: Azure pay-as-you-go S0 (cents) or ElevenLabs Starter (about US$6 for one month).
