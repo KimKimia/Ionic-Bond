@@ -66,7 +66,7 @@ export const SaltCrystals: React.FC<{ scale?: number }> = ({ scale = 1 }) => (
 );
 
 // Sealed reaction vessel with a stylised yellow flash (sodium burns with a yellow-orange flame).
-export const ReactionVessel: React.FC<{ flash?: number }> = ({ flash = 1 }) => (
+export const ReactionVessel: React.FC<{ flash?: number; crystals?: number; gas?: number }> = ({ flash = 1, crystals = 1, gas = 1 }) => (
   <group>
     <mesh>
       <cylinderGeometry args={[1.6, 1.6, 3.2, 64, 1, true]} />
@@ -78,15 +78,19 @@ export const ReactionVessel: React.FC<{ flash?: number }> = ({ flash = 1 }) => (
     </mesh>
     <mesh position={[0, -0.2, 0]}>
       <sphereGeometry args={[1.25, 48, 48]} />
-      <meshStandardMaterial color="#c9e95b" transparent opacity={0.25} depthWrite={false} />
+      <meshStandardMaterial color="#c9e95b" transparent opacity={0.25 * gas} depthWrite={false} />
     </mesh>
-    <group position={[0, -0.6, 0]}>
-      <Glow color="#ffd34d" size={3.6 * flash} opacity={0.9} />
-      <Glow color="#ff9a3c" size={2.0 * flash} opacity={0.9} />
-    </group>
-    <group position={[0, -1.35, 0]}>
-      <SaltCrystals scale={0.45} />
-    </group>
+    {flash > 0.001 ? (
+      <group position={[0, -0.6, 0]}>
+        <Glow color="#ffd34d" size={3.6 * flash} opacity={0.9 * Math.min(1, flash)} />
+        <Glow color="#ff9a3c" size={2.0 * flash} opacity={0.9 * Math.min(1, flash)} />
+      </group>
+    ) : null}
+    {crystals > 0.001 ? (
+      <group position={[0, -1.35, 0]}>
+        <SaltCrystals scale={0.45 * crystals} />
+      </group>
+    ) : null}
   </group>
 );
 

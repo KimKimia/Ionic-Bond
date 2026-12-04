@@ -10,7 +10,7 @@ import { COLOURS } from "../science/constants";
 
 // Option A - "KANTA": a small floating magnifier robot. Its glass lens "zooms" from the
 // everyday world (table salt) into the particle world. It observes; it never pushes electrons.
-export const Kanta: React.FC<{ blink?: number; tilt?: number }> = ({ blink = 1, tilt = 0 }) => (
+export const Kanta: React.FC<{ blink?: number; tilt?: number; face?: number }> = ({ blink = 1, tilt = 0, face = 1 }) => (
   <group rotation={[0, tilt, 0]}>
     {/* rim */}
     <mesh>
@@ -25,14 +25,14 @@ export const Kanta: React.FC<{ blink?: number; tilt?: number }> = ({ blink = 1, 
     {/* eyes (light panels behind the glass) */}
     {[-0.32, 0.32].map((x) => (
       <group key={x} position={[x, 0.12, 0.06]}>
-        <mesh scale={[1, blink, 1]}>
+        <mesh scale={[face, Math.max(0.001, blink * face), face]}>
           <capsuleGeometry args={[0.1, 0.18, 8, 16]} />
           <meshStandardMaterial color="#ffffff" emissive={COLOURS.electron} emissiveIntensity={1.4} />
         </mesh>
       </group>
     ))}
     {/* smile */}
-    <mesh position={[0, -0.22, 0.05]} rotation={[0, 0, Math.PI]}>
+    <mesh position={[0, -0.22, 0.05]} rotation={[0, 0, Math.PI]} scale={Math.max(0.001, face)}>
       <torusGeometry args={[0.2, 0.035, 12, 32, Math.PI]} />
       <meshStandardMaterial color="#ffffff" emissive={COLOURS.electron} emissiveIntensity={1.2} />
     </mesh>
