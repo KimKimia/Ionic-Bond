@@ -5,3 +5,7 @@ out/
 07-renders/final/
 *.log
 .DS_Store
+# Owner's own voice recordings: kept PRIVATE (never committed). Raw files live in the owner's Google Drive.
+public/audio/voice/
+05-audio/voice-private/
+*.m4a

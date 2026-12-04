@@ -1,0 +1,110 @@
+# Own-voice recording sheet: Scenes 2–7
+
+Generated from `01-scripts/narration.json` and `05-audio/delivery-cues.json` by `tools/recording_sheet.py`. Do not edit by hand.
+
+Scene 1 is already recorded (test, Take 1 chosen).
+
+**Marks:** **bold** = a little extra stress · … = short pause.
+
+## Scene 2: Kenali atom (Meet the atoms), about 25 s
+
+File name: **scene2**
+
+**2.1** Inilah **atom natrium:** … sebelas proton, sebelas elektron, … susunan **dua, lapan, satu.**
+> Introducing a new friend: clear and warm. Slow down on the numbers, with a tiny gap between 'dua, lapan, satu'.
+
+**2.2** Petala terluarnya ada **satu elektron valens.**
+> Point it out: stress 'satu elektron valens'.
+
+**2.3** **Atom klorin** pula: … tujuh belas proton, tujuh belas elektron, … susunan **dua, lapan, tujuh,** … dengan **tujuh elektron valens.**
+> Same pattern as natrium, so students hear the comparison. Stress 'tujuh elektron valens'.
+
+**2.4** Gelang ni **cuma model** petala, ya!
+> A friendly aside: lighter and quicker, with a smile.
+
+## Scene 3: Pemindahan elektron (Electron transfer), about 30 s
+
+File name: **scene3**
+
+**3.1** Sekarang, … **perhatikan** elektron valens natrium ni.
+> Lower your voice a little: 'watch closely'. Builds suspense.
+
+**3.2** Ia **dipindahkan** kepada atom klorin.
+> Steady and slow, as if following the electron moving. Stress 'dipindahkan'.
+
+**3.3** Inilah **pemindahan elektron:** … **dipindahkan,** … **bukan dikongsi.**
+> The key idea: firm and clear. Contrast 'dipindahkan' with 'bukan dikongsi'.
+
+**3.4** Penanda emas cuma bantu kita ikut elektron yang sama, … sebab **semua elektron serupa.**
+> Calm explanation, like a helpful side note.
+
+**3.5** Dalam rajah ini, … **pangkah** ialah elektron natrium, … **titik** ialah elektron klorin.
+> Teacher pointing at the board: clear, with a pause after 'natrium'.
+
+## Scene 4: Pembentukan ion (Formation of ions), about 30 s
+
+File name: **scene4**
+
+**4.1** Natrium kini ada sebelas proton tetapi **sepuluh elektron:** … **ion natrium,** bercas **positif satu,** … susunan dua, lapan.
+> A reveal: stress 'sepuluh' and 'ion natrium'. Keep moving; this scene is tight on time.
+
+**4.2** Klorin ada tujuh belas proton dan **lapan belas elektron:** … **ion klorida,** bercas **negatif satu,** … susunan dua, lapan, lapan.
+> The same pattern as 4.1. Stress 'lapan belas' and 'ion klorida'.
+
+**4.3** **Bilangan proton tak berubah.** … Ion natrium **mengecil,** … ion klorida **membesar.**
+> First sentence firm (important science). Then playful: say 'mengecil' a bit smaller and softer, 'membesar' bigger.
+
+**4.4** Kedua-duanya kini ada **susunan elektron oktet yang stabil.**
+> Satisfied and settled, like solving a puzzle.
+
+## Scene 5: Tarikan elektrostatik (Electrostatic attraction), about 18 s
+
+File name: **scene5**
+
+**5.1** Ion positif dan ion negatif **saling menarik!**
+> Energetic, like magnets snapping together.
+
+**5.2** Daya tarikan yang kuat antara ion bercas berlawanan ini ialah … **tarikan elektrostatik,** … iaitu **ikatan ion.**
+> An important definition: slow down. A short pause before each key term, and stress both.
+
+**5.3** Tarikan ini berlaku **ke semua arah.**
+> Wide and open, as if spreading your arms.
+
+## Scene 6: Kisi ionik (Ionic lattice), about 26 s
+
+File name: **scene6**
+
+**6.1** Tapi secubit garam bukan ada **satu pasangan ion** je, **tau!**
+> Casual and playful, chatting with students. Smile on 'tau!'.
+
+**6.2** Ada lebih **sejuta trilion** ion, … tersusun berulang-ulang dalam **tiga dimensi.**
+> Sound amazed at 'sejuta trilion'.
+
+**6.3** Setiap ion dikelilingi **enam** ion bercas berlawanan. … **Inilah kisi ionik.**
+> Count it out: stress 'enam'. Then a proud reveal: 'Inilah kisi ionik.'
+
+**6.4** Nisbahnya **satu kepada satu,** … maka formulanya, … **en, … a, … si, … el.**
+> Clear and slow. Read the formula letter by letter in Malay, with a small gap between each letter.
+
+## Scene 7: Imbas kembali (Visual recap), about 15 s
+
+File name: **scene7**
+
+**7.1** Ringkasnya: … **atom,** … **pemindahan elektron,** … **ion,** … **tarikan elektrostatik,** … **kisi ionik.**
+> Steady rhythm, like counting steps: about 1 second per step, matching the recap pictures.
+
+**7.2** Sebatian baharu, sifat baharu. … **Itulah ikatan ion!**
+> Warm, confident ending. Smile: this is the finale!
+
+## Pronunciation reminders
+
+- **natrium**: na-tri-um
+- **klorin**: klo-rin
+- **klorida**: klo-ri-da
+- **elektron valens**: e-lek-tron va-lens
+- **pemindahan elektron**: pe-min-da-han e-lek-tron
+- **tarikan elektrostatik**: ta-ri-kan e-lek-tro-sta-tik
+- **kisi ionik**: ki-si i-o-nik
+- **oktet**: ok-tet
+- **zum**: zum (zoom)
+- **NaCl**: letter by letter in Malay: "en, a, si, el" (approved)

@@ -1,0 +1,27 @@
+{
+  "note": "Reading marks for the owner's own-voice recording. 'say' must contain exactly the approved spoken words from 01-scripts/narration.json; only ** (stress) and … (short pause) are added. Checked by tools/recording_sheet.py.",
+  "lines": {
+    "2.1": {"say": "Inilah **atom natrium:** … sebelas proton, sebelas elektron, … susunan **dua, lapan, satu.**", "how": "Introducing a new friend: clear and warm. Slow down on the numbers, with a tiny gap between 'dua, lapan, satu'."},
+    "2.2": {"say": "Petala terluarnya ada **satu elektron valens.**", "how": "Point it out: stress 'satu elektron valens'."},
+    "2.3": {"say": "**Atom klorin** pula: … tujuh belas proton, tujuh belas elektron, … susunan **dua, lapan, tujuh,** … dengan **tujuh elektron valens.**", "how": "Same pattern as natrium, so students hear the comparison. Stress 'tujuh elektron valens'."},
+    "2.4": {"say": "Gelang ni **cuma model** petala, ya!", "how": "A friendly aside: lighter and quicker, with a smile."},
+    "3.1": {"say": "Sekarang, … **perhatikan** elektron valens natrium ni.", "how": "Lower your voice a little: 'watch closely'. Builds suspense."},
+    "3.2": {"say": "Ia **dipindahkan** kepada atom klorin.", "how": "Steady and slow, as if following the electron moving. Stress 'dipindahkan'."},
+    "3.3": {"say": "Inilah **pemindahan elektron:** … **dipindahkan,** … **bukan dikongsi.**", "how": "The key idea: firm and clear. Contrast 'dipindahkan' with 'bukan dikongsi'."},
+    "3.4": {"say": "Penanda emas cuma bantu kita ikut elektron yang sama, … sebab **semua elektron serupa.**", "how": "Calm explanation, like a helpful side note."},
+    "3.5": {"say": "Dalam rajah ini, … **pangkah** ialah elektron natrium, … **titik** ialah elektron klorin.", "how": "Teacher pointing at the board: clear, with a pause after 'natrium'."},
+    "4.1": {"say": "Natrium kini ada sebelas proton tetapi **sepuluh elektron:** … **ion natrium,** bercas **positif satu,** … susunan dua, lapan.", "how": "A reveal: stress 'sepuluh' and 'ion natrium'. Keep moving; this scene is tight on time."},
+    "4.2": {"say": "Klorin ada tujuh belas proton dan **lapan belas elektron:** … **ion klorida,** bercas **negatif satu,** … susunan dua, lapan, lapan.", "how": "The same pattern as 4.1. Stress 'lapan belas' and 'ion klorida'."},
+    "4.3": {"say": "**Bilangan proton tak berubah.** … Ion natrium **mengecil,** … ion klorida **membesar.**", "how": "First sentence firm (important science). Then playful: say 'mengecil' a bit smaller and softer, 'membesar' bigger."},
+    "4.4": {"say": "Kedua-duanya kini ada **susunan elektron oktet yang stabil.**", "how": "Satisfied and settled, like solving a puzzle."},
+    "5.1": {"say": "Ion positif dan ion negatif **saling menarik!**", "how": "Energetic, like magnets snapping together."},
+    "5.2": {"say": "Daya tarikan yang kuat antara ion bercas berlawanan ini ialah … **tarikan elektrostatik,** … iaitu **ikatan ion.**", "how": "An important definition: slow down. A short pause before each key term, and stress both."},
+    "5.3": {"say": "Tarikan ini berlaku **ke semua arah.**", "how": "Wide and open, as if spreading your arms."},
+    "6.1": {"say": "Tapi secubit garam bukan ada **satu pasangan ion** je, **tau!**", "how": "Casual and playful, chatting with students. Smile on 'tau!'."},
+    "6.2": {"say": "Ada lebih **sejuta trilion** ion, … tersusun berulang-ulang dalam **tiga dimensi.**", "how": "Sound amazed at 'sejuta trilion'."},
+    "6.3": {"say": "Setiap ion dikelilingi **enam** ion bercas berlawanan. … **Inilah kisi ionik.**", "how": "Count it out: stress 'enam'. Then a proud reveal: 'Inilah kisi ionik.'"},
+    "6.4": {"say": "Nisbahnya **satu kepada satu,** … maka formulanya, … **en, … a, … si, … el.**", "how": "Clear and slow. Read the formula letter by letter in Malay, with a small gap between each letter."},
+    "7.1": {"say": "Ringkasnya: … **atom,** … **pemindahan elektron,** … **ion,** … **tarikan elektrostatik,** … **kisi ionik.**", "how": "Steady rhythm, like counting steps: about 1 second per step, matching the recap pictures."},
+    "7.2": {"say": "Sebatian baharu, sifat baharu. … **Itulah ikatan ion!**", "how": "Warm, confident ending. Smile: this is the finale!"}
+  }
+}
