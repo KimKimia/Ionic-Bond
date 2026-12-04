@@ -145,4 +145,4 @@ Suara latar dijana AI (Microsoft Azure AI Speech) / AI-generated voiceover (Micr
 | kisi ionik | ki-si i-o-nik |
 | oktet | ok-tet |
 | zum | zum (zoom) |
-| NaCl | read letter by letter: "en, a, si, el" (decision: or English letters "en-ei-si-el") |
+| NaCl | letter by letter in Malay: "en, a, si, el" (approved) |
