@@ -66,3 +66,22 @@ Checked through web-search summaries of official pages (not read directly from t
 | Verdict | Best candidate if the use counts as **non-commercial** and the title credit is acceptable, or if you approve a small paid month | Not recommended: speech publishing rights unclear; Malaysian accent unproven |
 
 Key question for the teacher: is this project **non-commercial**? (Module not sold; social-media posts not monetised.)
+
+---
+
+## UPDATE 3: Possible future commercial use (2026-12-04)
+
+Owner's situation: no ads or sponsorship now, but the work **may be commercialised later**. The owner is willing to credit any app that requires it.
+
+**Key finding: a credit does not replace a commercial licence.** What decides the rights is the plan you were on **when the audio was generated**.
+
+| Route | If commercialised later | Credit needed? | Cost |
+|---|---|---|---|
+| ElevenLabs **Free** | ❌ Never usable commercially, even after upgrading. ElevenLabs: "Content created outside of a paid subscription (before or after) cannot be used commercially and always requires attribution." The narration would have to be **regenerated** on a paid plan. | Yes, "elevenlabs.io" in the title | US$0 |
+| ElevenLabs **Starter**, one month | ✅ Commercial licence for audio generated during the subscription, kept "forever" after cancelling (official help centre). Download all files before cancelling. | No | About US$6 (needs owner's explicit approval) |
+| Azure **S0 on free credit** | ✅ Paid-tier output rights, covered by the free credit | No attribution required, but AI-voice disclosure (already planned on the end card) | US$0 (card needed only for identity check) |
+| MiniMax Free | ❌ App terms say "personal, non-commercial use only" | – | US$0 |
+
+**Recommendation:** if commercial use is a real possibility, avoid any free plan that is non-commercial. Choose **Azure S0 on free credit** (zero cost), or **one month of ElevenLabs Starter** (about US$6, only with explicit approval) if the more expressive voice matters more.
+
+Sources: ElevenLabs "Can I publish the content I generate on the platform?" and "What happens to my content after my subscription ends?" (help centre, checked 2026-12-04).
