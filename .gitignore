@@ -1,0 +1,7 @@
+node_modules/
+out/
+.remotion/
+# Large final renders go to GitHub Releases, not git (100 MB file limit)
+07-renders/final/
+*.log
+.DS_Store

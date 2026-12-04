@@ -1,0 +1,27 @@
+{
+  "name": "ionic-bond-animation",
+  "version": "0.1.0",
+  "private": true,
+  "description": "3D educational animation on ionic bonding (Form 4 KSSM Chemistry, Bahasa Melayu)",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "test-render": "remotion render src/index.ts TestAtom 07-renders/previews/test-atom-1080p.mp4",
+    "still": "remotion still src/index.ts"
+  },
+  "dependencies": {
+    "@react-three/drei": "10.7.9",
+    "@react-three/fiber": "9.8.2",
+    "@remotion/cli": "4.0.548",
+    "@remotion/three": "4.0.548",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.548",
+    "three": "0.187.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/three": "0.187.0",
+    "typescript": "7.0.2"
+  }
+}
