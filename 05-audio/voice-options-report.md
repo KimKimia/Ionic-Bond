@@ -7,7 +7,7 @@ Checked on 2026-12-04. Official pages were read directly where this session coul
 
 | Option | Malay voices | Free? | Card needed? | Publishing / licence | Verdict |
 |---|---|---|---|---|---|
-| **Microsoft Azure AI Speech – Free (F0)** | ms-MY **Yasmin** (female), **Osman** (male) – standard neural | **0.5 million characters / month free** (official pricing page). Our narration ≈ 2,500 characters | **Yes** – card + phone for identity check at sign-up; a temporary ≈ US$1 verification hold may appear | Code of Conduct requires **disclosing** that the voice is synthetic. Output-use rights: a Microsoft Q&A moderator says the Product Terms allow publishing for **paid** tier – **F0 not yet confirmed** (Product Terms page not reachable from here) | **Recommended**, subject to confirming the F0 output terms |
+| Microsoft Azure AI Speech – Free (F0) | ms-MY **Yasmin** (female), **Osman** (male) – standard neural | **0.5 million characters / month free** (official pricing page). Our narration ≈ 2,500 characters | **Yes** – card + phone for identity check at sign-up; a temporary ≈ US$1 verification hold may appear | Code of Conduct requires **disclosing** that the voice is synthetic. Output-use rights: a Microsoft Q&A moderator says the Product Terms allow publishing for **paid** tier – **F0 not yet confirmed** (Product Terms page not reachable from here) | ❌ **Not suitable for publishing**: Product Terms grant output rights to the **paid tier only** (see update below) |
 | Azure "HD" Malay voices (Yasmin / Osman DragonHD) | More natural | **Not in the free tier** (paid preview) | – | – | ❌ (costs money) |
 | Google Cloud Text-to-Speech | ms-MY Standard A–D, WaveNet A–D (older technology; no newer HD Malay voices listed) | 4 million characters / month free | **Yes – billing must be enabled**; Google **automatically charges** above the free amount | Google Cloud terms | ⚠️ Possible, but older voices and auto-charge risk |
 | Google Gemini TTS | Malay listed (preview) | Cloud pricing shows **no free usage** for Gemini TTS | Yes | Older Gemini API terms restricted services aimed at under-18s; unpaid tier data may be used to improve Google products | ❌ |
@@ -24,8 +24,22 @@ Checked on 2026-12-04. Official pages were read directly where this session coul
 - **Disclosure (official Code of Conduct):** customers must *"disclose … the synthetic nature of generated voices"*. We'll add a credit line such as *"Suara latar dijana AI (Microsoft Azure AI Speech)"* at the end of the video and in post captions.
 - **Expressiveness:** the standard Malay voices have **no emotion styles**. Warmth comes from punctuation, pauses, pacing and pitch control (SSML), plus pronunciation fixes for terms if needed.
 
-## Open item before final narration
-Confirm that **Free (F0)** output may be published. This needs the Microsoft Product Terms (microsoft.com/licensing), which this session cannot currently reach. Either I request access to that one site, or you check it with my guidance.
+## UPDATE (2026-12-04, Stage 3): Product Terms checked – recommendation revised
+
+**Microsoft Product Terms (Microsoft Azure → Foundry Tools → Text-to-Speech (TTS) Services), verbatim:**
+> "TTS Service output use rights: For Customers of the paid tier TTS Service only, Customer may use the audio output of prebuilt neural voices generated using the TTS Service, including for commercial purposes."
+> "Customer will not use … Foundry Tools or data from Foundry Tools to create, train, or improve … a similar or competing product or service."
+
+So audio from the **Free (F0)** tier has **no stated right to publish**. F0 is fine for private testing, but not for the final video.
+
+**Zero-cost route that stays within the terms (proposed, needs your explicit approval):**
+- A new Azure free account comes with **US$200 credit for 30 days** and a **spending limit that is ON by default**. Official text: *"The spending limit is equal to the amount of credit"*; *"When your usage results in charges that exhaust your spending limit, the services that you deployed are disabled"*; *"Your credit card or debit card will initially NOT be charged, except for a temporary authorization hold."*
+- Create one **Standard (S0) – paid tier** Speech resource. Its usage is charged **against the US$200 credit**, not your card.
+- Expected usage: about 2,500 characters per full narration. Even 20 full retakes is about 50,000 characters, a tiny fraction of the credit at standard neural-voice rates. (The exact per-character price is not shown on the public page; it appears in the Azure calculator and portal.)
+- **Do all voice generation within the first 30 days, and never "upgrade" or remove the spending limit.** After 30 days the account is simply disabled unless you choose to upgrade.
+- **Caveat (interpretation):** usage on S0 is "paid tier" usage, even though it is paid by trial credit. That is the most natural reading of the terms, but it is my interpretation, not a statement from Microsoft.
+
+**Revised recommendation:** Azure **S0 (paid tier) using the free-account credit and spending limit**, voices **ms-MY Yasmin / Osman** (standard neural, not HD). Out-of-pocket cost: **US$0**. Needs: your approval, account creation by you (card + phone verification) and the AI-voice disclosure in the credits.
 
 ## How the voice samples would be made (after your approval)
 1. You create a free Azure account and one **Free (F0)** Speech resource, following a step-by-step guide I'll write.

@@ -1,0 +1,322 @@
+{
+  "title": "Ikatan Ion: Dari Atom ke Kisi Ionik",
+  "version": "v1",
+  "language": "ms-MY",
+  "notes": "Single source of truth for narration, subtitles and timing. 'spoken' is what the AI voice reads (numbers as words); 'bm' and 'en' are the subtitle lines.",
+  "scenes": [
+    {
+      "id": 1,
+      "titleBM": "Cangkuk pembuka",
+      "titleEN": "Opening hook",
+      "targetSeconds": 16,
+      "lines": [
+        {
+          "id": "1.1",
+          "spoken": "Natrium: logam yang sangat reaktif.",
+          "bm": "Natrium: logam yang sangat reaktif.",
+          "en": "Sodium: a very reactive metal."
+        },
+        {
+          "id": "1.2",
+          "spoken": "Klorin: gas kuning kehijauan yang beracun.",
+          "bm": "Klorin: gas kuning kehijauan yang beracun.",
+          "en": "Chlorine: a toxic, yellow-green gas."
+        },
+        {
+          "id": "1.3",
+          "spoken": "Tapi bila bertindak balas, terhasillah garam yang kita guna setiap hari!",
+          "bm": "Tapi bila bertindak balas, terhasillah garam yang kita guna setiap hari!",
+          "en": "But when they react, they make the salt we use every day!"
+        },
+        {
+          "id": "1.4",
+          "spoken": "Macam mana boleh jadi? Jom, zum masuk!",
+          "bm": "Macam mana boleh jadi? Jom, zum masuk!",
+          "en": "How is that possible? Let's zoom in!"
+        }
+      ],
+      "labels": [
+        "Natrium, Na (Sodium)",
+        "Klorin, Cl₂ (Chlorine)",
+        "Natrium klorida, NaCl (Sodium chloride)",
+        "Demonstrasi makmal sahaja – jangan cuba sendiri (Lab demonstration only – do not try this)"
+      ],
+      "visual": "Shiny cut sodium metal; sealed flask of yellow-green Cl₂ gas (shown as Cl₂ molecules when zooming); a safe, stylised reaction flash in a sealed vessel; white salt crystals form. KANTA appears with a puzzled look on line 1.4 and its lens starts the zoom.",
+      "science": "Starting substances as in textbook p.109 and module p.3. Chlorine is a diatomic gas (Cl₂). Safety label included."
+    },
+    {
+      "id": 2,
+      "titleBM": "Kenali atom",
+      "titleEN": "Meet the atoms",
+      "targetSeconds": 25,
+      "lines": [
+        {
+          "id": "2.1",
+          "spoken": "Inilah atom natrium: sebelas proton, sebelas elektron, susunan dua, lapan, satu.",
+          "bm": "Inilah atom natrium: 11 proton, 11 elektron, susunan 2.8.1.",
+          "en": "This is a sodium atom: 11 protons, 11 electrons, arrangement 2.8.1."
+        },
+        {
+          "id": "2.2",
+          "spoken": "Petala terluarnya ada satu elektron valens.",
+          "bm": "Petala terluarnya ada satu elektron valens.",
+          "en": "Its outermost shell has one valence electron."
+        },
+        {
+          "id": "2.3",
+          "spoken": "Atom klorin pula: tujuh belas proton, tujuh belas elektron, susunan dua, lapan, tujuh, dengan tujuh elektron valens.",
+          "bm": "Atom klorin pula: 17 proton, 17 elektron, susunan 2.8.7, dengan tujuh elektron valens.",
+          "en": "And the chlorine atom: 17 protons, 17 electrons, arrangement 2.8.7, with seven valence electrons."
+        },
+        {
+          "id": "2.4",
+          "spoken": "Gelang ni cuma model petala, ya!",
+          "bm": "Gelang ni cuma model petala, ya!",
+          "en": "These rings are just a model of the shells!"
+        }
+      ],
+      "labels": [
+        "Atom natrium, Na (Sodium atom)",
+        "11 proton · 11 elektron · 2.8.1",
+        "Elektron valens (Valence electron)",
+        "Atom klorin, Cl (Chlorine atom)",
+        "17 proton · 17 elektron · 2.8.7",
+        "Model ringkas: satu atom Na dan satu atom Cl (Simplified model)"
+      ],
+      "visual": "Zoom lands in the particle world. Na on the left (larger), Cl on the right. Shells and electrons appear shell by shell in sync with the numbers. The single valence electron of Na and the seven of Cl glow briefly. Small note 'Saiz relatif – tidak mengikut skala sebenar'.",
+      "science": "F1, F2, F13 (Na atom larger than Cl atom). Bohr rings introduced as a model (F18). Simplified one-atom-each model labelled."
+    },
+    {
+      "id": 3,
+      "titleBM": "Pemindahan elektron",
+      "titleEN": "Electron transfer",
+      "targetSeconds": 30,
+      "lines": [
+        {
+          "id": "3.1",
+          "spoken": "Sekarang, perhatikan elektron valens natrium ni.",
+          "bm": "Sekarang, perhatikan elektron valens natrium ni.",
+          "en": "Now, watch this valence electron of sodium."
+        },
+        {
+          "id": "3.2",
+          "spoken": "Ia dipindahkan kepada atom klorin.",
+          "bm": "Ia dipindahkan kepada atom klorin.",
+          "en": "It is transferred to the chlorine atom."
+        },
+        {
+          "id": "3.3",
+          "spoken": "Inilah pemindahan elektron: dipindahkan, bukan dikongsi.",
+          "bm": "Inilah pemindahan elektron: dipindahkan, bukan dikongsi.",
+          "en": "This is electron transfer: transferred, not shared."
+        },
+        {
+          "id": "3.4",
+          "spoken": "Penanda emas cuma bantu kita ikut elektron yang sama, sebab semua elektron serupa.",
+          "bm": "Penanda emas cuma bantu kita ikut elektron yang sama, sebab semua elektron serupa.",
+          "en": "The gold marker just helps us follow the same electron, because all electrons are identical."
+        },
+        {
+          "id": "3.5",
+          "spoken": "Dalam rajah ini, pangkah ialah elektron natrium, titik ialah elektron klorin.",
+          "bm": "Dalam rajah ini, pangkah ialah elektron natrium, titik ialah elektron klorin.",
+          "en": "In this diagram, crosses are sodium's electrons and dots are chlorine's electrons."
+        }
+      ],
+      "labels": [
+        "Pemindahan elektron (Electron transfer)",
+        "Dipindahkan, bukan dikongsi (Transferred, not shared)"
+      ],
+      "visual": "The Na valence electron gets its gold ring, then travels along a smooth arc with a gold trail and transfer arrow into the gap on Cl. No camera cut during the flight. Then the 3D view turns to face the camera and dissolves into the 2D dot-and-cross card (module style), with the transferred × circled in gold.",
+      "science": "F6 (transfer, valence electron only). Identity rule (continuity sheet §3). Dot-and-cross per decision D1."
+    },
+    {
+      "id": 4,
+      "titleBM": "Pembentukan ion",
+      "titleEN": "Formation of ions",
+      "targetSeconds": 30,
+      "lines": [
+        {
+          "id": "4.1",
+          "spoken": "Natrium kini ada sebelas proton tetapi sepuluh elektron: ion natrium, bercas positif satu, susunan dua, lapan.",
+          "bm": "Natrium kini ada 11 proton tetapi 10 elektron: ion natrium, bercas +1, susunan 2.8.",
+          "en": "Sodium now has 11 protons but 10 electrons: a sodium ion, charge +1, arrangement 2.8."
+        },
+        {
+          "id": "4.2",
+          "spoken": "Klorin ada tujuh belas proton dan lapan belas elektron: ion klorida, bercas negatif satu, susunan dua, lapan, lapan.",
+          "bm": "Klorin ada 17 proton dan 18 elektron: ion klorida, bercas −1, susunan 2.8.8.",
+          "en": "Chlorine has 17 protons and 18 electrons: a chloride ion, charge −1, arrangement 2.8.8."
+        },
+        {
+          "id": "4.3",
+          "spoken": "Bilangan proton tak berubah. Ion natrium mengecil, ion klorida membesar.",
+          "bm": "Bilangan proton tak berubah. Ion natrium mengecil, ion klorida membesar.",
+          "en": "The number of protons does not change. The sodium ion gets smaller; the chloride ion gets larger."
+        },
+        {
+          "id": "4.4",
+          "spoken": "Kedua-duanya kini ada susunan elektron oktet yang stabil.",
+          "bm": "Kedua-duanya kini ada susunan elektron oktet yang stabil.",
+          "en": "Both now have a stable octet electron arrangement."
+        }
+      ],
+      "labels": [
+        "Ion natrium, Na⁺ (Sodium ion)",
+        "11 proton − 10 elektron = +1",
+        "Ion klorida, Cl⁻ (Chloride ion)",
+        "17 proton − 18 elektron = −1",
+        "Na → Na⁺ + e⁻",
+        "Cl + e⁻ → Cl⁻",
+        "Persamaan setengah (Half-equations)"
+      ],
+      "visual": "Na loses its emptied outer shell and visibly shrinks; Cl gains the electron and visibly grows; nuclei stay exactly the same size. Charge marks + and − appear. The charge sums and the two half-equations appear progressively, then the octet rings glow briefly.",
+      "science": "F3, F4, F5, F7, F11, F12. Octet stated as a result, not a goal (continuity sheet §9)."
+    },
+    {
+      "id": 5,
+      "titleBM": "Tarikan elektrostatik",
+      "titleEN": "Electrostatic attraction",
+      "targetSeconds": 18,
+      "lines": [
+        {
+          "id": "5.1",
+          "spoken": "Ion positif dan ion negatif saling menarik!",
+          "bm": "Ion positif dan ion negatif saling menarik!",
+          "en": "Positive and negative ions attract each other!"
+        },
+        {
+          "id": "5.2",
+          "spoken": "Daya tarikan yang kuat antara ion bercas berlawanan ini ialah tarikan elektrostatik, iaitu ikatan ion.",
+          "bm": "Daya tarikan yang kuat antara ion bercas berlawanan ini ialah tarikan elektrostatik, iaitu ikatan ion.",
+          "en": "This strong attraction between oppositely charged ions is electrostatic attraction: the ionic bond."
+        },
+        {
+          "id": "5.3",
+          "spoken": "Tarikan ini berlaku ke semua arah.",
+          "bm": "Tarikan ini berlaku ke semua arah.",
+          "en": "This attraction acts in all directions."
+        }
+      ],
+      "labels": [
+        "Tarikan elektrostatik (Electrostatic attraction)",
+        "= Ikatan ion (Ionic bond)"
+      ],
+      "visual": "Na⁺ and Cl⁻ drift towards each other; gold field lines between them pulse gently. On line 5.4 faint gold lines radiate in all directions, hinting at more ions around (lead-in to the lattice).",
+      "science": "F8, F9. Attraction is between the ions, not 'held by the electron'. 'All directions' prepares for the lattice (not a single pair)."
+    },
+    {
+      "id": 6,
+      "titleBM": "Kisi ionik",
+      "titleEN": "Ionic lattice",
+      "targetSeconds": 26,
+      "lines": [
+        {
+          "id": "6.1",
+          "spoken": "Tapi secubit garam bukan ada satu pasangan ion je, tau!",
+          "bm": "Tapi secubit garam bukan ada satu pasangan ion je, tau!",
+          "en": "But a pinch of salt doesn't have just one pair of ions!"
+        },
+        {
+          "id": "6.2",
+          "spoken": "Ada lebih sejuta trilion ion, tersusun berulang-ulang dalam tiga dimensi.",
+          "bm": "Ada lebih sejuta trilion ion, tersusun berulang-ulang dalam tiga dimensi.",
+          "en": "It has more than a million trillion ions, in a repeating 3D arrangement."
+        },
+        {
+          "id": "6.3",
+          "spoken": "Setiap ion dikelilingi enam ion bercas berlawanan. Inilah kisi ionik.",
+          "bm": "Setiap ion dikelilingi enam ion bercas berlawanan. Inilah kisi ionik.",
+          "en": "Each ion is surrounded by six oppositely charged ions. This is an ionic lattice."
+        },
+        {
+          "id": "6.4",
+          "spoken": "Nisbahnya satu kepada satu, maka formulanya, en, a, si, el.",
+          "bm": "Nisbahnya 1 : 1, maka formulanya NaCl.",
+          "en": "The ratio is 1 : 1, so the formula is NaCl."
+        }
+      ],
+      "labels": [
+        "Kisi ionik (Ionic lattice)",
+        "6 jiran bercas berlawanan (6 oppositely charged neighbours)",
+        "Na⁺ : Cl⁻ = 1 : 1",
+        "NaCl"
+      ],
+      "visual": "The pair is joined by more ions, building outwards in 3D into the rock-salt lattice while the camera slowly orbits. One Na⁺ is highlighted with dotted gold lines to its 6 Cl⁻ neighbours. Pull back: the outer layers fade to show the lattice continues. Ratio and formula appear last.",
+      "science": "F14, F15, F16. Count check: a pinch (~0.3 g) of NaCl contains ~6 × 10²¹ ions, comfortably more than a million trillion (10¹⁸). NaCl presented as a ratio, not a molecule."
+    },
+    {
+      "id": 7,
+      "titleBM": "Imbas kembali",
+      "titleEN": "Visual recap",
+      "targetSeconds": 15,
+      "lines": [
+        {
+          "id": "7.1",
+          "spoken": "Ringkasnya: atom, pemindahan elektron, ion, tarikan elektrostatik, kisi ionik.",
+          "bm": "Ringkasnya: atom, pemindahan elektron, ion, tarikan elektrostatik, kisi ionik.",
+          "en": "In short: atoms, electron transfer, ions, electrostatic attraction, ionic lattice."
+        },
+        {
+          "id": "7.2",
+          "spoken": "Sebatian baharu, sifat baharu. Itulah ikatan ion!",
+          "bm": "Sebatian baharu, sifat baharu. Itulah ikatan ion!",
+          "en": "A new compound, new properties. That's ionic bonding!"
+        }
+      ],
+      "labels": [
+        "Atom → Pemindahan elektron → Ion → Tarikan elektrostatik → Kisi ionik",
+        "(Atom → Electron transfer → Ion → Electrostatic attraction → Ionic lattice)"
+      ],
+      "visual": "Five mini-panels light up left to right using the same visuals as the scenes; KANTA zooms back out to the salt crystals on line 7.4. End card (about 3 s, no narration): title, credits and the AI-voice disclosure.",
+      "science": "Complete chain required by the brief. Line 7.4 answers the opening question (new substance, new properties)."
+    }
+  ],
+  "endCard": {
+    "seconds": 3,
+    "bm": "Suara latar dijana AI (Microsoft Azure AI Speech)",
+    "en": "AI-generated voiceover (Microsoft Azure AI Speech)"
+  },
+  "pronunciation": [
+    [
+      "natrium",
+      "na-tri-um"
+    ],
+    [
+      "klorin",
+      "klo-rin"
+    ],
+    [
+      "klorida",
+      "klo-ri-da"
+    ],
+    [
+      "elektron valens",
+      "e-lek-tron va-lens"
+    ],
+    [
+      "pemindahan elektron",
+      "pe-min-da-han e-lek-tron"
+    ],
+    [
+      "tarikan elektrostatik",
+      "ta-ri-kan e-lek-tro-sta-tik"
+    ],
+    [
+      "kisi ionik",
+      "ki-si i-o-nik"
+    ],
+    [
+      "oktet",
+      "ok-tet"
+    ],
+    [
+      "zum",
+      "zum (zoom)"
+    ],
+    [
+      "NaCl",
+      "read letter by letter: \"en, a, si, el\" (decision: or English letters \"en-ei-si-el\")"
+    ]
+  ]
+}
