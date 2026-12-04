@@ -51,3 +51,18 @@ Draft sample text (for approval):
 > "Pernah tak korang terfikir, macam mana garam yang mak tabur dalam masakan tu terbentuk? Jom kita zum masuk ke dunia zarah! Atom natrium ada satu elektron valens, manakala atom klorin ada tujuh. Bila berlaku pemindahan elektron, terbentuklah ion natrium dan ion klorida. Tarikan elektrostatik yang kuat kemudian mengikat ion-ion ini dalam satu kisi ionik."
 
 (About 55 words, roughly 20–23 seconds. It covers the key terms: natrium, klorin, elektron valens, pemindahan elektron, ion natrium, ion klorida, tarikan elektrostatik, kisi ionik.)
+
+## UPDATE 2: ElevenLabs and MiniMax (teacher's question, 2026-12-04)
+
+Checked through web-search summaries of official pages (not read directly from this session). Points marked "unverified" need checking in the app before final use.
+
+| | ElevenLabs | MiniMax Audio |
+|---|---|---|
+| Malay | Supported (official Malay page; Multilingual v2 lists Malay). Community voices tagged Malaysian exist (e.g. Zain, Rizal, Athira, Aisyah – unverified) | Malay added in Speech 2.6 (40 languages). Malaysian-accent voices **not confirmed**; voices are mostly Chinese/English with a language setting |
+| Expressiveness | Very high; newer models accept emotion cues | High |
+| Free plan | ~10,000 credits/month (~10 min). No card reported as needed | 10,000 credits/month (~12 min HD) |
+| Publishing on free plan | **Not allowed commercially.** Official help centre: free plan has no commercial licence; published content must credit **"elevenlabs.io" in the title** | **Unclear.** Pricing page: commercial use "for songs created during free period" (speech not mentioned). Official app terms: "personal, non-commercial use only" |
+| Cheapest plan with commercial rights | Starter ≈ US$6/month (first month ≈ US$1) – **costs money** | Starter ≈ US$4.5/month – **costs money** |
+| Verdict | Best candidate if the use counts as **non-commercial** and the title credit is acceptable, or if you approve a small paid month | Not recommended: speech publishing rights unclear; Malaysian accent unproven |
+
+Key question for the teacher: is this project **non-commercial**? (Module not sold; social-media posts not monetised.)
