@@ -9,3 +9,4 @@ so this file is the official record.)
 | 2026-12-04 | Stage 0 – Planning report and technology stack | – (no files) | Remotion + Three.js + FFmpeg + Git/GitHub; Blender not used |
 | 2026-12-04 | Stage 0 – Tool installation list | – | npm packages installed in project only |
 | 2026-12-04 | Stage 1 – Project setup and technical render test | `d8045ee` | 1080p: 150 frames in 14 s; 4K feasible |
+| – | Stage 2 – Source log, continuity sheet, mascot proposals, voice report | *pending* | Awaiting teacher review |

@@ -5,7 +5,7 @@
 Process shown: Atom → Electron transfer → Ion formation → Electrostatic attraction → Ionic lattice (NaCl).
 
 ## Status
-Stage 1 – tools installed and technical render test done (awaiting review).
+Stage 2 – scientific pre-production documents drafted (awaiting review). Stage 1 approved.
 
 ## Folders
 | Folder | Contents |

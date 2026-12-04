@@ -14,7 +14,7 @@ import {
   useVideoConfig,
 } from "remotion";
 import { fontFamily } from "../fonts";
-import { COLOURS, SODIUM_ATOM } from "../science/constants";
+import { COLOURS, SODIUM_ATOM, shellCounts } from "../science/constants";
 
 const SHELL_RADII = [1.15, 1.95, 2.75];
 
@@ -114,7 +114,7 @@ const SodiumAtom3D: React.FC<{ frame: number }> = ({ frame }) => {
       </mesh>
       <Glow color={COLOURS.sodium} size={2.4} opacity={0.45} />
 
-      {SODIUM_ATOM.shells.map((count, shellIndex) => {
+      {shellCounts(SODIUM_ATOM).map((count, shellIndex) => {
         const r = SHELL_RADII[shellIndex];
         return (
           <group key={shellIndex}>
