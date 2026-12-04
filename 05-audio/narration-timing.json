@@ -1,0 +1,174 @@
+{
+ "note": "Timing of the owner's recorded narration (audio itself is private and not in this repo). Line times are seconds from the start of each scene's narration clip.",
+ "status": "proposed (scene-length rebalance awaiting approval)",
+ "scenes": [
+  {
+   "id": 1,
+   "take": 1,
+   "narrationSeconds": 14.75,
+   "targetSecondsApproved": 16,
+   "targetSecondsProposed": 16,
+   "lines": [
+    [
+     0.0,
+     2.89
+    ],
+    [
+     3.52,
+     6.6
+    ],
+    [
+     6.8,
+     11.6
+    ],
+    [
+     11.78,
+     14.75
+    ]
+   ]
+  },
+  {
+   "id": 2,
+   "take": 2,
+   "narrationSeconds": 24.98,
+   "targetSecondsApproved": 25,
+   "targetSecondsProposed": 27,
+   "lines": [
+    [
+     0.0,
+     7.41
+    ],
+    [
+     8.04,
+     11.24
+    ],
+    [
+     11.87,
+     21.77
+    ],
+    [
+     22.13,
+     24.98
+    ]
+   ]
+  },
+  {
+   "id": 3,
+   "take": 2,
+   "narrationSeconds": 24.32,
+   "targetSecondsApproved": 30,
+   "targetSecondsProposed": 27,
+   "lines": [
+    [
+     0.0,
+     3.01
+    ],
+    [
+     3.23,
+     5.97
+    ],
+    [
+     6.11,
+     10.93
+    ],
+    [
+     11.25,
+     18.07
+    ],
+    [
+     18.25,
+     24.32
+    ]
+   ]
+  },
+  {
+   "id": 4,
+   "take": 2,
+   "narrationSeconds": 32.85,
+   "targetSecondsApproved": 30,
+   "targetSecondsProposed": 34,
+   "lines": [
+    [
+     0.0,
+     11.09
+    ],
+    [
+     11.72,
+     22.48
+    ],
+    [
+     22.92,
+     29.02
+    ],
+    [
+     29.16,
+     32.85
+    ]
+   ]
+  },
+  {
+   "id": 5,
+   "take": 1,
+   "narrationSeconds": 14.46,
+   "targetSecondsApproved": 18,
+   "targetSecondsProposed": 17,
+   "lines": [
+    [
+     0.0,
+     3.53
+    ],
+    [
+     3.59,
+     11.33
+    ],
+    [
+     11.57,
+     14.46
+    ]
+   ]
+  },
+  {
+   "id": 6,
+   "take": 2,
+   "narrationSeconds": 22.3,
+   "targetSecondsApproved": 26,
+   "targetSecondsProposed": 25,
+   "lines": [
+    [
+     0.0,
+     4.51
+    ],
+    [
+     4.71,
+     10.13
+    ],
+    [
+     10.63,
+     15.99
+    ],
+    [
+     16.23,
+     22.3
+    ]
+   ]
+  },
+  {
+   "id": 7,
+   "take": 2,
+   "narrationSeconds": 12.62,
+   "targetSecondsApproved": 15,
+   "targetSecondsProposed": 15,
+   "lines": [
+    [
+     0.0,
+     8.23
+    ],
+    [
+     8.51,
+     12.62
+    ]
+   ]
+  }
+ ],
+ "totalProposedSeconds": 164
+}
