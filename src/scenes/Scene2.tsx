@@ -10,7 +10,7 @@ import { CHLORINE_ATOM, COLOURS, SODIUM_ATOM, electronCount } from "../science/c
 import { Subtitles, sceneCues } from "../components/Subtitles";
 import {
   ATOM_Y, Background, CL_X, Cam, CardBox, Label, NA_X, SceneMusic, SceneProps, Sfx, Stage3D, TWO_SHOT, Title, Voice,
-  camAt, k, kl, popIn, toPx, useT,
+  camAt, frame, k, kl, popIn, subCues, toPx, twoShot, useT,
 } from "./common";
 
 export const SCENE2_SECONDS = 27;
@@ -64,9 +64,18 @@ const Gather: React.FC<{ t: number; W: number; H: number; to: { left: number; to
 };
 
 export const Scene2: React.FC<SceneProps> = ({ music = true, subs = true, audio = true }) => {
-  const { t, W: Wd, H } = useT();
+  const { t, W: Wd, H, tall } = useT();
+  // 9:16 positions: [left fraction, top fraction]
+  const P = (wide: [number, number], tallPos: [number, number]) => (tall ? { left: Wd * tallPos[0], top: H * tallPos[1] } : { left: Wd * wide[0], top: H * wide[1] });
 
-  const cam: Cam = camAt(t, [
+  const cam: Cam = tall ? camAt(t, [
+    [0, frame(NA_X, ATOM_Y, 34, 0.335)],
+    [8.5, frame(NA_X, ATOM_Y, 33, 0.335)],
+    [10.8, frame(NA_X + 1.6, ATOM_Y, 27, 0.32)],
+    [12.0, frame(NA_X + 1.6, ATOM_Y, 27, 0.32)],
+    [14.0, twoShot(true)],
+    [27, twoShot(true)],
+  ]) : camAt(t, [
     [0, { x: NA_X + 3.2, y: ATOM_Y - 0.9, d: 19 }],
     [8.5, { x: NA_X + 3.2, y: ATOM_Y - 0.9, d: 18.5 }],
     [10.8, { x: NA_X + 3.9, y: ATOM_Y - 0.6, d: 15 }],
@@ -138,7 +147,7 @@ export const Scene2: React.FC<SceneProps> = ({ music = true, subs = true, audio 
           </group>
         ) : null}
         {kIn > 0 ? (
-          <group position={[0.2 + k(t, [26.0, 26.9], [0, 2.5]), -2.3 + Math.sin(t * 2.2) * 0.08 - k(t, [26.0, 26.9], [0, 1.5]), 3]} rotation={[0.1, -0.2 + kLook, -0.1]} scale={1.0 * kIn}>
+          <group position={[(tall ? -0.2 : 0.2) + k(t, [26.0, 26.9], [0, 2.5]), (tall ? -3.6 : -2.3) + Math.sin(t * 2.2) * 0.08 - k(t, [26.0, 26.9], [0, 1.5]), 3]} rotation={[0.1, -0.2 + kLook, -0.1]} scale={(tall ? 1.7 : 1.0) * kIn}>
             <Kanta blink={blink} />
           </group>
         ) : null}
@@ -147,24 +156,32 @@ export const Scene2: React.FC<SceneProps> = ({ music = true, subs = true, audio 
       <Gather t={t} W={Wd} H={H} to={naPx} />
 
       {/* --- close-up labels for sodium (right of the atom) --- */}
-      <Label t={t} at={W.naTitle} until={12.1} left={Wd * 0.72} top={H * 0.2}>
+      <Label t={t} at={W.naTitle} until={12.1} {...P([0.72, 0.2], [0.5, 0.105])}>
         <Title title={<>Atom natrium, <Chem>Na</Chem></>} sub="(Sodium atom)" />
       </Label>
-      <Label t={t} at={W.naP} until={8.7} left={Wd * 0.72} top={H * 0.36}>
+      <Label t={t} at={W.naP} until={8.7} {...P([0.72, 0.36], [0.5, 0.565])}>
         <div style={{ fontSize: 44, fontWeight: 700, transform: `scale(${popIn(t, W.naP)})` }}>
           <span style={{ color: COLOURS.sodium }}>11</span> proton <span style={{ color: COLOURS.muted, fontSize: 28 }}>(protons, p⁺)</span>
         </div>
       </Label>
-      <Label t={t} at={W.naE} until={8.7} left={Wd * 0.72} top={H * 0.46}>
+      <Label t={t} at={W.naE} until={8.7} {...P([0.72, 0.46], [0.5, 0.6])}>
         <div style={{ fontSize: 44, fontWeight: 700 }}>
           <span style={{ color: COLOURS.electron }}>{naCount}</span> elektron <span style={{ color: COLOURS.muted, fontSize: 28 }}>(electrons, e⁻)</span>
         </div>
       </Label>
-      <Label t={t} at={W.naArr} until={8.7} left={Wd * 0.72} top={H * 0.58}>
-        <div style={{ fontSize: 30, color: COLOURS.muted }}>Susunan elektron (electron arrangement)</div>
-        <Arrangement t={t} digits={["2", "8", "1"]} times={W.naDigits} size={64} />
+      <Label t={t} at={W.naArr} until={8.7} {...P([0.72, 0.58], [0.5, 0.64])}>
+        {tall ? (
+          <div style={{ fontSize: 30, color: COLOURS.muted }}>
+            Susunan elektron <Arrangement t={t} digits={["2", "8", "1"]} times={W.naDigits} size={52} />
+          </div>
+        ) : (
+          <>
+            <div style={{ fontSize: 30, color: COLOURS.muted }}>Susunan elektron (electron arrangement)</div>
+            <Arrangement t={t} digits={["2", "8", "1"]} times={W.naDigits} size={64} />
+          </>
+        )}
       </Label>
-      <Label t={t} at={W.valence + 0.2} until={12.1} left={Wd * 0.75} top={H * 0.42}>
+      <Label t={t} at={W.valence + 0.2} until={12.1} {...P([0.75, 0.42], [0.5, 0.605])}>
         <Title title="Elektron valens" sub="(Valence electron)" colour={COLOURS.electron} size={1.0} />
         <div style={{ fontSize: 30, marginTop: 8 }}>Petala terluar: <b style={{ color: COLOURS.electron }}>1</b> elektron</div>
         <div style={{ fontSize: 22, color: COLOURS.muted }}>(outermost shell: 1 electron)</div>
@@ -173,7 +190,7 @@ export const Scene2: React.FC<SceneProps> = ({ music = true, subs = true, audio 
       {(() => {
         const o = k(t, [W.valence + 0.3, W.valence + 0.7, 11.8, 12.1], [0, 1, 1, 0]);
         if (o <= 0.001) return null;
-        const x1 = valPx.left + 26, y1 = valPx.top, x2 = Wd * 0.75 - 220, y2 = H * 0.42;
+        const x1 = valPx.left + (tall ? 0 : 26), y1 = valPx.top + (tall ? 26 : 0), x2 = tall ? Wd * 0.5 : Wd * 0.75 - 220, y2 = tall ? H * 0.565 : H * 0.42;
         return (
           <svg width={Wd} height={H} style={{ position: "absolute", left: 0, top: 0, opacity: o }}>
             <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={COLOURS.electron} strokeWidth={3} strokeDasharray="8 8" />
@@ -182,10 +199,10 @@ export const Scene2: React.FC<SceneProps> = ({ music = true, subs = true, audio 
       })()}
 
       {/* --- two-shot labels --- */}
-      <Label t={t} at={13.4} until={22.7} left={naPx.left} top={H * 0.12}>
+      <Label t={t} at={13.4} until={22.7} left={naPx.left} top={H * (tall ? 0.19 : 0.12)}>
         <Title size={0.85} title={<>Atom natrium, <Chem>Na</Chem></>} sub="(Sodium atom)" stats="11 p⁺ · 11 e⁻ · 2.8.1" />
       </Label>
-      <Label t={t} at={W.clNucleus + 0.1} until={22.7} left={clPx.left} top={H * 0.12}>
+      <Label t={t} at={W.clNucleus + 0.1} until={22.7} left={clPx.left} top={H * (tall ? 0.19 : 0.12)}>
         <Title size={0.85} title={<>Atom klorin, <Chem>Cl</Chem></>} sub="(Chlorine atom)" stats={
           <>
             <span style={{ opacity: t > W.clP ? 1 : 0.15 }}>17 p⁺</span> · <span style={{ opacity: t > W.clE ? 1 : 0.15 }}>{clCount} e⁻</span> ·{" "}
@@ -196,12 +213,12 @@ export const Scene2: React.FC<SceneProps> = ({ music = true, subs = true, audio 
       <Label t={t} at={W.clValence + 0.1} until={22.7} left={clPx.left} top={clPx.top + (clR + 0.9) * (clPx.left - naPx.left) / (CL_X - NA_X)}>
         <Title size={0.75} title="7 elektron valens" sub="(7 valence electrons)" colour={COLOURS.electron} />
       </Label>
-      <Label t={t} at={20.6} until={22.7} left={Wd * 0.5} top={H * 0.74}>
+      <Label t={t} at={20.6} until={22.7} left={Wd * 0.5} top={H * (tall ? 0.6 : 0.74)}>
         <div style={{ fontSize: 24, color: COLOURS.muted, background: "rgba(7,13,31,0.6)", padding: "4px 14px", borderRadius: 8 }}>
           Saiz relatif – tidak mengikut skala sebenar (relative size, not to scale)
         </div>
       </Label>
-      <Label t={t} at={W.kanta + 0.15} until={26.9} left={Wd * 0.5} top={H * 0.14}>
+      <Label t={t} at={W.kanta + 0.15} until={26.9} left={Wd * 0.5} top={H * (tall ? 0.18 : 0.14)}>
         <CardBox width={1240}>
           <div style={{ fontSize: 36, fontWeight: 700 }}>Model sahaja – elektron tidak beredar di gelang sebenar</div>
           <div style={{ fontSize: 25, color: COLOURS.muted }}>(A model only – electrons do not really travel on rings)</div>
@@ -209,7 +226,7 @@ export const Scene2: React.FC<SceneProps> = ({ music = true, subs = true, audio 
         </CardBox>
       </Label>
 
-      {subs ? <Subtitles cues={sceneCues(2)} /> : null}
+      {subs ? <Subtitles cues={sceneCues(2, subCues(tall))} tall={tall} /> : null}
       {audio ? (
         <>
           <Voice scene={2} />

@@ -25,17 +25,19 @@ const DISH_X = 37; // salt "we use every day" for 1D
 const CRYSTAL: [number, number, number] = [DISH_X, -0.55, 0];
 const LENS: [number, number, number] = [DISH_X, -0.25, 2.6]; // KANTA's lens in front of the salt
 
-const CameraRig: React.FC<{ t: number }> = ({ t }) => {
+const CameraRig: React.FC<{ t: number; tall?: boolean }> = ({ t, tall = false }) => {
   const camera = useThree((s) => s.camera);
   const T = [0, 3.6, 4.3, 7.3, 8.0, 12.0, 12.7, 14.1];
   const x = k(t, T, [NA_X, NA_X, FLASK_X, FLASK_X, VESSEL_X, VESSEL_X, DISH_X, DISH_X]);
-  const z = k(t, T, [15, 12.5, 15, 14, 15.5, 14.5, 12.5, 11.5]);
-  const y = k(t, T, [1.6, 1.3, 1.4, 1.3, 1.3, 1.2, 1.4, 1.2]);
+  // 9:16: further back (narrow screen) and aimed a little lower so the prop sits in the upper half
+  const zm = tall ? 1.75 : 1;
+  const z = k(t, T, [15, 12.5, 15, 14, 15.5, 14.5, 12.5, 11.5]) * zm;
+  const y = k(t, T, [1.6, 1.3, 1.4, 1.3, 1.3, 1.2, 1.4, 1.2]) - (tall ? 1.6 : 0);
   // continuous zoom through KANTA's lens into one salt crystal
   const zt = k(t, [14.2, 15.6], [0, 1]);
   const end: [number, number, number] = [CRYSTAL[0], CRYSTAL[1] + 0.05, CRYSTAL[2] + 0.2];
   const pos: [number, number, number] = [x + (end[0] - x) * zt, y + (end[1] - y) * zt, z + (end[2] - z) * zt];
-  const target: [number, number, number] = [x, y > 1.3 ? 0.1 : 0.0, 0];
+  const target: [number, number, number] = [x, (tall ? y + 1.6 : y) > 1.3 ? 0.1 - (tall ? 1.6 : 0) : 0.0 - (tall ? 1.6 : 0), 0];
   const lt = k(t, [13.9, 14.4], [0, 1]);
   const look: [number, number, number] = [
     target[0] + (CRYSTAL[0] - target[0]) * lt,
@@ -104,6 +106,7 @@ const Warp: React.FC<{ t: number; W: number; H: number }> = ({ t, W, H }) => {
 export const Scene1: React.FC<SceneProps> = ({ music = true, subs = true, audio = true }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
+  const tall = height > width;
   const t = frame / fps;
 
   const flash = k(t, [8.0, 8.35, 9.4], [0, 1.25, 0]);
@@ -114,8 +117,9 @@ export const Scene1: React.FC<SceneProps> = ({ music = true, subs = true, audio 
   // its face fades so the lens becomes a clear magnifier we zoom through.
   const kIn = k(t, [12.6, 13.4], [0, 1]);
   const kGo = k(t, [13.9, 14.6], [0, 1]);
-  const kx = DISH_X + 8 - 5.4 * kIn + (LENS[0] - (DISH_X + 2.6)) * kGo;
-  const ky = 1.4 + Math.sin(t * 2.2) * 0.08 * (1 - kGo) + (LENS[1] - 1.4) * kGo;
+  const kRest = tall ? [DISH_X + 1.5, 1.5] : [DISH_X + 2.6, 1.4];
+  const kx = kRest[0] + 5.4 * (1 - kIn) + (LENS[0] - kRest[0]) * kGo;
+  const ky = kRest[1] + Math.sin(t * 2.2) * 0.08 * (1 - kGo) + (LENS[1] - kRest[1]) * kGo;
   const kz = 2 + (LENS[2] - 2) * kGo;
   const face = k(t, [13.9, 14.3], [1, 0]);
   const tilt = t > 12.9 && t < 13.9 ? Math.sin((t - 12.9) * Math.PI * 2) * 0.22 : 0;
@@ -129,7 +133,7 @@ export const Scene1: React.FC<SceneProps> = ({ music = true, subs = true, audio 
     <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 40%, #1a2a52 0%, ${COLOURS.background} 78%)`, fontFamily, color: COLOURS.label }}>
       <AbsoluteFill style={{ opacity: fadeIn }}>
         <ThreeCanvas width={width} height={height} camera={{ fov: 30, position: [0, 1, 13], near: 0.05, far: 200 }}>
-          <CameraRig t={t} />
+          <CameraRig t={t} tall={tall} />
           <ambientLight intensity={0.55} />
           <pointLight position={[NA_X + glare * 4, 6, 8]} intensity={220} />
           <pointLight position={[FLASK_X, 6, 9]} intensity={200} />
@@ -141,10 +145,10 @@ export const Scene1: React.FC<SceneProps> = ({ music = true, subs = true, audio 
             <SodiumBlock />
           </group>
           {/* 1B chlorine */}
-          <group position={[FLASK_X - 1.4, 0.0, 0]} scale={1.1} rotation={[0, t * 0.15, 0]}>
+          <group position={[FLASK_X - (tall ? 0 : 1.4), tall ? 0.4 : 0.0, 0]} scale={1.1} rotation={[0, t * 0.15, 0]}>
             <ChlorineFlask />
           </group>
-          <group position={[FLASK_X + 2.9, 0.6, 0.5]} scale={inset * 1.0}>
+          <group position={tall ? [FLASK_X + 1.75, -2.0, 1.5] : [FLASK_X + 2.9, 0.6, 0.5]} scale={inset * (tall ? 0.72 : 1.0)}>
             <mesh>
               <circleGeometry args={[1.45, 64]} />
               <meshBasicMaterial color="#0b1530" />
@@ -180,31 +184,31 @@ export const Scene1: React.FC<SceneProps> = ({ music = true, subs = true, audio 
       </AbsoluteFill>
 
       {/* labels */}
-      <Label t={t} at={0.9} until={3.7} left={width * 0.3} top={120}>
+      <Label t={t} at={0.9} until={3.7} left={width * (tall ? 0.5 : 0.3)} top={tall ? height * 0.17 : 120}>
         <div style={{ fontSize: 56, fontWeight: 700 }}>
           Natrium, <Chem>Na</Chem>
         </div>
         <div style={{ fontSize: 30, color: COLOURS.muted }}>(Sodium) – logam reaktif</div>
       </Label>
-      <Label t={t} at={4.4} until={7.4} left={width * 0.4} top={70}>
+      <Label t={t} at={4.4} until={7.4} left={width * (tall ? 0.5 : 0.4)} top={tall ? height * 0.17 : 70}>
         <div style={{ fontSize: 56, fontWeight: 700 }}>
           Klorin, <Chem>Cl_2</Chem>
         </div>
         <div style={{ fontSize: 30, color: COLOURS.muted }}>(Chlorine) – gas kuning kehijauan, beracun</div>
       </Label>
-      <Label t={t} at={5.3} until={7.4} left={width * 0.73} top={700}>
+      <Label t={t} at={5.3} until={7.4} left={width * (tall ? 0.3 : 0.73)} top={tall ? height * 0.56 : 700}>
         <div style={{ fontSize: 30, fontWeight: 700 }}>
           molekul <Chem>Cl_2</Chem>
         </div>
         <div style={{ fontSize: 22, color: COLOURS.muted }}>(chlorine molecules)</div>
       </Label>
-      <Label t={t} at={9.6} until={12.2} left={width * 0.5} top={95}>
+      <Label t={t} at={9.6} until={12.2} left={width * 0.5} top={tall ? height * 0.15 : 95}>
         <div style={{ fontSize: 52, fontWeight: 700 }}>
           Natrium klorida, <Chem>NaCl</Chem>
         </div>
         <div style={{ fontSize: 28, color: COLOURS.muted }}>(Sodium chloride) – garam meja</div>
       </Label>
-      <Label t={t} at={10.0} until={12.2} left={width * 0.78} top={420}>
+      <Label t={t} at={10.0} until={12.2} left={width * (tall ? 0.5 : 0.78)} top={tall ? height * 0.52 : 420}>
         <div style={{ background: "rgba(10,20,46,0.85)", border: `2px solid ${COLOURS.transferred}`, borderRadius: 18, padding: "14px 24px" }}>
           <div style={{ fontSize: 32, fontWeight: 700 }}>natrium + klorin</div>
           <div style={{ fontSize: 32, fontWeight: 700 }}>→ natrium klorida</div>
@@ -216,7 +220,8 @@ export const Scene1: React.FC<SceneProps> = ({ music = true, subs = true, audio 
         style={{
           position: "absolute",
           left: 40,
-          top: 32,
+          top: tall ? height * 0.105 : 32,
+          right: tall ? 40 : undefined,
           fontSize: 24,
           color: "#ffd0b0",
           background: "rgba(120,40,10,0.6)",
@@ -228,14 +233,14 @@ export const Scene1: React.FC<SceneProps> = ({ music = true, subs = true, audio 
         ⚠ Demonstrasi makmal sahaja – jangan cuba sendiri (Lab demonstration only – do not try this)
       </div>
       {/* KANTA's question mark */}
-      <div style={{ position: "absolute", left: width * 0.85, top: height * 0.02, fontSize: 130, fontWeight: 700, color: COLOURS.transferred, opacity: qOpacity, transform: `scale(${qScale})` }}>?</div>
+      <div style={{ position: "absolute", left: width * (tall ? 0.22 : 0.85), top: height * (tall ? 0.12 : 0.02), fontSize: 130, fontWeight: 700, color: COLOURS.transferred, opacity: qOpacity, transform: `scale(${qScale})` }}>?</div>
       <Warp t={t} W={width} H={height} />
       <Label t={t} at={14.3} until={16.2} left={width * 0.5} top={height * 0.36}>
         <div style={{ fontSize: 50, fontWeight: 700, color: COLOURS.electron, textShadow: "0 0 18px #000" }}>Zum masuk ke dunia zarah</div>
         <div style={{ fontSize: 28, color: COLOURS.label, textShadow: "0 0 12px #000" }}>(Zooming into the particle world)</div>
       </Label>
 
-      {subs ? <Subtitles cues={sceneCues(1)} /> : null}
+      {subs ? <Subtitles cues={sceneCues(1, tall ? 34 : 52)} tall={tall} /> : null}
 
       {audio ? (
         <>

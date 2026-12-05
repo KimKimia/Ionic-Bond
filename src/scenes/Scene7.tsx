@@ -7,7 +7,7 @@ import { Kanta } from "../reference/MascotConcepts";
 import { Chem } from "../Chem";
 import { COLOURS } from "../science/constants";
 import { Subtitles, sceneCues } from "../components/Subtitles";
-import { Background, CardBox, Label, SceneMusic, SceneProps, Sfx, Stage3D, Title, Voice, k, popIn, useT } from "./common";
+import { Background, CardBox, Label, SceneMusic, SceneProps, Sfx, Stage3D, Title, Voice, frame, k, popIn, subCues, useT } from "./common";
 
 export const SCENE7_SECONDS = 15;
 export const END_SECONDS = 3;
@@ -30,22 +30,22 @@ const Chip: React.FC<{ title: React.ReactNode; bm: string; en: string; colour: s
 );
 
 export const Scene7: React.FC<SceneProps> = ({ music = true, subs = true, audio = true }) => {
-  const { t, W: Wd, H } = useT();
+  const { t, W: Wd, H, tall } = useT();
   const recapO = k(t, [0, 0.3, 8.9, 9.4], [0, 1, 1, 0]);
   const saltO = k(t, [8.9, 9.5], [0, 1]);
   const push = k(t, [9, 15], [0, 1]);
   const blink = Math.abs(((t * 0.7) % 1) - 0.5) < 0.025 ? 0.15 : 1;
   const hop = t > W.bonding && t < W.bonding + 0.8 ? Math.sin(((t - W.bonding) / 0.8) * Math.PI) * 0.5 : 0;
-  const w = 330;
+  const w = tall ? 360 : 330;
 
   return (
     <Background>
       {/* 7A: five steps light up as they are spoken */}
       <AbsoluteFill style={{ opacity: recapO }}>
-        <Label t={t} at={W.short - 0.4} until={9.3} left={Wd * 0.5} top={H * 0.17}>
+        <Label t={t} at={W.short - 0.4} until={9.3} left={Wd * 0.5} top={H * (tall ? 0.13 : 0.17)}>
           <Title title="Ringkasnya" sub="(In short)" colour={COLOURS.transferred} />
         </Label>
-        <div style={{ position: "absolute", left: 0, top: H * 0.3, width: Wd, display: "flex", alignItems: "center", justifyContent: "center", gap: 10 }}>
+        <div style={{ position: "absolute", left: 0, top: H * (tall ? 0.165 : 0.3), width: Wd, display: "flex", flexWrap: tall ? "wrap" : "nowrap", alignItems: "center", justifyContent: "center", gap: tall ? 22 : 10, rowGap: tall ? 14 : undefined }}>
           {STEPS.map((s, i) => {
             const lit = k(t, [s.at - 0.1, s.at + 0.25], [0, 1]);
             return (
@@ -60,7 +60,7 @@ export const Scene7: React.FC<SceneProps> = ({ music = true, subs = true, audio 
                   </div>
                   <div style={{ fontSize: 20, color: COLOURS.muted }}>({s.en})</div>
                 </div>
-                {i < STEPS.length - 1 ? <div style={{ fontSize: 40, color: COLOURS.transferred, opacity: k(t, [STEPS[i + 1].at - 0.2, STEPS[i + 1].at], [0.2, 1]) }}>→</div> : null}
+                {!tall && i < STEPS.length - 1 ? <div style={{ fontSize: 40, color: COLOURS.transferred, opacity: k(t, [STEPS[i + 1].at - 0.2, STEPS[i + 1].at], [0.2, 1]) }}>→</div> : null}
               </React.Fragment>
             );
           })}
@@ -68,7 +68,7 @@ export const Scene7: React.FC<SceneProps> = ({ music = true, subs = true, audio 
       </AbsoluteFill>
 
       {/* 7B: back to the salt we use every day */}
-      <Stage3D cam={{ x: 0, y: 0, d: 15.5 - push * 1.2 }} opacity={saltO}>
+      <Stage3D cam={tall ? frame(1.3, -1.2, 21 - push * 1.5, 0.45) : { x: 0, y: 0, d: 15.5 - push * 1.2 }} opacity={saltO}>
         <group position={[0.7, -1.5, 0]} rotation={[0.15, t * 0.08, 0]}>
           <mesh position={[0, -0.55, 0]} rotation={[-Math.PI / 2, 0, 0]}>
             <circleGeometry args={[2.4, 64]} />
@@ -77,13 +77,13 @@ export const Scene7: React.FC<SceneProps> = ({ music = true, subs = true, audio 
           <SaltCrystals scale={1.0} />
         </group>
         <pointLight position={[0.7, 4, 6]} intensity={160} />
-        <group position={[4.9, 0.1 + Math.sin(t * 2.2) * 0.08 + hop, 1]} rotation={[0.05, -0.45, -0.08]} scale={0.95}>
+        <group position={tall ? [3.0, -0.4 + Math.sin(t * 2.2) * 0.08 + hop, 1] : [4.9, 0.1 + Math.sin(t * 2.2) * 0.08 + hop, 1]} rotation={[0.05, -0.45, -0.08]} scale={tall ? 0.75 : 0.95}>
           <Kanta blink={blink} />
         </group>
       </Stage3D>
       {saltO > 0.001 ? (
         <AbsoluteFill style={{ opacity: saltO }}>
-          <Label t={t} at={W.compound} until={15.5} left={Wd * 0.5} top={H * 0.12}>
+          <Label t={t} at={W.compound} until={15.5} left={Wd * 0.5} top={H * (tall ? 0.135 : 0.12)}>
             <CardBox>
               <div style={{ fontSize: 46, fontWeight: 700 }}>
                 Sebatian baharu
@@ -92,15 +92,26 @@ export const Scene7: React.FC<SceneProps> = ({ music = true, subs = true, audio 
               <div style={{ fontSize: 24, color: COLOURS.muted }}>(New compound{t > W.props ? ", new properties" : ""})</div>
             </CardBox>
           </Label>
-          <div style={{ position: "absolute", left: Wd * 0.04, top: H * 0.3, display: "flex", flexDirection: "column", gap: 14, opacity: k(t, [W.props, W.props + 0.3], [0, 1]) }}>
+          {tall ? (
+            <div style={{ position: "absolute", left: 0, width: Wd, top: H * 0.2, display: "flex", justifyContent: "center", alignItems: "center", gap: 14, opacity: k(t, [W.props, W.props + 0.3], [0, 1]) }}>
+              <Chip t={t} at={W.props} title={<Chem>Na</Chem>} bm="logam reaktif" en="reactive metal" colour={COLOURS.sodium} />
+              <div style={{ fontSize: 40, fontWeight: 700 }}>+</div>
+              <Chip t={t} at={W.props + 0.25} title={<Chem>Cl_2</Chem>} bm="gas beracun" en="toxic gas" colour={COLOURS.chlorine} />
+              <div style={{ fontSize: 50, color: COLOURS.transferred, opacity: k(t, [W.props + 0.4, W.props + 0.7], [0, 1]) }}>→</div>
+              <div style={{ opacity: k(t, [W.props + 0.6, W.props + 0.9], [0, 1]) }}>
+                <Chip t={t} at={W.props + 0.6} title={<Chem>NaCl</Chem>} bm="garam meja" en="table salt" colour="#ffffff" />
+              </div>
+            </div>
+          ) : null}
+          <div style={{ position: "absolute", left: Wd * 0.04, top: H * 0.3, display: tall ? "none" : "flex", flexDirection: "column", gap: 14, opacity: k(t, [W.props, W.props + 0.3], [0, 1]) }}>
             <Chip t={t} at={W.props} title={<Chem>Na</Chem>} bm="logam reaktif" en="reactive metal" colour={COLOURS.sodium} />
             <Chip t={t} at={W.props + 0.25} title={<Chem>Cl_2</Chem>} bm="gas beracun" en="toxic gas" colour={COLOURS.chlorine} />
           </div>
-          <div style={{ position: "absolute", left: Wd * 0.04 + 250, top: H * 0.43, fontSize: 60, color: COLOURS.transferred, opacity: k(t, [W.props + 0.4, W.props + 0.7], [0, 1]) }}>→</div>
-          <div style={{ position: "absolute", left: Wd * 0.04 + 330, top: H * 0.38, opacity: k(t, [W.props + 0.6, W.props + 0.9], [0, 1]) }}>
+          <div style={{ position: "absolute", display: tall ? "none" : undefined, left: Wd * 0.04 + 250, top: H * 0.43, fontSize: 60, color: COLOURS.transferred, opacity: k(t, [W.props + 0.4, W.props + 0.7], [0, 1]) }}>→</div>
+          <div style={{ position: "absolute", display: tall ? "none" : undefined, left: Wd * 0.04 + 330, top: H * 0.38, opacity: k(t, [W.props + 0.6, W.props + 0.9], [0, 1]) }}>
             <Chip t={t} at={W.props + 0.6} title={<Chem>NaCl</Chem>} bm="garam meja" en="table salt" colour="#ffffff" />
           </div>
-          <Label t={t} at={W.bonding} until={15.5} left={Wd * 0.5} top={H * 0.33}>
+          <Label t={t} at={W.bonding} until={15.5} left={Wd * 0.5} top={H * (tall ? 0.6 : 0.33)}>
             <div style={{ fontSize: 68, fontWeight: 700, color: COLOURS.transferred, textShadow: "0 0 24px rgba(0,0,0,0.7)", transform: `scale(${popIn(t, W.bonding, 0.45)})` }}>
               Itulah ikatan ion!
             </div>
@@ -109,7 +120,7 @@ export const Scene7: React.FC<SceneProps> = ({ music = true, subs = true, audio 
         </AbsoluteFill>
       ) : null}
 
-      {subs ? <Subtitles cues={sceneCues(7)} /> : null}
+      {subs ? <Subtitles cues={sceneCues(7, subCues(tall))} tall={tall} /> : null}
       {audio ? (
         <>
           <Voice scene={7} />

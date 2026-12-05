@@ -11,7 +11,7 @@ import { CHLORIDE_ION, CHLORINE_ATOM, COLOURS, SODIUM_ATOM, SODIUM_ION, electron
 import { Subtitles, sceneCues } from "../components/Subtitles";
 import {
   ATOM_Y, Background, CL_X, Cam, CardBox, Label, NA_X, SceneMusic, SceneProps, Sfx, Stage3D, TWO_SHOT, Title, Voice,
-  camAt, k, popIn, toPx, useT,
+  camAt, frame, k, popIn, subCues, toPx, twoShot, useT,
 } from "./common";
 import { CL_ATOM_MUL, isNaValence } from "./Scene3";
 
@@ -58,12 +58,24 @@ const Digits: React.FC<{ t: number; digits: string[]; times: number[]; size: num
   </span>
 );
 
-const Row: React.FC<{ children: React.ReactNode; size?: number }> = ({ children, size = 40 }) => <div style={{ fontSize: size, fontWeight: 700 }}>{children}</div>;
+const Row: React.FC<{ children: React.ReactNode; size?: number }> = ({ children, size = 40 }) => <div style={{ fontSize: size, fontWeight: 700, whiteSpace: "nowrap" }}>{children}</div>;
 const Muted: React.FC<{ children: React.ReactNode }> = ({ children }) => <span style={{ fontSize: 26, color: COLOURS.muted, fontWeight: 500 }}>{children}</span>;
 
 export const Scene4: React.FC<SceneProps> = ({ music = true, subs = true, audio = true }) => {
-  const { t, W: Wd, H } = useT();
-  const cam: Cam = camAt(t, [
+  const { t, W: Wd, H, tall } = useT();
+  // label positions: wide = side column, 9:16 = stacked under the particle
+  const P = (wideX: number, wideY: number, tallY: number) => ({ left: Wd * (tall ? 0.5 : wideX), top: H * (tall ? tallY : wideY) });
+  const TS = twoShot(true);
+  const cam: Cam = tall ? camAt(t, [
+    [0, TS],
+    [0.4, TS],
+    [2.2, frame(NA_X, ATOM_Y, 46, 0.235)],
+    [11.9, frame(NA_X, ATOM_Y, 46, 0.235)],
+    [13.4, frame(CL_X, ATOM_Y, 46, 0.235)],
+    [23.2, frame(CL_X, ATOM_Y, 46, 0.235)],
+    [24.4, TS],
+    [34, TS],
+  ]) : camAt(t, [
     [0, TWO_SHOT],
     [0.4, TWO_SHOT],
     [2.2, { x: NA_X + 3.8, y: ATOM_Y - 0.8, d: 19 }],
@@ -129,29 +141,29 @@ export const Scene4: React.FC<SceneProps> = ({ music = true, subs = true, audio 
       </Stage3D>
 
       {/* focus: darken the other particle behind the label panel */}
-      <AbsoluteFill style={{ opacity: k(t, [0.6, 2.0, 11.4, 12.4], [0, 1, 1, 0]), background: "linear-gradient(90deg, transparent 46%, rgba(7,13,31,0.88) 58%)" }} />
-      <AbsoluteFill style={{ opacity: k(t, [12.0, 13.4, 22.8, 23.8], [0, 1, 1, 0]), background: "linear-gradient(270deg, transparent 46%, rgba(7,13,31,0.88) 58%)" }} />
+      <AbsoluteFill style={{ opacity: tall ? 0 : k(t, [0.6, 2.0, 11.4, 12.4], [0, 1, 1, 0]), background: "linear-gradient(90deg, transparent 46%, rgba(7,13,31,0.88) 58%)" }} />
+      <AbsoluteFill style={{ opacity: tall ? 0 : k(t, [12.0, 13.4, 22.8, 23.8], [0, 1, 1, 0]), background: "linear-gradient(270deg, transparent 46%, rgba(7,13,31,0.88) 58%)" }} />
       {/* ---------- 4A: sodium ion (labels to the right) ---------- */}
-      <Label t={t} at={1.0} until={12.0} left={Wd * 0.73} top={H * 0.13}>
+      <Label t={t} at={1.0} until={12.0} {...P(0.73, 0.13, 0.415)}>
         {naIon ? (
           <Title title={<>Ion natrium, <Chem>Na^+</Chem></>} sub="(Sodium ion) – kation (cation)" colour={COLOURS.positive} />
         ) : (
           <Title title={<>Natrium, <Chem>Na</Chem></>} sub="(Sodium)" />
         )}
       </Label>
-      <Label t={t} at={W.naP} until={12.0} left={Wd * 0.73} top={H * 0.27}>
-        <Row><span style={{ color: COLOURS.sodium }}>11</span> proton <Muted>(tidak berubah)</Muted></Row>
+      <Label t={t} at={W.naP} until={12.0} {...P(0.73, 0.27, 0.465)}>
+        <Row size={tall ? 36 : 40}><span style={{ color: COLOURS.sodium }}>11</span> proton <Muted>(tidak berubah)</Muted></Row>
       </Label>
-      <Label t={t} at={W.naE} until={12.0} left={Wd * 0.73} top={H * 0.35}>
-        <Row><span style={{ color: COLOURS.electron }}>10</span> elektron <Muted>(11 − 1)</Muted></Row>
+      <Label t={t} at={W.naE} until={12.0} {...P(0.73, 0.35, 0.5)}>
+        <Row size={tall ? 36 : 40}><span style={{ color: COLOURS.electron }}>10</span> elektron <Muted>(11 − 1)</Muted></Row>
       </Label>
-      <Label t={t} at={W.naCharge} until={12.0} left={Wd * 0.73} top={H * 0.43}>
-        <Row>cas <span style={{ color: COLOURS.positive }}>+1</span> <Muted>(11 − 10 = +1)</Muted></Row>
+      <Label t={t} at={W.naCharge} until={12.0} {...P(0.73, 0.43, 0.535)}>
+        <Row size={tall ? 36 : 40}>cas <span style={{ color: COLOURS.positive }}>+1</span> <Muted>(11 − 10 = +1)</Muted></Row>
       </Label>
-      <Label t={t} at={W.naArr} until={12.0} left={Wd * 0.73} top={H * 0.52}>
+      <Label t={t} at={W.naArr} until={12.0} {...P(0.73, 0.52, 0.57)}>
         <Row size={30}><Muted>susunan elektron</Muted> <Digits t={t} digits={["2", "8"]} times={W.naDigits} size={44} /></Row>
       </Label>
-      <Label t={t} at={8.0} until={12.0} left={Wd * 0.73} top={H * 0.65}>
+      <Label t={t} at={8.0} until={12.0} {...P(0.73, 0.65, 0.62)}>
         <CardBox>
           <div style={{ fontSize: 22, color: COLOURS.muted }}>Persamaan setengah (half-equation)</div>
           <div style={{ fontSize: 44, fontWeight: 700 }}>
@@ -161,26 +173,26 @@ export const Scene4: React.FC<SceneProps> = ({ music = true, subs = true, audio 
       </Label>
 
       {/* ---------- 4B: chloride ion (labels to the left) ---------- */}
-      <Label t={t} at={12.5} until={23.3} left={Wd * 0.27} top={H * 0.13}>
+      <Label t={t} at={12.5} until={23.3} {...P(0.27, 0.13, 0.415)}>
         {t >= W.clIon ? (
           <Title title={<>Ion klorida, <Chem>Cl^-</Chem></>} sub="(Chloride ion) – anion" colour={COLOURS.negative} />
         ) : (
           <Title title={<>Klorin, <Chem>Cl</Chem></>} sub="(Chlorine)" />
         )}
       </Label>
-      <Label t={t} at={W.clP} until={23.3} left={Wd * 0.27} top={H * 0.27}>
-        <Row><span style={{ color: COLOURS.chlorine }}>17</span> proton <Muted>(tidak berubah)</Muted></Row>
+      <Label t={t} at={W.clP} until={23.3} {...P(0.27, 0.27, 0.465)}>
+        <Row size={tall ? 36 : 40}><span style={{ color: COLOURS.chlorine }}>17</span> proton <Muted>(tidak berubah)</Muted></Row>
       </Label>
-      <Label t={t} at={W.clE} until={23.3} left={Wd * 0.27} top={H * 0.35}>
-        <Row><span style={{ color: COLOURS.electron }}>18</span> elektron <Muted>(17 + 1)</Muted></Row>
+      <Label t={t} at={W.clE} until={23.3} {...P(0.27, 0.35, 0.5)}>
+        <Row size={tall ? 36 : 40}><span style={{ color: COLOURS.electron }}>18</span> elektron <Muted>(17 + 1)</Muted></Row>
       </Label>
-      <Label t={t} at={W.clCharge} until={23.3} left={Wd * 0.27} top={H * 0.43}>
-        <Row>cas <span style={{ color: COLOURS.negative }}>−1</span> <Muted>(17 − 18 = −1)</Muted></Row>
+      <Label t={t} at={W.clCharge} until={23.3} {...P(0.27, 0.43, 0.535)}>
+        <Row size={tall ? 36 : 40}>cas <span style={{ color: COLOURS.negative }}>−1</span> <Muted>(17 − 18 = −1)</Muted></Row>
       </Label>
-      <Label t={t} at={W.clArr} until={23.3} left={Wd * 0.27} top={H * 0.52}>
+      <Label t={t} at={W.clArr} until={23.3} {...P(0.27, 0.52, 0.57)}>
         <Row size={30}><Muted>susunan elektron</Muted> <Digits t={t} digits={["2", "8", "8"]} times={W.clDigits} size={44} /></Row>
       </Label>
-      <Label t={t} at={18.6} until={23.3} left={Wd * 0.27} top={H * 0.65}>
+      <Label t={t} at={18.6} until={23.3} {...P(0.27, 0.65, 0.62)}>
         <CardBox>
           <div style={{ fontSize: 22, color: COLOURS.muted }}>Persamaan setengah (half-equation)</div>
           <div style={{ fontSize: 44, fontWeight: 700 }}>
@@ -190,24 +202,24 @@ export const Scene4: React.FC<SceneProps> = ({ music = true, subs = true, audio 
       </Label>
 
       {/* ---------- 4C: comparison ---------- */}
-      <Label t={t} at={24.0} until={29.9} left={naPx.left} top={H * 0.1}>
+      <Label t={t} at={24.0} until={29.9} left={naPx.left} top={H * (tall ? 0.18 : 0.1)}>
         <Title size={0.85} title={<Chem>Na^+</Chem>} colour={COLOURS.positive} stats="11 p⁺ · 10 e⁻" />
         <div style={{ opacity: k(t, [W.smaller, W.smaller + 0.3], [0, 1]), transform: `scale(${t > W.smaller ? popIn(t, W.smaller) : 0})` }}>
           <Row size={32}><span style={{ color: COLOURS.positive }}>mengecil</span> <Muted>(smaller)</Muted></Row>
         </div>
       </Label>
-      <Label t={t} at={24.0} until={29.9} left={clPx.left} top={H * 0.1}>
+      <Label t={t} at={24.0} until={29.9} left={clPx.left} top={H * (tall ? 0.18 : 0.1)}>
         <Title size={0.85} title={<Chem>Cl^-</Chem>} colour={COLOURS.negative} stats="17 p⁺ · 18 e⁻" />
         <div style={{ opacity: k(t, [W.larger, W.larger + 0.3], [0, 1]), transform: `scale(${t > W.larger ? popIn(t, W.larger) : 0})` }}>
           <Row size={32}><span style={{ color: COLOURS.negative }}>membesar</span> <Muted>(larger)</Muted></Row>
         </div>
       </Label>
-      <Label t={t} at={W.protons} until={29.9} left={Wd * 0.5} top={H * 0.73}>
-        <div style={{ fontSize: 32, fontWeight: 700, background: "rgba(7,13,31,0.7)", padding: "6px 18px", borderRadius: 12 }}>
+      <Label t={t} at={W.protons} until={29.9} left={Wd * 0.5} top={H * (tall ? 0.565 : 0.73)}>
+        <div style={{ fontSize: 32, fontWeight: 700, background: "rgba(7,13,31,0.7)", padding: "6px 18px", borderRadius: 12, display: "inline-block" }}>
           Bilangan proton tidak berubah <Muted>(number of protons unchanged: 11 and 17)</Muted>
         </div>
       </Label>
-      <Label t={t} at={W.smaller + 0.3} until={29.9} left={Wd * 0.5} top={H * 0.05}>
+      <Label t={t} at={W.smaller + 0.3} until={29.9} left={Wd * 0.5} top={H * (tall ? 0.625 : 0.05)}>
         <div style={{ fontSize: 22, color: COLOURS.muted, display: "flex", alignItems: "center", gap: 10 }}>
           <span style={{ display: "inline-block", width: 46, borderTop: "3px dashed #fff" }} /> = saiz atom asal (original atom size)
         </div>
@@ -220,28 +232,28 @@ export const Scene4: React.FC<SceneProps> = ({ music = true, subs = true, audio 
         return (
           <AbsoluteFill style={{ opacity: o }}>
             <AbsoluteFill style={{ background: "rgba(7,13,31,0.6)" }} />
-            <div style={{ position: "absolute", left: (Wd - 1300) / 2, top: H * 0.07, width: 1300, height: 660, background: "#f7f9ff", borderRadius: 26, border: "2px solid #d5dcf0", color: "#1d2340", transform: `scale(${0.96 + 0.04 * o})`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 40 }}>
+            <div style={{ position: "absolute", left: (Wd - (tall ? 980 : 1300)) / 2, top: H * (tall ? 0.1 : 0.07), width: tall ? 980 : 1300, height: tall ? 1060 : 660, background: "#f7f9ff", borderRadius: 26, border: "2px solid #d5dcf0", color: "#1d2340", transform: `scale(${0.96 + 0.04 * o})`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
+              <div style={{ display: "flex", flexDirection: tall ? "column" : "row", alignItems: "center", gap: tall ? 0 : 40 }}>
                 <div style={{ textAlign: "center" }}>
-                  <ShellDiagram species={SODIUM_ION} size={420} shellStep={54} highlightTransferred={false} />
+                  <ShellDiagram species={SODIUM_ION} size={tall ? 360 : 420} shellStep={tall ? 46 : 54} highlightTransferred={false} />
                   <div style={{ fontSize: 32, fontWeight: 700 }}><Chem>[Na]^+</Chem> · 2.8</div>
                 </div>
-                <div style={{ fontSize: 60, fontWeight: 700 }}>+</div>
+                <div style={{ fontSize: tall ? 50 : 60, fontWeight: 700, lineHeight: 1 }}>+</div>
                 <div style={{ textAlign: "center" }}>
-                  <ShellDiagram species={CHLORIDE_ION} size={420} shellStep={54} />
+                  <ShellDiagram species={CHLORIDE_ION} size={tall ? 360 : 420} shellStep={tall ? 46 : 54} />
                   <div style={{ fontSize: 32, fontWeight: 700 }}><Chem>[Cl]^-</Chem> · 2.8.8</div>
                 </div>
               </div>
-              <div style={{ fontSize: 30, fontWeight: 700, marginTop: 10, transform: `scale(${popIn(t, 31.0)})` }}>
+              <div style={{ fontSize: 30, fontWeight: 700, marginTop: 10, padding: "0 30px", transform: `scale(${popIn(t, 31.0)})` }}>
                 Kedua-dua ion: susunan elektron <span style={{ color: "#c77800" }}>oktet yang stabil</span>
               </div>
-              <div style={{ fontSize: 22, color: "#5b6385" }}>(Both ions: stable octet electron arrangement – 8 electrons in the outermost shell)</div>
+              <div style={{ fontSize: 22, color: "#5b6385", padding: "0 30px" }}>(Both ions: stable octet electron arrangement – 8 electrons in the outermost shell)</div>
             </div>
           </AbsoluteFill>
         );
       })()}
 
-      {subs ? <Subtitles cues={sceneCues(4)} /> : null}
+      {subs ? <Subtitles cues={sceneCues(4, subCues(tall))} tall={tall} /> : null}
       {audio ? (
         <>
           <Voice scene={4} />

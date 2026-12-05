@@ -10,7 +10,7 @@ import { CHLORIDE_ION, COLOURS, LATTICE, SODIUM_ION } from "../science/constants
 import { Subtitles, sceneCues } from "../components/Subtitles";
 import {
   ATOM_Y, Background, CL_X, Cam, CardBox, Label, NA_X, SceneMusic, SceneProps, Sfx, Stage3D, TWO_SHOT, Title, Voice,
-  camAt, k, kl, popIn, toPx, useT,
+  camAt, frame, k, kl, popIn, subCues, toPx, twoShot, useT,
 } from "./common";
 import { CL_ION_R, NA_ION_R } from "./Scene4";
 
@@ -20,6 +20,7 @@ export const SCENE5_SECONDS = 17;
 export const LAT_SCALE = 2.1;
 export const LAT_SPACING = 1.25;
 export const LAT_POS: [number, number, number] = [0, ATOM_Y, 0];
+export const LAT_CAM_TALL: Cam = frame(0, ATOM_Y, 48, 0.38); // 9:16 lattice framing (Scenes 5-6)
 export const LAT_ION_SCALE = 0.8; // smaller than touching ("expanded view") so the centre ion stays visible
 const R_CL = LAT_SPACING * 0.36 * LAT_SCALE * LAT_ION_SCALE;
 const R_NA = R_CL * LATTICE.ionRadiusRatio;
@@ -66,8 +67,14 @@ const Sphere: React.FC<{ na: boolean; pos: [number, number, number]; r: number }
 };
 
 export const Scene5: React.FC<SceneProps> = ({ music = true, subs = true, audio = true }) => {
-  const { t, W: Wd, H } = useT();
-  const cam: Cam = camAt(t, [
+  const { t, W: Wd, H, tall } = useT();
+  const cam: Cam = tall ? camAt(t, [
+    [0, twoShot(true)],
+    [4.2, twoShot(true)],
+    [11.8, frame(-0.1, ATOM_Y, 60, 0.37)],
+    [13.2, LAT_CAM_TALL],
+    [17, LAT_CAM_TALL],
+  ]) : camAt(t, [
     [0, TWO_SHOT],
     [4.2, TWO_SHOT],
     [11.8, { x: 0, y: 0.2, d: 27 }],
@@ -140,12 +147,12 @@ export const Scene5: React.FC<SceneProps> = ({ music = true, subs = true, audio 
       <Label t={t} at={W.attract + 0.6} until={12.1} left={clPx.left} top={clPx.top + CL_ION_R * scalePx + 40}>
         <Title size={0.7} title={<>ion negatif <Chem>Cl^-</Chem></>} sub="(negative ion)" colour={COLOURS.negative} />
       </Label>
-      <Label t={t} at={W.menarik} until={W.strong + 0.4} left={Wd * 0.5} top={H * 0.12}>
+      <Label t={t} at={W.menarik} until={W.strong + 0.4} left={Wd * 0.5} top={H * (tall ? 0.17 : 0.12)}>
         <Title title="Saling menarik!" sub="(Attract each other)" colour={COLOURS.transferred} />
         <div style={{ fontSize: 56, color: COLOURS.transferred, letterSpacing: 30, marginTop: -4 }}>→ ←</div>
       </Label>
       {/* 5B */}
-      <Label t={t} at={W.strong} until={12.1} left={Wd * 0.5} top={H * 0.12}>
+      <Label t={t} at={W.strong} until={12.1} left={Wd * 0.5} top={H * (tall ? 0.16 : 0.12)}>
         <CardBox>
           <div style={{ fontSize: 26, color: COLOURS.muted }}>daya tarikan kuat antara ion bercas berlawanan (strong attraction between oppositely charged ions)</div>
           {t > W.electrostatic ? (
@@ -162,24 +169,24 @@ export const Scene5: React.FC<SceneProps> = ({ music = true, subs = true, audio 
         </CardBox>
       </Label>
       {/* 5C */}
-      <Label t={t} at={W.allDirections} until={17.6} left={Wd * 0.5} top={H * 0.1}>
+      <Label t={t} at={W.allDirections} until={17.6} left={Wd * 0.5} top={H * (tall ? 0.125 : 0.1)}>
         <Title title="Ke semua arah" sub="(In all directions)" colour={COLOURS.transferred} />
       </Label>
-      <Label t={t} at={13.4} until={17.6} left={Wd * 0.83} top={H * 0.66}>
+      <Label t={t} at={13.4} until={17.6} left={Wd * (tall ? 0.5 : 0.83)} top={H * (tall ? 0.628 : 0.66)}>
         <div style={{ fontSize: 22, color: COLOURS.muted, textAlign: "center" }}>
           ion dipermudahkan sebagai sfera
-          <br />
+          {tall ? " " : <br />}
           (ions simplified as spheres)
         </div>
       </Label>
-      <Label t={t} at={14.2} until={17.6} left={Wd * 0.17} top={H * 0.62}>
+      <Label t={t} at={14.2} until={17.6} left={Wd * (tall ? 0.5 : 0.17)} top={H * (tall ? 0.6 : 0.62)}>
         <div style={{ fontSize: 26, textAlign: "center" }}>
           <span style={{ color: COLOURS.sodium, fontWeight: 700 }}>● Na⁺</span>&nbsp;&nbsp;<span style={{ color: COLOURS.chlorine, fontWeight: 700 }}>● Cl⁻</span>
-          <div style={{ fontSize: 22, color: COLOURS.muted }}>1 ion → 6 jiran (6 neighbours)</div>
+          {tall ? <span style={{ fontSize: 22, color: COLOURS.muted }}>&nbsp;&nbsp;1 ion → 6 jiran (6 neighbours)</span> : <div style={{ fontSize: 22, color: COLOURS.muted }}>1 ion → 6 jiran (6 neighbours)</div>}
         </div>
       </Label>
 
-      {subs ? <Subtitles cues={sceneCues(5)} /> : null}
+      {subs ? <Subtitles cues={sceneCues(5, subCues(tall))} tall={tall} /> : null}
       {audio ? (
         <>
           <Voice scene={5} />

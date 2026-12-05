@@ -33,6 +33,15 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Scene7" component={Scene7} durationInFrames={SCENE7_SECONDS * 30} fps={30} width={1920} height={1080} />
       <Composition id="EndCard" component={EndCard} durationInFrames={END_SECONDS * 30} fps={30} width={1920} height={1080} />
       <Composition id="Full" component={Full} durationInFrames={FULL_SECONDS * 30} fps={30} width={1920} height={1080} />
+      {/* 9:16 reframed version: same scenes, portrait layouts chosen from the composition size */}
+      <Composition id="Full9x16" component={Full} durationInFrames={FULL_SECONDS * 30} fps={30} width={1080} height={1920} />
+      <Composition id="Scene1v" component={Scene1} durationInFrames={SCENE1_SECONDS * 30} fps={30} width={1080} height={1920} />
+      <Composition id="Scene2v" component={Scene2} durationInFrames={SCENE2_SECONDS * 30} fps={30} width={1080} height={1920} />
+      <Composition id="Scene3v" component={Scene3} durationInFrames={SCENE3_SECONDS * 30} fps={30} width={1080} height={1920} />
+      <Composition id="Scene4v" component={Scene4} durationInFrames={SCENE4_SECONDS * 30} fps={30} width={1080} height={1920} />
+      <Composition id="Scene5v" component={Scene5} durationInFrames={SCENE5_SECONDS * 30} fps={30} width={1080} height={1920} />
+      <Composition id="Scene6v" component={Scene6} durationInFrames={SCENE6_SECONDS * 30} fps={30} width={1080} height={1920} />
+      <Composition id="Scene7v" component={Scene7} durationInFrames={SCENE7_SECONDS * 30} fps={30} width={1080} height={1920} />
       {/* Stage 4 storyboard */}
       <Still id="KF16" component={Keyframe} width={1920} height={1080} defaultProps={{ id: "2A", guides: true }} />
       <Still id="KF9" component={Keyframe} width={1080} height={1920} defaultProps={{ id: "2A", guides: true }} />

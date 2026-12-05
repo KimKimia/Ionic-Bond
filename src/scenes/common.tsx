@@ -19,6 +19,14 @@ export const ATOM_Y = 1.0;
 export const TWO_SHOT: Cam = { x: 0, y: 0, d: 30 };
 
 export type SceneProps = { music?: boolean; subs?: boolean; audio?: boolean };
+export const TAN = Math.tan(((FOV / 2) * Math.PI) / 180);
+// Camera that puts world point (x, y) at `frac` of the screen height (0.5 = centre) at distance d.
+export const frame = (x: number, y: number, d: number, frac = 0.5): Cam => ({ x, y: y - (0.5 - frac) * 2 * TAN * d, d });
+// 9:16 two-shot: both atoms in the upper half, room for labels above and cards/subtitles below.
+export const TALL_TWO_SHOT: Cam = frame(-0.2, ATOM_Y, 66, 0.36);
+export const twoShot = (tall: boolean) => (tall ? TALL_TWO_SHOT : TWO_SHOT);
+// 9:16 subtitle line length (narrower screen)
+export const subCues = (tall: boolean) => (tall ? 34 : 52);
 export type Cam = { x: number; y: number; d: number };
 
 export const ease = Easing.bezier(0.45, 0, 0.25, 1);
@@ -31,7 +39,7 @@ export const kl = (t: number, times: number[], values: number[]) =>
 export const useT = () => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
-  return { t: frame / fps, fps, W: width, H: height, frame };
+  return { t: frame / fps, fps, W: width, H: height, frame, tall: height > width };
 };
 
 // Camera keyframes: list of [time, cam]; eased between neighbours.
@@ -98,6 +106,8 @@ export const Label: React.FC<{
   children: React.ReactNode;
   anchor?: "centre" | "top";
 }> = ({ t, at, until, left, top, children, anchor = "centre" }) => {
+  const { width, height } = useVideoConfig();
+  const tall = height > width;
   const o = k(t, [at, at + 0.4, until - 0.35, until], [0, 1, 1, 0]);
   if (o <= 0.001) return null;
   const dy = k(t, [at, at + 0.4], [16, 0]);
@@ -110,7 +120,8 @@ export const Label: React.FC<{
         opacity: o,
         transform: anchor === "centre" ? "translate(-50%, -50%)" : "translateX(-50%)",
         textAlign: "center",
-        whiteSpace: "nowrap",
+        whiteSpace: tall ? "normal" : "nowrap",
+        width: tall ? width * 0.92 : undefined,
       }}
     >
       {children}
@@ -132,7 +143,10 @@ export const Title: React.FC<{ title: React.ReactNode; sub?: React.ReactNode; st
   </>
 );
 
-export const CardBox: React.FC<{ children: React.ReactNode; light?: boolean; width?: number; border?: string }> = ({ children, light, width, border }) => (
+export const CardBox: React.FC<{ children: React.ReactNode; light?: boolean; width?: number; border?: string }> = ({ children, light, width, border }) => {
+  const vc = useVideoConfig();
+  const tall = vc.height > vc.width;
+  return (
   <div
     style={{
       background: light ? "#f7f9ff" : "rgba(10,20,46,0.9)",
@@ -141,14 +155,18 @@ export const CardBox: React.FC<{ children: React.ReactNode; light?: boolean; wid
       borderRadius: 22,
       padding: "18px 32px",
       textAlign: "center",
-      width,
+      width: width && tall ? Math.min(width, vc.width * 0.92) : width,
+      maxWidth: tall ? vc.width * 0.92 : undefined,
+      boxSizing: tall ? "border-box" : undefined,
+      display: tall ? "inline-block" : undefined,
       whiteSpace: "normal",
       boxShadow: "0 10px 40px rgba(0,0,0,0.35)",
     }}
   >
     {children}
   </div>
-);
+  );
+};
 
 // ---------- audio ----------
 export const Voice: React.FC<{ scene: number }> = ({ scene }) => {
