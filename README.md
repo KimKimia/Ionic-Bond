@@ -5,7 +5,9 @@
 Process shown: Atom → Electron transfer → Ion formation → Electrostatic attraction → Ionic lattice (NaCl).
 
 ## Status
-Stages 1–4 approved (script v1.1, narration in the owner's own voice – audio kept private; storyboard v1). Scene 1 approved. Scenes 2–7 + end card produced (owner asked for one combined review of the full 16:9 film, 164 s). Next: owner's refinement notes, then 9:16 version and final exports (need the owner's go-ahead).
+**Complete (5 Dec 2026).** Full film approved by the owner. Final exports: 16:9 1080p, 16:9 4K and 9:16 1080p (164 s each, bilingual subtitles burned in), plus BM / EN / bilingual SRT files in `06-subtitles/`.
+The MP4s contain the owner's voice and are kept **outside** this public repository.
+See `docs/user-guide.md` (how to use and change the video) and `03-science/final-science-review.md` (science check).
 
 ## Folders
 | Folder | Contents |
