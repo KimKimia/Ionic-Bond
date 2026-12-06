@@ -13,12 +13,17 @@ import { Scene5, SCENE5_SECONDS } from "./scenes/Scene5";
 import { Scene6, SCENE6_SECONDS } from "./scenes/Scene6";
 import { Scene7, SCENE7_SECONDS, EndCard, END_SECONDS } from "./scenes/Scene7";
 import { Full, FULL_SECONDS } from "./scenes/Full";
+import { StyleAtoms, StyleLattice, StyleTransfer } from "./versionB/StyleFrames";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
       {/* Stage 1 technical test only - not part of the final video */}
       <Composition id="TestAtom" component={TestAtom} durationInFrames={150} fps={30} width={1920} height={1080} />
+      {/* Version B (tabletop look): style frames for approval */}
+      <Still id="B-Style1-Atoms" component={StyleAtoms} width={1920} height={1080} />
+      <Still id="B-Style2-Transfer" component={StyleTransfer} width={1920} height={1080} />
+      <Still id="B-Style3-Lattice" component={StyleLattice} width={1920} height={1080} />
       {/* Stage 2 reference images */}
       <Still id="ContinuitySheetA" component={ContinuitySheetA} width={1920} height={1080} />
       <Still id="ContinuitySheetB" component={ContinuitySheetB} width={1920} height={1080} />

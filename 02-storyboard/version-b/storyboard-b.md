@@ -1,4 +1,6 @@
-# Version B: character film – pre-production pack (for approval)
+# Version B: character film – pre-production pack (SUPERSEDED)
+
+> **Superseded on 6 Dec 2026.** The owner stopped the character direction ("do not use what I just gave to you"). Version B now uses the tabletop model look (`src/versionB/`). Kept as a record only.
 
 **Status:** presented for approval, 6 Dec 2026. No Version B scene is produced until the owner approves this pack. After that, one scene at a time, each with a preview and the owner's explicit approval.
 
