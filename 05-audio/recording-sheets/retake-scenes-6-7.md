@@ -46,6 +46,7 @@ The files stay private: they are not put in the GitHub repository.
 |---|---|---|
 | Scene 6 title (about 2:07) | Lebih sejuta trilion ion (More than a million trillion ions…) | Lebih seribu juta trilion ion (More than a billion trillion ions…) |
 | Scene 6 card (about 2:16) | Kisi ionik (Ionic lattice) | Kekisi (Ionic lattice) |
+| Scene 6 ratio card (about 2:19) | nisbah dalam kisi gergasi | nisbah dalam kekisi gergasi |
 | Scene 7 recap step 5 (about 2:33) | Kisi ionik (Ionic lattice) | Kekisi (Ionic lattice) |
 | Subtitles 6.2, 6.3, 7.1 (burned in and SRT) | old words | new words |
 | Scene 6 and 7 animation timing | — | re-timed to your new reading |
