@@ -11,6 +11,7 @@ import { fontFamily } from "../fonts";
 import { COLOURS } from "../science/constants";
 import { Subtitles, sceneCues, NARRATION_OFFSET } from "../components/Subtitles";
 import type { SceneProps } from "./common";
+import { designT, realT } from "./timewarp";
 
 export const SCENE1_SECONDS = 16;
 const ease = Easing.bezier(0.45, 0, 0.25, 1);
@@ -107,7 +108,8 @@ export const Scene1: React.FC<SceneProps> = ({ music = true, subs = true, audio 
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const tall = height > width;
-  const t = frame / fps;
+  const rt = frame / fps; // real time (idle motion)
+  const t = designT(1, rt); // design time (follows the narration)
 
   const flash = k(t, [8.0, 8.35, 9.4], [0, 1.25, 0]);
   const crystals = k(t, [9.0, 11.0], [0, 1]);
@@ -119,11 +121,11 @@ export const Scene1: React.FC<SceneProps> = ({ music = true, subs = true, audio 
   const kGo = k(t, [13.9, 14.6], [0, 1]);
   const kRest = tall ? [DISH_X + 1.5, 1.5] : [DISH_X + 2.6, 1.4];
   const kx = kRest[0] + 5.4 * (1 - kIn) + (LENS[0] - kRest[0]) * kGo;
-  const ky = kRest[1] + Math.sin(t * 2.2) * 0.08 * (1 - kGo) + (LENS[1] - kRest[1]) * kGo;
+  const ky = kRest[1] + Math.sin(rt * 2.2) * 0.08 * (1 - kGo) + (LENS[1] - kRest[1]) * kGo;
   const kz = 2 + (LENS[2] - 2) * kGo;
   const face = k(t, [13.9, 14.3], [1, 0]);
   const tilt = t > 12.9 && t < 13.9 ? Math.sin((t - 12.9) * Math.PI * 2) * 0.22 : 0;
-  const blink = Math.abs(((t * 0.8) % 1) - 0.5) < 0.02 ? 0.15 : 1;
+  const blink = Math.abs(((rt * 0.8) % 1) - 0.5) < 0.02 ? 0.15 : 1;
   const qOpacity = k(t, [13.0, 13.2, 13.8, 14.0], [0, 1, 1, 0]);
   const qScale = k(t, [13.0, 13.25], [0.3, 1]);
   const glare = k(t, [0.4, 3.4], [-1.2, 1.2]);
@@ -145,7 +147,7 @@ export const Scene1: React.FC<SceneProps> = ({ music = true, subs = true, audio 
             <SodiumBlock />
           </group>
           {/* 1B chlorine */}
-          <group position={[FLASK_X - (tall ? 0 : 1.4), tall ? 0.4 : 0.0, 0]} scale={1.1} rotation={[0, t * 0.15, 0]}>
+          <group position={[FLASK_X - (tall ? 0 : 1.4), tall ? 0.4 : 0.0, 0]} scale={1.1} rotation={[0, rt * 0.15, 0]}>
             <ChlorineFlask />
           </group>
           <group position={tall ? [FLASK_X + 1.75, -2.0, 1.5] : [FLASK_X + 2.9, 0.6, 0.5]} scale={inset * (tall ? 0.72 : 1.0)}>
@@ -157,7 +159,7 @@ export const Scene1: React.FC<SceneProps> = ({ music = true, subs = true, audio 
               <ringGeometry args={[1.45, 1.55, 64]} />
               <meshBasicMaterial color={COLOURS.transferred} />
             </mesh>
-            <group position={[0, 0.25, 0.2]} rotation={[0, 0, t * 0.3]}>
+            <group position={[0, 0.25, 0.2]} rotation={[0, 0, rt * 0.3]}>
               <Cl2Molecules />
             </group>
           </group>
@@ -248,29 +250,29 @@ export const Scene1: React.FC<SceneProps> = ({ music = true, subs = true, audio 
           <Sequence from={Math.round(NARRATION_OFFSET * fps)}>
             <Audio src={staticFile("audio/voice/scene1.wav")} />
           </Sequence>
-          {music ? <Audio src={staticFile("audio/music/bed.ogg")} volume={(f) => interpolate(f, [0, 15, 13.9 * fps, 14.5 * fps], [0, 1, 1, 0.75], { extrapolateRight: "clamp" })} /> : null}
-          <Sequence from={Math.round(3.5 * fps)}>
+          {music ? <Audio src={staticFile("audio/music/bed.ogg")} volume={(f) => interpolate(f, [0, 15, realT(1, 13.9) * fps, realT(1, 14.5) * fps], [0, 1, 1, 0.75], { extrapolateRight: "clamp" })} /> : null}
+          <Sequence from={Math.round(realT(1, 3.5) * fps)}>
             <Audio src={staticFile("audio/sfx/whoosh.wav")} volume={0.22} />
           </Sequence>
-          <Sequence from={Math.round(7.2 * fps)}>
+          <Sequence from={Math.round(realT(1, 7.2) * fps)}>
             <Audio src={staticFile("audio/sfx/whoosh.wav")} volume={0.22} />
           </Sequence>
-          <Sequence from={Math.round(7.95 * fps)}>
+          <Sequence from={Math.round(realT(1, 7.95) * fps)}>
             <Audio src={staticFile("audio/sfx/fwoomp.wav")} volume={0.35} />
           </Sequence>
-          <Sequence from={Math.round(9.2 * fps)}>
+          <Sequence from={Math.round(realT(1, 9.2) * fps)}>
             <Audio src={staticFile("audio/sfx/sparkle.wav")} volume={0.14} />
           </Sequence>
-          <Sequence from={Math.round(11.95 * fps)}>
+          <Sequence from={Math.round(realT(1, 11.95) * fps)}>
             <Audio src={staticFile("audio/sfx/whoosh.wav")} volume={0.18} />
           </Sequence>
-          <Sequence from={Math.round(12.7 * fps)}>
+          <Sequence from={Math.round(realT(1, 12.7) * fps)}>
             <Audio src={staticFile("audio/sfx/blip.wav")} volume={0.18} />
           </Sequence>
-          <Sequence from={Math.round(13.0 * fps)}>
+          <Sequence from={Math.round(realT(1, 13.0) * fps)}>
             <Audio src={staticFile("audio/sfx/pop.wav")} volume={0.2} />
           </Sequence>
-          <Sequence from={Math.round(14.0 * fps)}>
+          <Sequence from={Math.round(realT(1, 14.0) * fps)}>
             <Audio src={staticFile("audio/sfx/rise.wav")} volume={0.28} />
           </Sequence>
         </>

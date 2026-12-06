@@ -172,7 +172,7 @@ const DotCrossTall: React.FC<{ t: number; Wd: number; H: number; o: number }> = 
 };
 
 export const Scene3: React.FC<SceneProps> = ({ music = true, subs = true, audio = true }) => {
-  const { t, W: Wd, H, tall } = useT();
+  const { t, rt, W: Wd, H, tall } = useT(3);
   const TS = twoShot(true);
   const cam: Cam = tall ? camAt(t, [
     [0, TS],
@@ -203,7 +203,7 @@ export const Scene3: React.FC<SceneProps> = ({ music = true, subs = true, audio 
   const landed = t >= LAND;
   const e = landed ? END : arcPoint(START, END, ARC_H, p);
   const ring = t >= DEPART - 0.05;
-  const watchGlow = k(t, [0.8, 1.2, 3.6, DEPART], [0, 1, 1, 0.3]) * (0.65 + 0.35 * Math.sin(t * 7));
+  const watchGlow = k(t, [0.8, 1.2, 3.6, DEPART], [0, 1, 1, 0.3]) * (0.65 + 0.35 * Math.sin(rt * 7));
   const arcO = k(t, [DEPART, DEPART + 0.2, 11.5, 12.2], [0, 1, 1, 0.0]);
   const goldPulse = k(t, [W.gold, W.gold + 0.3, 17.8, 18.5], [0, 1, 1, 0]) * (0.6 + 0.4 * Math.sin((t - W.gold) * 5));
   const own = k(t, [LAND - 0.25, LAND], [0, 1]);
@@ -308,6 +308,7 @@ export const Scene3: React.FC<SceneProps> = ({ music = true, subs = true, audio 
           <Voice scene={3} />
           {music ? <SceneMusic seconds={SCENE3_SECONDS} startAt={43} /> : null}
           <Sfx
+            scene={3}
             cues={[
               [W.watch, "sparkle", 0.12],
               [DEPART - 0.1, "whoosh", 0.24],

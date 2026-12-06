@@ -30,11 +30,11 @@ const Chip: React.FC<{ title: React.ReactNode; bm: string; en: string; colour: s
 );
 
 export const Scene7: React.FC<SceneProps> = ({ music = true, subs = true, audio = true }) => {
-  const { t, W: Wd, H, tall } = useT();
+  const { t, rt, W: Wd, H, tall } = useT(7);
   const recapO = k(t, [0, 0.3, 8.9, 9.4], [0, 1, 1, 0]);
   const saltO = k(t, [8.9, 9.5], [0, 1]);
   const push = k(t, [9, 15], [0, 1]);
-  const blink = Math.abs(((t * 0.7) % 1) - 0.5) < 0.025 ? 0.15 : 1;
+  const blink = Math.abs(((rt * 0.7) % 1) - 0.5) < 0.025 ? 0.15 : 1;
   const hop = t > W.bonding && t < W.bonding + 0.8 ? Math.sin(((t - W.bonding) / 0.8) * Math.PI) * 0.5 : 0;
   const w = tall ? 360 : 330;
 
@@ -69,7 +69,7 @@ export const Scene7: React.FC<SceneProps> = ({ music = true, subs = true, audio 
 
       {/* 7B: back to the salt we use every day */}
       <Stage3D cam={tall ? frame(1.3, -1.2, 21 - push * 1.5, 0.45) : { x: 0, y: 0, d: 15.5 - push * 1.2 }} opacity={saltO}>
-        <group position={[0.7, -1.5, 0]} rotation={[0.15, t * 0.08, 0]}>
+        <group position={[0.7, -1.5, 0]} rotation={[0.15, rt * 0.08, 0]}>
           <mesh position={[0, -0.55, 0]} rotation={[-Math.PI / 2, 0, 0]}>
             <circleGeometry args={[2.4, 64]} />
             <meshStandardMaterial color="#22305a" roughness={0.4} />
@@ -77,7 +77,7 @@ export const Scene7: React.FC<SceneProps> = ({ music = true, subs = true, audio 
           <SaltCrystals scale={1.0} />
         </group>
         <pointLight position={[0.7, 4, 6]} intensity={160} />
-        <group position={tall ? [3.0, -0.4 + Math.sin(t * 2.2) * 0.08 + hop, 1] : [4.9, 0.1 + Math.sin(t * 2.2) * 0.08 + hop, 1]} rotation={[0.05, -0.45, -0.08]} scale={tall ? 0.75 : 0.95}>
+        <group position={tall ? [3.0, -0.4 + Math.sin(rt * 2.2) * 0.08 + hop, 1] : [4.9, 0.1 + Math.sin(rt * 2.2) * 0.08 + hop, 1]} rotation={[0.05, -0.45, -0.08]} scale={tall ? 0.75 : 0.95}>
           <Kanta blink={blink} />
         </group>
       </Stage3D>
@@ -126,6 +126,7 @@ export const Scene7: React.FC<SceneProps> = ({ music = true, subs = true, audio 
           <Voice scene={7} />
           {music ? <SceneMusic seconds={SCENE7_SECONDS} startAt={146} /> : null}
           <Sfx
+            scene={7}
             cues={[
               ...STEPS.map((s): [number, string, number] => [s.at, "tick", 0.22]),
               [8.9, "whoosh", 0.16],

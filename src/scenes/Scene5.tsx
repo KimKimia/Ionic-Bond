@@ -67,7 +67,7 @@ const Sphere: React.FC<{ na: boolean; pos: [number, number, number]; r: number }
 };
 
 export const Scene5: React.FC<SceneProps> = ({ music = true, subs = true, audio = true }) => {
-  const { t, W: Wd, H, tall } = useT();
+  const { t, rt, W: Wd, H, tall } = useT(5);
   const cam: Cam = tall ? camAt(t, [
     [0, twoShot(true)],
     [4.2, twoShot(true)],
@@ -112,7 +112,7 @@ export const Scene5: React.FC<SceneProps> = ({ music = true, subs = true, audio 
               {/* gold marker retired after Scene 4: the electron is now just one of chloride's 18 */}
               <Atom3D species={CHLORIDE_ION} markTransferred={t < 0.5} />
             </group>
-            <FieldLines a={a + NA_ION_R} b={b - CL_ION_R} t={t} o={field} boost={boost} />
+            <FieldLines a={a + NA_ION_R} b={b - CL_ION_R} t={rt} o={field} boost={boost} />
           </>
         ) : null}
         {!latticeOn ? (
@@ -192,6 +192,7 @@ export const Scene5: React.FC<SceneProps> = ({ music = true, subs = true, audio 
           <Voice scene={5} />
           {music ? <SceneMusic seconds={SCENE5_SECONDS} startAt={104} /> : null}
           <Sfx
+            scene={5}
             cues={[
               [1.0, "hum", 0.12],
               [W.menarik, "pop", 0.16],

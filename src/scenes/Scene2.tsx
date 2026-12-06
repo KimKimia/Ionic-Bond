@@ -49,7 +49,7 @@ const Gather: React.FC<{ t: number; W: number; H: number; to: { left: number; to
 };
 
 export const Scene2: React.FC<SceneProps> = ({ music = true, subs = true, audio = true }) => {
-  const { t, W: Wd, H, tall } = useT();
+  const { t, rt, W: Wd, H, tall } = useT(2);
   // 9:16 positions: [left fraction, top fraction]
   const P = (wide: [number, number], tallPos: [number, number]) => (tall ? { left: Wd * tallPos[0], top: H * tallPos[1] } : { left: Wd * wide[0], top: H * wide[1] });
 
@@ -70,7 +70,7 @@ export const Scene2: React.FC<SceneProps> = ({ music = true, subs = true, audio 
   ]);
   // gentle 3D view that settles to straight-on for the transfer in Scene 3
   const settle = k(t, [23.5, 26.3], [0, 1]);
-  const rot: [number, number, number] = [-0.16 * (1 - settle), (0.2 + 0.07 * Math.sin(t * 0.35)) * (1 - settle), 0];
+  const rot: [number, number, number] = [-0.16 * (1 - settle), (0.2 + 0.07 * Math.sin(rt * 0.35)) * (1 - settle), 0];
 
   // sodium build
   const naNuc = popIn(t, W.naNucleus, 0.45);
@@ -92,7 +92,7 @@ export const Scene2: React.FC<SceneProps> = ({ music = true, subs = true, audio 
   // KANTA
   const kIn = popIn(t, W.kanta, 0.5) * k(t, [26.0, 26.9], [1, 0]);
   const kLook = Math.sin((t - W.kanta) * 1.6) * 0.25;
-  const blink = Math.abs(((t * 0.7) % 1) - 0.5) < 0.025 ? 0.15 : 1;
+  const blink = Math.abs(((rt * 0.7) % 1) - 0.5) < 0.025 ? 0.15 : 1;
 
   const naPx = toPx(cam, Wd, H, NA_X, ATOM_Y);
   const clPx = toPx(cam, Wd, H, CL_X, ATOM_Y);
@@ -132,7 +132,7 @@ export const Scene2: React.FC<SceneProps> = ({ music = true, subs = true, audio 
           </group>
         ) : null}
         {kIn > 0 ? (
-          <group position={[(tall ? -0.2 : 0.2) + k(t, [26.0, 26.9], [0, 2.5]), (tall ? -3.6 : -2.3) + Math.sin(t * 2.2) * 0.08 - k(t, [26.0, 26.9], [0, 1.5]), 3]} rotation={[0.1, -0.2 + kLook, -0.1]} scale={(tall ? 1.7 : 1.0) * kIn}>
+          <group position={[(tall ? -0.2 : 0.2) + k(t, [26.0, 26.9], [0, 2.5]), (tall ? -3.6 : -2.3) + Math.sin(rt * 2.2) * 0.08 - k(t, [26.0, 26.9], [0, 1.5]), 3]} rotation={[0.1, -0.2 + kLook, -0.1]} scale={(tall ? 1.7 : 1.0) * kIn}>
             <Kanta blink={blink} />
           </group>
         ) : null}
@@ -234,6 +234,7 @@ export const Scene2: React.FC<SceneProps> = ({ music = true, subs = true, audio 
           <Voice scene={2} />
           {music ? <SceneMusic seconds={SCENE2_SECONDS} startAt={16} /> : null}
           <Sfx
+            scene={2}
             cues={[
               [0.65, "pop", 0.14],
               ...[0, 1, 2, 3, 4].map((i): [number, string, number] => [W.naE + i * 0.2, "tick", 0.12]),

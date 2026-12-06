@@ -10,6 +10,7 @@ import { useThree } from "@react-three/fiber";
 import { fontFamily } from "../fonts";
 import { COLOURS } from "../science/constants";
 import { NARRATION_OFFSET } from "../components/Subtitles";
+import { designT, realT } from "./timewarp";
 
 export const FPS = 30;
 export const FOV = 28;
@@ -36,10 +37,12 @@ export const k = (t: number, times: number[], values: number[]) =>
 export const kl = (t: number, times: number[], values: number[]) =>
   interpolate(t, times, values, { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
-export const useT = () => {
+// t = design time of the scene (follows the narration through the time map); rt = real time (idle motion).
+export const useT = (scene?: number) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
-  return { t: frame / fps, fps, W: width, H: height, frame, tall: height > width };
+  const rt = frame / fps;
+  return { t: scene ? designT(scene, rt) : rt, rt, fps, W: width, H: height, frame, tall: height > width };
 };
 
 // Camera keyframes: list of [time, cam]; eased between neighbours.
@@ -179,12 +182,13 @@ export const Voice: React.FC<{ scene: number }> = ({ scene }) => {
 };
 
 export type SfxCue = [number, string, number]; // [time s, file name without .wav, volume]
-export const Sfx: React.FC<{ cues: SfxCue[] }> = ({ cues }) => {
+// Cue times are design times; with `scene` they are mapped onto the current narration.
+export const Sfx: React.FC<{ cues: SfxCue[]; scene?: number }> = ({ cues, scene }) => {
   const { fps } = useVideoConfig();
   return (
     <>
       {cues.map(([at, name, vol], i) => (
-        <Sequence key={i} from={Math.max(0, Math.round(at * fps))}>
+        <Sequence key={i} from={Math.max(0, Math.round((scene ? realT(scene, at) : at) * fps))}>
           <Audio src={staticFile(`audio/sfx/${name}.wav`)} volume={vol} />
         </Sequence>
       ))}

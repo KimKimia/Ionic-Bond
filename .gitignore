@@ -9,3 +9,4 @@ out/
 public/audio/voice/
 05-audio/voice-private/
 *.m4a
+__pycache__/

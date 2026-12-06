@@ -52,7 +52,7 @@ const Row: React.FC<{ children: React.ReactNode; size?: number }> = ({ children,
 const Muted: React.FC<{ children: React.ReactNode }> = ({ children }) => <span style={{ fontSize: 26, color: COLOURS.muted, fontWeight: 500 }}>{children}</span>;
 
 export const Scene4: React.FC<SceneProps> = ({ music = true, subs = true, audio = true }) => {
-  const { t, W: Wd, H, tall } = useT();
+  const { t, rt, W: Wd, H, tall } = useT(4);
   // label positions: wide = side column, 9:16 = stacked under the particle
   const P = (wideX: number, wideY: number, tallY: number) => ({ left: Wd * (tall ? 0.5 : wideX), top: H * (tall ? tallY : wideY) });
   const TS = twoShot(true);
@@ -249,6 +249,7 @@ export const Scene4: React.FC<SceneProps> = ({ music = true, subs = true, audio 
           <Voice scene={4} />
           {music ? <SceneMusic seconds={SCENE4_SECONDS} startAt={70} /> : null}
           <Sfx
+            scene={4}
             cues={[
               [0.5, "whoosh", 0.12],
               [W.naP, "tick", 0.16],

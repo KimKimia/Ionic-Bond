@@ -1,5 +1,7 @@
 """Clean one scene recording, extract the chosen take, shorten long pauses, align lines.
-usage: build_scene.py raw.m4a seg.json take_index lines.json out.wav out_lines.json"""
+usage: build_scene.py raw.m4a seg.json take_index lines.json out.wav out_lines.json [break_times]
+break_times (optional): comma-separated times (s, in raw.m4a) of the pauses between lines, e.g. mapped from an
+earlier reading with map_times.py; the nearest pause to each is used as the line break instead of the estimate."""
 import sys, json, re, subprocess, numpy as np
 raw, segf, ti, linesf, outw, outj = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4], sys.argv[5], sys.argv[6]
 SR = 48000
@@ -83,6 +85,20 @@ def dp(ci, li):
         if c0 + sub[0] < res[0]: res = (c0 + sub[0], (cj - 1,) + sub[1])
     return res
 cost, breaks = dp(0, 0)
+if len(sys.argv) > 7:  # forced line breaks: pause nearest to each given time
+    bt = [float(v) - max(0, a - 0.15) for v in sys.argv[7].split(",")]
+    for tb in bt:  # no real pause within 0.25 s: split the chunk at its quietest point near the given time
+        mids = [(C[i][1] + C[i + 1][0]) / 2 for i in range(len(C) - 1)]
+        if mids and min(abs(m - tb) for m in mids) < 0.25:
+            continue
+        ci = next(i for i, c in enumerate(C) if c[0] < tb < c[1])
+        lo, hi = int((tb - 0.3) / 0.02), int((tb + 0.3) / 0.02)
+        sp = (lo + int(np.argmin(e[lo:hi]))) * 0.02
+        C[ci:ci + 1] = [[C[ci][0], sp], [sp, C[ci][1]]]
+    gaps = [C[i + 1][0] - C[i][1] for i in range(len(C) - 1)]
+    mids = [(C[i][1] + C[i + 1][0]) / 2 for i in range(len(C) - 1)]
+    breaks = tuple(sorted(int(np.argmin([abs(m - t) for m in mids])) for t in bt))
+    assert len(set(breaks)) == nl - 1, "forced breaks must fall in different pauses"
 LINE_GAP, IN_GAP = 0.75, 0.42
 newgap = [min(g, LINE_GAP if i in breaks else IN_GAP) for i, g in enumerate(gaps)]
 # ---------- reassemble with short crossfades (keep natural room tone in gaps) ----------

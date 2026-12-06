@@ -1,171 +1,171 @@
 {
- "note": "Timing of the owner's recorded narration (audio itself is private and not in this repo). Line times are seconds from the start of each scene's narration clip.",
- "status": "approved 2026-12-04 (owner may re-record lines later)",
+ "note": "Timing of the owner's recorded narration (audio itself is private and not in this repo). Line times are seconds from the start of each scene's narration clip. Animation cues follow the new reading through 05-audio/time-warp.json.",
+ "status": "re-recorded 2026-12-06 (script v1.2, full retake of Scenes 1-7; takes chosen by Claude, owner may swap)",
  "scenes": [
   {
    "id": 1,
    "take": 1,
-   "narrationSeconds": 14.75,
+   "narrationSeconds": 14.44,
    "targetSecondsApproved": 16,
    "targetSecondsProposed": 16,
    "lines": [
     [
      0.0,
-     2.89
+     2.93
     ],
     [
-     3.52,
-     6.6
+     3.21,
+     6.45
     ],
     [
-     6.8,
-     11.6
+     6.67,
+     11.59
     ],
     [
-     11.78,
-     14.75
+     11.69,
+     14.44
     ]
    ]
   },
   {
    "id": 2,
-   "take": 2,
-   "narrationSeconds": 24.98,
+   "take": 3,
+   "narrationSeconds": 25.75,
    "targetSecondsApproved": 25,
    "targetSecondsProposed": 27,
    "lines": [
     [
      0.0,
-     7.41
+     8.07
     ],
     [
-     8.04,
-     11.24
+     8.7,
+     11.8
     ],
     [
-     11.87,
-     21.77
+     12.43,
+     22.49
     ],
     [
-     22.13,
-     24.98
+     23.12,
+     25.75
     ]
    ]
   },
   {
    "id": 3,
-   "take": 2,
-   "narrationSeconds": 24.32,
+   "take": 3,
+   "narrationSeconds": 23.64,
    "targetSecondsApproved": 30,
    "targetSecondsProposed": 27,
    "lines": [
     [
      0.0,
-     3.01
+     3.29
     ],
     [
-     3.23,
-     5.97
+     3.39,
+     6.01
     ],
     [
-     6.11,
-     10.93
+     6.17,
+     10.83
     ],
     [
-     11.25,
-     18.07
+     11.39,
+     17.55
     ],
     [
-     18.25,
-     24.32
+     17.91,
+     23.64
     ]
    ]
   },
   {
    "id": 4,
-   "take": 2,
-   "narrationSeconds": 32.85,
+   "take": 3,
+   "narrationSeconds": 30.67,
    "targetSecondsApproved": 30,
    "targetSecondsProposed": 34,
    "lines": [
     [
      0.0,
-     11.09
+     10.31
     ],
     [
-     11.72,
-     22.48
+     10.94,
+     20.6
     ],
     [
-     22.92,
-     29.02
+     20.94,
+     26.56
     ],
     [
-     29.16,
-     32.85
+     26.76,
+     30.67
     ]
    ]
   },
   {
    "id": 5,
-   "take": 1,
-   "narrationSeconds": 14.46,
+   "take": 2,
+   "narrationSeconds": 14.86,
    "targetSecondsApproved": 18,
    "targetSecondsProposed": 17,
    "lines": [
     [
      0.0,
-     3.53
+     3.79
     ],
     [
-     3.59,
-     11.33
+     4.17,
+     11.79
     ],
     [
-     11.57,
-     14.46
+     12.17,
+     14.86
     ]
    ]
   },
   {
    "id": 6,
-   "take": 2,
-   "narrationSeconds": 22.3,
+   "take": 3,
+   "narrationSeconds": 23.16,
    "targetSecondsApproved": 26,
    "targetSecondsProposed": 25,
    "lines": [
     [
      0.0,
-     4.51
+     4.55
     ],
     [
-     4.71,
-     10.13
+     4.61,
+     10.67
     ],
     [
-     10.63,
-     15.99
+     11.01,
+     16.61
     ],
     [
-     16.23,
-     22.3
+     16.93,
+     23.16
     ]
    ]
   },
   {
    "id": 7,
    "take": 2,
-   "narrationSeconds": 12.62,
+   "narrationSeconds": 13.16,
    "targetSecondsApproved": 15,
    "targetSecondsProposed": 15,
    "lines": [
     [
      0.0,
-     8.23
+     8.58
     ],
     [
-     8.51,
-     12.62
+     8.58,
+     13.16
     ]
    ]
   }

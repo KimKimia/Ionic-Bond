@@ -33,20 +33,20 @@ const isPair = (n: number, i: number, j: number, kk: number) => {
 };
 
 export const Scene6: React.FC<SceneProps> = ({ music = true, subs = true, audio = true }) => {
-  const { t, W: Wd, H, tall } = useT();
+  const { t, rt, W: Wd, H, tall } = useT(6);
   const cam: Cam = tall ? LAT_CAM_TALL : camAt(t, [
     [0, { x: 0, y: 0.1, d: 28 }],
     [25, { x: 0, y: 0.1, d: 28 }],
   ]);
   const top = (wide: number, tl: number) => H * (tall ? tl : wide);
-  const rot: [number, number, number] = [S5_END[0], S5_END[1] + t * 0.12, 0];
+  const rot: [number, number, number] = [S5_END[0], S5_END[1] + rt * 0.12, 0];
   const scale = k(t, [0, 0.6, 2.0, 5.3, 9.5, 16.8, 19.5], [LAT_SCALE, LAT_SCALE, LAT_SCALE * 1.1, LAT_SCALE * 1.1, 1.0, 1.0, 0.76]);
   const pos: [number, number, number] = [LAT_POS[0], LAT_POS[1] + k(t, [5.3, 9.5], [0, -0.2]), 0];
 
   // KANTA: "just one pair? No!" (shakes its head)
   const kIn = popIn(t, 1.8, 0.5) * k(t, [5.2, 6.0], [1, 0]);
   const shake = t > W.bukan && t < W.bukan + 1.3 ? Math.sin((t - W.bukan) * 14) * 0.45 * (1 - (t - W.bukan) / 1.3) : 0;
-  const blink = Math.abs(((t * 0.7) % 1) - 0.5) < 0.025 ? 0.15 : 1;
+  const blink = Math.abs(((rt * 0.7) % 1) - 0.5) < 0.025 ? 0.15 : 1;
 
   const n = t < 5.3 ? 3 : t < 16.9 ? 5 : 7;
   const appear = (i: number, j: number, kk: number) => {
@@ -78,7 +78,7 @@ export const Scene6: React.FC<SceneProps> = ({ music = true, subs = true, audio 
           />
         </group>
         {kIn > 0.001 ? (
-          <group position={tall ? [2.6, -3.0 + Math.sin(t * 2.2) * 0.08, 3] : [6.6, -0.6 + Math.sin(t * 2.2) * 0.08, 3]} rotation={[0.1, -0.5 + shake, 0.1]} scale={(tall ? 1.8 : 1.3) * kIn}>
+          <group position={tall ? [2.6, -3.0 + Math.sin(rt * 2.2) * 0.08, 3] : [6.6, -0.6 + Math.sin(rt * 2.2) * 0.08, 3]} rotation={[0.1, -0.5 + shake, 0.1]} scale={(tall ? 1.8 : 1.3) * kIn}>
             <Kanta blink={blink} />
           </group>
         ) : null}
@@ -141,6 +141,7 @@ export const Scene6: React.FC<SceneProps> = ({ music = true, subs = true, audio 
           <Voice scene={6} />
           {music ? <SceneMusic seconds={SCENE6_SECONDS} startAt={121} /> : null}
           <Sfx
+            scene={6}
             cues={[
               [0.6, "whoosh", 0.12],
               [1.8, "blip", 0.18],
