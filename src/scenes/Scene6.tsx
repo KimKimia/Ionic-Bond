@@ -1,5 +1,5 @@
-// Scene 6 - Kisi ionik (Ionic lattice), 25 s. Storyboard 6A-6D.
-// Science: a pinch of salt contains far more than a million trillion ions in a repeating 3D
+// Scene 6 - Kekisi ion (Ionic lattice), 25 s. Storyboard 6A-6D.
+// Science: a pinch of salt contains more than a billion trillion (10^21) ions in a repeating 3D
 // rock-salt arrangement; every ion has 6 nearest neighbours of opposite charge; Na+ : Cl- = 1 : 1,
 // so the formula is NaCl (a ratio in a giant lattice, not a molecule). No sticks between ions.
 import React from "react";
@@ -90,7 +90,7 @@ export const Scene6: React.FC<SceneProps> = ({ music = true, subs = true, audio 
       </Label>
       {/* 6B */}
       <Label t={t} at={W.million} until={11.2} left={Wd * 0.5} top={top(0.11, 0.14)}>
-        <Title title="Lebih sejuta trilion ion" sub="(More than a million trillion ions in a pinch of salt)" />
+        <Title title="Lebih seribu juta trilion ion" sub={<span style={{ textShadow: "0 0 6px #000, 0 0 12px #000, 0 0 18px rgba(0,0,0,0.9)" }}>(More than a billion trillion ions in a pinch of salt)</span>} />
         <div style={{ fontSize: 30, fontWeight: 700, color: COLOURS.electron, marginTop: 4, opacity: k(t, [W.threeD, W.threeD + 0.4], [0, 1]) }}>
           tersusun berulang-ulang dalam 3D <span style={{ fontSize: 22, color: COLOURS.muted, fontWeight: 500 }}>(repeating in 3D)</span>
         </div>
@@ -104,7 +104,7 @@ export const Scene6: React.FC<SceneProps> = ({ music = true, subs = true, audio 
           <div style={{ fontSize: 22, color: COLOURS.muted }}>(Each ion: 6 oppositely charged neighbours)</div>
           {t > W.kisi ? (
             <div style={{ fontSize: 50, fontWeight: 700, color: COLOURS.transferred, marginTop: 6, transform: `scale(${popIn(t, W.kisi)})` }}>
-              Kisi ionik <span style={{ fontSize: 26, color: COLOURS.muted, fontWeight: 500 }}>(Ionic lattice)</span>
+              Kekisi ion <span style={{ fontSize: 26, color: COLOURS.muted, fontWeight: 500 }}>(Ionic lattice)</span>
             </div>
           ) : null}
         </CardBox>
@@ -117,7 +117,7 @@ export const Scene6: React.FC<SceneProps> = ({ music = true, subs = true, audio 
             {t > W.formula ? <span style={{ display: "inline-block", transform: `scale(${popIn(t, W.formula)})` }}>&nbsp;→ <span style={{ color: COLOURS.transferred }}>NaCl</span></span> : null}
           </div>
           <div style={{ fontSize: 23, color: COLOURS.muted }}>
-            (nisbah dalam kisi gergasi, bukan molekul · a ratio in a giant lattice, not a molecule)
+            (nisbah dalam kekisi gergasi, bukan molekul · a ratio in a giant lattice, not a molecule)
           </div>
         </CardBox>
       </Label>

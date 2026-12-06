@@ -1,6 +1,6 @@
 {
-  "title": "Ikatan Ion: Dari Atom ke Kisi Ionik",
-  "version": "v1.1",
+  "title": "Ikatan Ion: Dari Atom ke Kekisi Ion",
+  "version": "v1.2",
   "language": "ms-MY",
   "notes": "Single source of truth for narration, subtitles and timing. 'spoken' is what the AI voice reads (numbers as words); 'bm' and 'en' are the subtitle lines.",
   "scenes": [
@@ -207,7 +207,7 @@
     },
     {
       "id": 6,
-      "titleBM": "Kisi ionik",
+      "titleBM": "Kekisi ion",
       "titleEN": "Ionic lattice",
       "targetSeconds": 25,
       "lines": [
@@ -219,14 +219,14 @@
         },
         {
           "id": "6.2",
-          "spoken": "Ada lebih sejuta trilion ion, tersusun berulang-ulang dalam tiga dimensi.",
-          "bm": "Ada lebih sejuta trilion ion, tersusun berulang-ulang dalam tiga dimensi.",
-          "en": "It has more than a million trillion ions, in a repeating 3D arrangement."
+          "spoken": "Ada lebih seribu juta trilion ion, tersusun berulang-ulang dalam tiga dimensi.",
+          "bm": "Ada lebih seribu juta trilion ion, tersusun berulang-ulang dalam tiga dimensi.",
+          "en": "It has more than a billion trillion ions, in a repeating 3D arrangement."
         },
         {
           "id": "6.3",
-          "spoken": "Setiap ion dikelilingi enam ion bercas berlawanan. Inilah kisi ionik.",
-          "bm": "Setiap ion dikelilingi enam ion bercas berlawanan. Inilah kisi ionik.",
+          "spoken": "Setiap ion dikelilingi enam ion bercas berlawanan. Inilah kekisi ion.",
+          "bm": "Setiap ion dikelilingi enam ion bercas berlawanan. Inilah kekisi ion.",
           "en": "Each ion is surrounded by six oppositely charged ions. This is an ionic lattice."
         },
         {
@@ -237,13 +237,13 @@
         }
       ],
       "labels": [
-        "Kisi ionik (Ionic lattice)",
+        "Kekisi ion (Ionic lattice)",
         "6 jiran bercas berlawanan (6 oppositely charged neighbours)",
         "Na⁺ : Cl⁻ = 1 : 1",
         "NaCl"
       ],
       "visual": "The pair is joined by more ions, building outwards in 3D into the rock-salt lattice while the camera slowly orbits. One Na⁺ is highlighted with dotted gold lines to its 6 Cl⁻ neighbours. Pull back: the outer layers fade to show the lattice continues. Ratio and formula appear last.",
-      "science": "F14, F15, F16. Count check: a pinch (~0.3 g) of NaCl contains ~6 × 10²¹ ions, comfortably more than a million trillion (10¹⁸). NaCl presented as a ratio, not a molecule."
+      "science": "F14, F15, F16. Count check: a pinch (~0.3 g) of NaCl contains ~6 × 10²¹ ions, more than a billion trillion (10²¹; true for any pinch of 0.05 g or more). NaCl presented as a ratio, not a molecule."
     },
     {
       "id": 7,
@@ -253,8 +253,8 @@
       "lines": [
         {
           "id": "7.1",
-          "spoken": "Ringkasnya: atom, pemindahan elektron, ion, tarikan elektrostatik, kisi ionik.",
-          "bm": "Ringkasnya: atom, pemindahan elektron, ion, tarikan elektrostatik, kisi ionik.",
+          "spoken": "Ringkasnya: atom, pemindahan elektron, ion, tarikan elektrostatik, kekisi ion.",
+          "bm": "Ringkasnya: atom, pemindahan elektron, ion, tarikan elektrostatik, kekisi ion.",
           "en": "In short: atoms, electron transfer, ions, electrostatic attraction, ionic lattice."
         },
         {
@@ -265,7 +265,7 @@
         }
       ],
       "labels": [
-        "Atom → Pemindahan elektron → Ion → Tarikan elektrostatik → Kisi ionik",
+        "Atom → Pemindahan elektron → Ion → Tarikan elektrostatik → Kekisi ion",
         "(Atom → Electron transfer → Ion → Electrostatic attraction → Ionic lattice)"
       ],
       "visual": "Five mini-panels light up left to right using the same visuals as the scenes; KANTA zooms back out to the salt crystals on line 7.2. End card (about 3 s, no narration): title and subject line (no voice credit).",
@@ -304,8 +304,8 @@
       "ta-ri-kan e-lek-tro-sta-tik"
     ],
     [
-      "kisi ionik",
-      "ki-si i-o-nik"
+      "kekisi ion",
+      "ke-ki-si i-on"
     ],
     [
       "oktet",
@@ -314,6 +314,10 @@
     [
       "zum",
       "zum (zoom)"
+    ],
+    [
+      "seribu juta trilion",
+      "se-ri-bu ju-ta tri-li-on (one big number)"
     ],
     [
       "NaCl",

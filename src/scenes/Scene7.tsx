@@ -17,7 +17,7 @@ const STEPS = [
   { img: "transfer", bm: "Pemindahan elektron", en: "Electron transfer", at: 3.02 },
   { img: "ion", bm: "Ion", en: "Ions", at: 4.8 },
   { img: "attraction", bm: "Tarikan elektrostatik", en: "Electrostatic attraction", at: 5.88 },
-  { img: "lattice", bm: "Kisi ionik", en: "Ionic lattice", at: 7.6 },
+  { img: "lattice", bm: "Kekisi ion", en: "Ionic lattice", at: 7.6 },
 ];
 const W = { short: 0.7, compound: 9.24, props: 10.64, bonding: 11.72 };
 
