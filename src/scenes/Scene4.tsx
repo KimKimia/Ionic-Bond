@@ -51,6 +51,34 @@ export const GhostRing: React.FC<{ r: number; opacity: number }> = ({ r, opacity
 const Row: React.FC<{ children: React.ReactNode; size?: number }> = ({ children, size = 40 }) => <div style={{ fontSize: size, fontWeight: 700, whiteSpace: "nowrap" }}>{children}</div>;
 const Muted: React.FC<{ children: React.ReactNode }> = ({ children }) => <span style={{ fontSize: 26, color: COLOURS.muted, fontWeight: 500 }}>{children}</span>;
 
+// 4D stable-octet card (exported so Version B can reuse it; `dim` only changes the backdrop colour behind it)
+export const OctetCard: React.FC<{ t: number; Wd: number; H: number; tall: boolean; dim?: string }> = ({ t, Wd, H, tall, dim = "rgba(7,13,31,0.6)" }) => {
+    const o = k(t, [W.octet - 0.1, W.octet + 0.5, 33.2, 33.8], [0, 1, 1, 0]);
+    if (o <= 0.001) return null;
+    return (
+      <AbsoluteFill style={{ opacity: o }}>
+        <AbsoluteFill style={{ background: dim }} />
+        <div style={{ position: "absolute", left: (Wd - (tall ? 980 : 1300)) / 2, top: H * (tall ? 0.1 : 0.07), width: tall ? 980 : 1300, height: tall ? 1060 : 660, background: "#f7f9ff", borderRadius: 26, border: "2px solid #d5dcf0", color: "#1d2340", transform: `scale(${0.96 + 0.04 * o})`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
+          <div style={{ display: "flex", flexDirection: tall ? "column" : "row", alignItems: "center", gap: tall ? 0 : 40 }}>
+            <div style={{ textAlign: "center" }}>
+              <ShellDiagram species={SODIUM_ION} size={tall ? 360 : 420} shellStep={tall ? 46 : 54} highlightTransferred={false} />
+              <div style={{ fontSize: 32, fontWeight: 700 }}><Chem>[Na]^+</Chem> · 2.8</div>
+            </div>
+            <div style={{ fontSize: tall ? 50 : 60, fontWeight: 700, lineHeight: 1 }}>+</div>
+            <div style={{ textAlign: "center" }}>
+              <ShellDiagram species={CHLORIDE_ION} size={tall ? 360 : 420} shellStep={tall ? 46 : 54} />
+              <div style={{ fontSize: 32, fontWeight: 700 }}><Chem>[Cl]^-</Chem> · 2.8.8</div>
+            </div>
+          </div>
+          <div style={{ fontSize: 30, fontWeight: 700, marginTop: 10, padding: "0 30px", transform: `scale(${popIn(t, 31.0)})` }}>
+            Kedua-dua ion: susunan elektron <span style={{ color: "#c77800" }}>oktet yang stabil</span>
+          </div>
+          <div style={{ fontSize: 22, color: "#5b6385", padding: "0 30px" }}>(Both ions: stable octet electron arrangement – 8 electrons in the outermost shell)</div>
+        </div>
+      </AbsoluteFill>
+    );
+};
+
 export const Scene4: React.FC<SceneProps> = ({ music = true, subs = true, audio = true }) => {
   const { t, rt, W: Wd, H, tall } = useT(4);
   // label positions: wide = side column, 9:16 = stacked under the particle
@@ -216,32 +244,7 @@ export const Scene4: React.FC<SceneProps> = ({ music = true, subs = true, audio 
       </Label>
 
       {/* ---------- 4D: stable octet (2D, dot-and-cross) ---------- */}
-      {(() => {
-        const o = k(t, [W.octet - 0.1, W.octet + 0.5, 33.2, 33.8], [0, 1, 1, 0]);
-        if (o <= 0.001) return null;
-        return (
-          <AbsoluteFill style={{ opacity: o }}>
-            <AbsoluteFill style={{ background: "rgba(7,13,31,0.6)" }} />
-            <div style={{ position: "absolute", left: (Wd - (tall ? 980 : 1300)) / 2, top: H * (tall ? 0.1 : 0.07), width: tall ? 980 : 1300, height: tall ? 1060 : 660, background: "#f7f9ff", borderRadius: 26, border: "2px solid #d5dcf0", color: "#1d2340", transform: `scale(${0.96 + 0.04 * o})`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
-              <div style={{ display: "flex", flexDirection: tall ? "column" : "row", alignItems: "center", gap: tall ? 0 : 40 }}>
-                <div style={{ textAlign: "center" }}>
-                  <ShellDiagram species={SODIUM_ION} size={tall ? 360 : 420} shellStep={tall ? 46 : 54} highlightTransferred={false} />
-                  <div style={{ fontSize: 32, fontWeight: 700 }}><Chem>[Na]^+</Chem> · 2.8</div>
-                </div>
-                <div style={{ fontSize: tall ? 50 : 60, fontWeight: 700, lineHeight: 1 }}>+</div>
-                <div style={{ textAlign: "center" }}>
-                  <ShellDiagram species={CHLORIDE_ION} size={tall ? 360 : 420} shellStep={tall ? 46 : 54} />
-                  <div style={{ fontSize: 32, fontWeight: 700 }}><Chem>[Cl]^-</Chem> · 2.8.8</div>
-                </div>
-              </div>
-              <div style={{ fontSize: 30, fontWeight: 700, marginTop: 10, padding: "0 30px", transform: `scale(${popIn(t, 31.0)})` }}>
-                Kedua-dua ion: susunan elektron <span style={{ color: "#c77800" }}>oktet yang stabil</span>
-              </div>
-              <div style={{ fontSize: 22, color: "#5b6385", padding: "0 30px" }}>(Both ions: stable octet electron arrangement – 8 electrons in the outermost shell)</div>
-            </div>
-          </AbsoluteFill>
-        );
-      })()}
+      <OctetCard t={t} Wd={Wd} H={H} tall={tall} />
 
       {subs ? <Subtitles cues={sceneCues(4, subCues(tall))} tall={tall} /> : null}
       {audio ? (

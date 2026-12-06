@@ -243,11 +243,11 @@ export const ModelAtom: React.FC<ModelAtomProps> = ({ species, position, height 
         ) : null}
         {species.charge !== 0 && badge > 0.001 ? (
           <group position={[(R + 0.3) * 0.74, (R + 0.3) * 0.74, 0.3]}>
-            <mesh castShadow>
+            {/* disc facing the camera (cylinder axis turned from y to z) */}
+            <mesh castShadow rotation={[Math.PI / 2, 0, 0]}>
               <cylinderGeometry args={[0.42, 0.42, 0.12, 40]} />
               <meshPhysicalMaterial color={species.charge > 0 ? COLOURS.positive : COLOURS.negative} roughness={0.25} clearcoat={1} transparent opacity={badge} />
             </mesh>
-            <group rotation={[Math.PI / 2, 0, 0]} />
             <TextSprite text={species.charge > 0 ? "+" : "−"} size={0.9} position={[0, 0, 0.1]} color="#ffffff" opacity={badge} />
           </group>
         ) : null}

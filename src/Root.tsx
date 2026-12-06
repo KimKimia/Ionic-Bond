@@ -17,6 +17,11 @@ import { StyleAtoms, StyleLattice, StyleTransfer } from "./versionB/StyleFrames"
 import { Scene1B, SCENE1B_SECONDS } from "./versionB/Scene1B";
 import { Scene2B, SCENE2B_SECONDS } from "./versionB/Scene2B";
 import { Scene3B, SCENE3B_SECONDS } from "./versionB/Scene3B";
+import { Scene4B, SCENE4B_SECONDS } from "./versionB/Scene4B";
+import { Scene5B, SCENE5B_SECONDS } from "./versionB/Scene5B";
+import { Scene6B, SCENE6B_SECONDS } from "./versionB/Scene6B";
+import { Scene7B, SCENE7B_SECONDS, EndCardB, ENDB_SECONDS } from "./versionB/Scene7B";
+import { FullB, FULLB_SECONDS } from "./versionB/FullB";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -30,6 +35,12 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="B-Scene1" component={Scene1B} durationInFrames={SCENE1B_SECONDS * 30} fps={30} width={1920} height={1080} />
       <Composition id="B-Scene2" component={Scene2B} durationInFrames={SCENE2B_SECONDS * 30} fps={30} width={1920} height={1080} />
       <Composition id="B-Scene3" component={Scene3B} durationInFrames={SCENE3B_SECONDS * 30} fps={30} width={1920} height={1080} />
+      <Composition id="B-Scene4" component={Scene4B} durationInFrames={SCENE4B_SECONDS * 30} fps={30} width={1920} height={1080} />
+      <Composition id="B-Scene5" component={Scene5B} durationInFrames={SCENE5B_SECONDS * 30} fps={30} width={1920} height={1080} />
+      <Composition id="B-Scene6" component={Scene6B} durationInFrames={SCENE6B_SECONDS * 30} fps={30} width={1920} height={1080} />
+      <Composition id="B-Scene7" component={Scene7B} durationInFrames={SCENE7B_SECONDS * 30} fps={30} width={1920} height={1080} />
+      <Composition id="B-EndCard" component={EndCardB} durationInFrames={ENDB_SECONDS * 30} fps={30} width={1920} height={1080} />
+      <Composition id="B-Full" component={FullB} durationInFrames={FULLB_SECONDS * 30} fps={30} width={1920} height={1080} />
       {/* Stage 2 reference images */}
       <Still id="ContinuitySheetA" component={ContinuitySheetA} width={1920} height={1080} />
       <Still id="ContinuitySheetB" component={ContinuitySheetB} width={1920} height={1080} />

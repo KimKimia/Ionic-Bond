@@ -1,4 +1,6 @@
 // Renders the Scene 7 recap thumbnails from the ACTUAL scene frames (no subtitles, no new designs).
+// `node tools/render_recap.mjs`   -> Version A (public/recap)
+// `node tools/render_recap.mjs B` -> Version B tabletop look (public/recapB, from the B-Scene compositions)
 import { bundle } from "@remotion/bundler";
 import { renderStill, selectComposition } from "@remotion/renderer";
 import path from "node:path";
@@ -9,18 +11,19 @@ const chromiumOptions = { gl: "swangle" };
 // with 05-audio/time-warp.json, so the same moment is captured after a re-recording.
 const warp = JSON.parse(fs.readFileSync(path.resolve("05-audio/time-warp.json"), "utf8")).scenes;
 const realT = (id, d) => {
-  const a = warp[id.replace("Scene", "")];
+  const a = warp[id.match(/\d+$/)[0]];
   for (let i = 1; i < a.length; i++) if (d <= a[i][1]) return a[i - 1][0] + ((d - a[i - 1][1]) * (a[i][0] - a[i - 1][0])) / (a[i][1] - a[i - 1][1]);
   return d;
 };
+const isB = process.argv[2] === "B";
 export const RECAP = [
   ["atom", "Scene2", 19.8],
   ["transfer", "Scene3", 5.2],
   ["ion", "Scene4", 29.2],
   ["attraction", "Scene5", 11.4],
-  ["lattice", "Scene6", 15.8],
-];
-const dir = path.resolve("public/recap");
+  ["lattice", "Scene6", isB ? 16.0 : 15.8],
+].map(([n, id, t]) => [n, isB ? `B-${id}` : id, t]);
+const dir = path.resolve(isB ? "public/recapB" : "public/recap");
 fs.mkdirSync(dir, { recursive: true });
 const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts") });
 const inputProps = { subs: false, audio: false };

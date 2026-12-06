@@ -99,7 +99,7 @@ const Cl2Model: React.FC<{ rt: number; appear: number }> = ({ rt, appear }) => {
   );
 };
 
-const SaltDish: React.FC = () => (
+export const SaltDish: React.FC = () => (
   <group>
     <mesh position={[0, 0.1, 0]} castShadow receiveShadow>
       <cylinderGeometry args={[2.1, 1.9, 0.2, 64]} />
@@ -112,7 +112,7 @@ const SaltDish: React.FC = () => (
 );
 
 // Desk magnifier on a brass arm, its lens already in front of the salt.
-const DeskMagnifier: React.FC = () => {
+export const DeskMagnifier: React.FC = () => {
   const post = 2.5; // post x, beside the lens
   return (
     <group>
