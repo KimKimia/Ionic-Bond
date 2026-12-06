@@ -14,6 +14,7 @@ import { Scene6, SCENE6_SECONDS } from "./scenes/Scene6";
 import { Scene7, SCENE7_SECONDS, EndCard, END_SECONDS } from "./scenes/Scene7";
 import { Full, FULL_SECONDS } from "./scenes/Full";
 import { StyleAtoms, StyleLattice, StyleTransfer } from "./versionB/StyleFrames";
+import { Scene1B, SCENE1B_SECONDS } from "./versionB/Scene1B";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -24,6 +25,7 @@ export const RemotionRoot: React.FC = () => {
       <Still id="B-Style1-Atoms" component={StyleAtoms} width={1920} height={1080} />
       <Still id="B-Style2-Transfer" component={StyleTransfer} width={1920} height={1080} />
       <Still id="B-Style3-Lattice" component={StyleLattice} width={1920} height={1080} />
+      <Composition id="B-Scene1" component={Scene1B} durationInFrames={SCENE1B_SECONDS * 30} fps={30} width={1920} height={1080} />
       {/* Stage 2 reference images */}
       <Still id="ContinuitySheetA" component={ContinuitySheetA} width={1920} height={1080} />
       <Still id="ContinuitySheetB" component={ContinuitySheetB} width={1920} height={1080} />

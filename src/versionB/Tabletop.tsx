@@ -102,27 +102,39 @@ export const Table: React.FC = () => {
 };
 
 // ---- stage -------------------------------------------------------------------------------------
-export const TableStage: React.FC<{ c: TCam; W: number; H: number; children: React.ReactNode }> = ({ c, W, H, children }) => (
+// fx: x position the key light (and its shadow area) follows, so long camera moves along the table keep shadows.
+const KeyLight: React.FC<{ fx: number }> = ({ fx }) => {
+  const target = useMemo(() => new THREE.Object3D(), []);
+  return (
+    <>
+      <primitive object={target} position={[fx, 0, 0]} />
+      <directionalLight
+        target={target}
+        position={[fx - 9, 16, 9]}
+        intensity={3.2}
+        color="#ffe2c0"
+        castShadow
+        shadow-mapSize-width={2048}
+        shadow-mapSize-height={2048}
+        shadow-camera-left={-16}
+        shadow-camera-right={16}
+        shadow-camera-top={16}
+        shadow-camera-bottom={-16}
+        shadow-radius={6}
+        shadow-bias={-0.0004}
+      />
+    </>
+  );
+};
+
+export const TableStage: React.FC<{ c: TCam; W: number; H: number; children: React.ReactNode; fx?: number }> = ({ c, W, H, children, fx = 0 }) => (
   <ThreeCanvas width={W} height={H} shadows camera={{ fov: c.fov, position: c.pos, near: 0.1, far: 300 }} gl={{ toneMapping: THREE.ACESFilmicToneMapping }}>
     <Rig c={c} />
     <color attach="background" args={[B.bg]} />
     <fog attach="fog" args={[B.bg, 22, 52]} />
     <ambientLight intensity={0.18} />
     {/* warm key light from top-left with soft shadows */}
-    <directionalLight
-      position={[-9, 16, 9]}
-      intensity={3.2}
-      color="#ffe2c0"
-      castShadow
-      shadow-mapSize-width={2048}
-      shadow-mapSize-height={2048}
-      shadow-camera-left={-16}
-      shadow-camera-right={16}
-      shadow-camera-top={16}
-      shadow-camera-bottom={-16}
-      shadow-radius={6}
-      shadow-bias={-0.0004}
-    />
+    <KeyLight fx={fx} />
     {/* cool rim from behind */}
     <directionalLight position={[6, 14, -10]} intensity={0.9} color="#bcd4ff" />
     <Environment resolution={256} frames={1}>
