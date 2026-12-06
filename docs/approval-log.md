@@ -37,3 +37,4 @@ so this file is the official record.)
 | 2026-12-06 | Version B Scene 2 | **Approved** | Owner: "Proceed" |
 | 2026-12-06 | Version B Scene 3 preview (16:9, 27 s) | – | `out/versionB/b-scene3-preview.mp4` sent (private, owner's voice). Waiting for the owner's approval before Scene 4 |
 | 2026-12-06 | Version B Scenes 4–7 + end card | **Authorised without per-scene approval** | Owner: "You may proceed until the end of the processing and then just show me the preview of the final video before rendering it. No need to ask for my permission for every scene". Full Version B preview to be shown before any final render |
+| 2026-12-06 | Version B full preview (16:9, 164 s, 1920×1080, −15.9 LUFS) | – | `out/versionB/b-full-preview.mp4` sent (private, owner's voice). Waiting for the owner's approval before any final render |
