@@ -5,7 +5,7 @@
 Process shown: Atom → Electron transfer → Ion formation → Electrostatic attraction → Ionic lattice (NaCl).
 
 ## Status
-**Revision in progress (6 Dec 2026).** Full film v1 approved and delivered on 5 Dec; v2 (review changes + full re-recording) is waiting for the owner's review before the final exports are rendered again. Final exports: 16:9 1080p, 16:9 4K and 9:16 1080p (164 s each, bilingual subtitles burned in), plus BM / EN / bilingual SRT files in `06-subtitles/`.
+**v2 complete (6 Dec 2026).** Review changes + full re-recording (script v1.2). Final export: **16:9 4K v2** (`ionic-bond-16x9-4k-v2.mp4`, 164 s, bilingual subtitles burned in), plus BM / EN / bilingual SRT files in `06-subtitles/`. The 16:9 1080p and 9:16 files are still v1 (old audio and wording); render v2 with `npm run render:16x9` / `npm run render:9x16` if needed.
 The MP4s contain the owner's voice and are kept **outside** this public repository.
 See `docs/user-guide.md` (how to use and change the video) and `03-science/final-science-review.md` (science check).
 

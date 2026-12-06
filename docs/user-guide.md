@@ -7,20 +7,22 @@ A simple guide for using, sharing and (later) changing the video. No technical k
 | File | What it is | Use it for |
 |---|---|---|
 | `ionic-bond-16x9-1080p.mp4` | Main video, landscape, Full HD (1920×1080) | YouTube, Google Classroom, projector, WhatsApp |
-| `ionic-bond-16x9-4k.mp4` | Same video in 4K (3840×2160) | YouTube in the highest quality, big screens |
+| `ionic-bond-16x9-4k-v2.mp4` | **Latest version (v2, 6 Dec)** in 4K (3840×2160): new recording and review changes | YouTube in the highest quality, big screens |
 | `ionic-bond-9x16-1080p.mp4` | Portrait version (1080×1920) | TikTok, Instagram Reels, YouTube Shorts |
 | `06-subtitles/ionic-bond-bm.srt` | Malay subtitles (separate file) | Uploading captions that viewers can switch on/off |
 | `06-subtitles/ionic-bond-en.srt` | English subtitles | Same as above, in English |
 | `06-subtitles/ionic-bond-bm-en.srt` | Both languages together | Platforms that accept only one caption file |
 
-All three videos already have **bilingual subtitles burned in** (BM in white, English in yellow), so they work even where captions cannot be uploaded.
+> The 1080p and 9:16 files are still **v1** (old recording, "kisi ionik"). Ask Claude to render v2 of them if you need them.
+
+All videos already have **bilingual subtitles burned in** (BM in white, English in yellow), so they work even where captions cannot be uploaded.
 
 > **Privacy:** the videos contain **your own voice**. They are not stored on GitHub. Keep your own copy (Google Drive, phone, laptop), because the cloud workspace used to make them is temporary.
 
 ## 2. Sharing the video
 
 **YouTube (landscape):**
-1. Upload `ionic-bond-16x9-4k.mp4` (or the 1080p file if your internet is slow).
+1. Upload `ionic-bond-16x9-4k-v2.mp4`.
 2. In *Subtitles*, choose *Upload file → With timing*, then upload `ionic-bond-bm.srt` (language: Malay). Repeat with `ionic-bond-en.srt` (language: English).
 3. Suggested title: *Ikatan Ion (Ionic Bonding) | Kimia Tingkatan 4 KSSM*.
 
@@ -60,7 +62,7 @@ Requirements: Node.js 22, the npm packages in `package.json` (`npm install`), Ch
 ```
 npm run studio          # preview and edit in the browser
 npm run render:16x9     # out/final/ionic-bond-16x9-1080p.mp4
-npm run render:4k       # out/final/ionic-bond-16x9-4k.mp4 (slow: about 2 hours on 4 CPU cores)
+npm run render:4k       # out/final/ionic-bond-16x9-4k.mp4 (slow: 25–60 min on 4 CPU cores)
 npm run render:9x16     # out/final/ionic-bond-9x16-1080p.mp4
 npm run srt             # rebuild the SRT files from the script + timings
 node tools/render_recap.mjs              # rebuild the Scene 7 recap pictures (after scene changes)
