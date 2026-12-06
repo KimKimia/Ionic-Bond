@@ -37,7 +37,7 @@ All three videos already have **bilingual subtitles burned in** (BM in white, En
 | 0:43 | 3 Pemindahan elektron (electron transfer) | The same electron moves from Na to Cl: transferred, not shared |
 | 1:10 | 4 Pembentukan ion (ion formation) | Na⁺ (2.8, +1) smaller; Cl⁻ (2.8.8, −1) larger; protons unchanged; half-equations |
 | 1:44 | 5 Tarikan elektrostatik (electrostatic attraction) | Electrostatic attraction = ionic bond, in all directions |
-| 2:01 | 6 Kisi ionik (ionic lattice) | Giant lattice, 6 neighbours, ratio 1 : 1 → NaCl (not a molecule) |
+| 2:01 | 6 Kekisi ion (ionic lattice) | Giant lattice, 6 neighbours, ratio 1 : 1 → NaCl (not a molecule) |
 | 2:26 | 7 Rumusan (recap) | Summary of the five steps; new compound, new properties |
 
 The science check for every scene is in `03-science/final-science-review.md`.

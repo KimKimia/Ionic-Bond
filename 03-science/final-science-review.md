@@ -1,6 +1,7 @@
 # Final science review: *Ikatan Ion* (full film, 164 s)
 
-Reviewed: 5 Dec 2026 · Version: full film v1 (owner-approved), 16:9 and 9:16
+Reviewed: 6 Dec 2026 · Version: full film v2 (script v1.2, full re-recording), 16:9 and 9:16
+Changes from v1: "seribu juta trilion" (10²¹), "kekisi ion", Cl₂ caption in Scene 2, clean digit reveal, aligned subtitle pairs. Times below are for v2.
 Reference rules: `03-science/scientific-continuity-sheet.md` (sources in `03-science/source-verification-log.md`)
 
 ## 1. Result
@@ -10,24 +11,25 @@ Reference rules: `03-science/scientific-continuity-sheet.md` (sources in `03-sci
 
 | # | Rule | Where it is shown | Result |
 |---|---|---|---|
-| 1 | Na: 11 p⁺, 11 e⁻, 2.8.1 | 0:17–0:24 (builds in sync with "sebelas proton, sebelas elektron, dua, lapan, satu"); two-shot label to 0:39 | ✅ |
-| 2 | Cl: 17 p⁺, 17 e⁻, 2.8.7, 7 valence electrons | 0:28–0:39 | ✅ |
+| 1 | Na: 11 p⁺, 11 e⁻, 2.8.1 | 0:17–0:25 (builds in sync with "sebelas proton, sebelas elektron, dua, lapan, satu"); two-shot label to 0:39 | ✅ |
+| 2 | Cl: 17 p⁺, 17 e⁻, 2.8.7, 7 valence electrons | 0:29–0:40; caption "satu atom Cl daripada molekul Cl₂ (model)" explains the switch from the Cl₂ molecules of Scene 1 | ✅ |
 | 3 | The **same** electron moves Na → Cl; never disappears or duplicates | 0:47–0:49: one electron object flies along the gold arc; counters Na 11→10, "in transit: 1", Cl 17→18, "total stays 28" | ✅ |
 | 4 | Electrons are **transferred, not shared** | 0:50–0:54 card "✓ dipindahkan ✗ bukan dikongsi"; no shared pair is ever drawn | ✅ |
-| 5 | Protons unchanged | 1:12 and 1:23 "(tidak berubah)"; 1:34 "Bilangan proton tidak berubah (11 dan 17)"; nucleus drawn at a fixed size throughout | ✅ |
-| 6 | Na⁺: 11 p⁺, 10 e⁻, 2.8, +1 · Cl⁻: 17 p⁺, 18 e⁻, 2.8.8, −1 | 1:13–1:22 and 1:24–1:33, with "11 − 10 = +1", "17 − 18 = −1" and both half-equations | ✅ |
-| 7 | Na⁺ **smaller** than Na; Cl⁻ **larger** than Cl | 1:16 (Na⁺ shrinks), 1:26 (Cl⁻ grows); 1:36–1:40 dashed outlines of the original atom sizes, "mengecil / membesar" | ✅ |
-| 8 | Electrostatic attraction between the ions = the ionic bond | 1:45–1:56; field drawn **between** the ions, no sticks | ✅ |
-| 9 | 3D rock-salt lattice, 6 opposite neighbours; NaCl is a 1 : 1 ratio, **not a molecule** | 1:57–2:01 (centre ion + 6 neighbours); 2:06–2:24 lattice build; 2:12 "6 jiran bercas berlawanan"; 2:18 "1 : 1 → NaCl (bukan molekul)" | ✅ |
-| 10 | Bohr shells are a model, not real orbits | 0:39 card "Model sahaja – elektron tidak beredar di gelang sebenar"; electrons sit at fixed positions and never orbit | ✅ |
+| 5 | Protons unchanged | 1:12 and 1:22 "(tidak berubah)"; 1:32 "Bilangan proton tidak berubah (11 dan 17)"; nucleus drawn at a fixed size throughout | ✅ |
+| 6 | Na⁺: 11 p⁺, 10 e⁻, 2.8, +1 · Cl⁻: 17 p⁺, 18 e⁻, 2.8.8, −1 | 1:13–1:21 and 1:23–1:31, with "11 − 10 = +1", "17 − 18 = −1" and both half-equations | ✅ |
+| 7 | Na⁺ **smaller** than Na; Cl⁻ **larger** than Cl | 1:15 (Na⁺ shrinks), 1:25 (Cl⁻ grows); 1:34–1:38 dashed outlines of the original atom sizes, "mengecil / membesar" | ✅ |
+| 8 | Electrostatic attraction between the ions = the ionic bond | 1:45–1:57; field drawn **between** the ions, no sticks | ✅ |
+| 9 | 3D rock-salt lattice, 6 opposite neighbours; NaCl is a 1 : 1 ratio, **not a molecule** | 1:58–2:01 (centre ion + 6 neighbours); 2:06–2:25 lattice build; 2:13 "6 jiran bercas berlawanan", 2:16 "Kekisi ion"; 2:19 "1 : 1 → NaCl (bukan molekul)" | ✅ |
+| 10 | Bohr shells are a model, not real orbits | 0:40 card "Model sahaja – elektron tidak beredar di gelang sebenar"; electrons sit at fixed positions and never orbit | ✅ |
 
 Additional checks:
 - **Gold marker** appears only from the moment the electron leaves sodium (0:47) until the end of Scene 4 (1:44). It is explained at 0:55 ("semua elektron serupa", all electrons are identical).
-- **Dot-and-cross** follows the module convention (decision D1): Na = cross, Cl = dot; ions in square brackets with the charge at the top right (1:02–1:09, 1:40–1:44).
+- **Dot-and-cross** follows the module convention (decision D1): Na = cross, Cl = dot; ions in square brackets with the charge at the top right (1:02–1:09, 1:38–1:44).
+- **Term**: "kekisi ion" (KSSM uses "kekisi", with "ion" as the describing word, as in "ikatan ion", "sebatian ion").
 - **Language**: the narration and labels never say atoms "want" or "need" electrons.
 - **Safety**: Scene 1 shows "Demonstrasi makmal sahaja – jangan cuba sendiri" (lab demonstration only) while sodium, chlorine and the reaction are on screen.
-- **"Lebih sejuta trilion ion"** (more than 10¹⁸ ions): a pinch of salt (about 0.05 g) is 0.05 ÷ 58.44 ≈ 8.6 × 10⁻⁴ mol of NaCl ≈ 1 × 10²¹ ions. The statement is true and deliberately understated.
-- **Sizes**: atom and ion sizes use a compressed display scale (decision D5), so all size relationships are correct but not to true scale. This is stated on screen at 0:37 and 0:39.
+- **"Lebih seribu juta trilion ion"** (more than 10²¹ ions): a pinch of 0.05 g is 0.05 ÷ 58.44 ≈ 8.6 × 10⁻⁴ mol of NaCl → × 2 ions × 6.02 × 10²³ ≈ 1.0 × 10²¹ ions; a typical pinch (about 0.3 g) has about 6 × 10²¹. True for any pinch of 0.05 g or more (seribu juta = 10⁹, trilion = 10¹²).
+- **Sizes**: atom and ion sizes use a compressed display scale (decision D5), so all size relationships are correct but not to true scale. This is stated on screen at 0:38 and 0:40.
 
 ## 3. Automatic self-checks in the code (the render stops if any fails)
 - Arrangement, charge and proton number of Na, Cl, Na⁺, Cl⁻ (`src/science/constants.ts`)

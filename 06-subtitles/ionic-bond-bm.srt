@@ -1,164 +1,164 @@
 1
-00:00:00,600 --> 00:00:03,740
+00:00:00,600 --> 00:00:03,780
 Natrium: logam yang sangat reaktif.
 
 2
-00:00:04,120 --> 00:00:07,400
+00:00:03,810 --> 00:00:07,270
 Klorin: gas kuning kehijauan yang beracun.
 
 3
-00:00:07,400 --> 00:00:09,158
+00:00:07,270 --> 00:00:09,072
 Tapi bila bertindak balas,
 
 4
-00:00:09,158 --> 00:00:12,380
+00:00:09,072 --> 00:00:12,290
 terhasillah garam yang kita guna setiap hari!
 
 5
-00:00:12,380 --> 00:00:15,600
+00:00:12,290 --> 00:00:15,290
 Macam mana boleh jadi? Jom, zum masuk!
 
 6
-00:00:16,600 --> 00:00:20,561
+00:00:16,600 --> 00:00:20,913
 Inilah atom natrium: 11 proton,
 
 7
-00:00:20,561 --> 00:00:24,260
+00:00:20,913 --> 00:00:24,920
 11 elektron, susunan 2.8.1.
 
 8
-00:00:24,640 --> 00:00:28,090
+00:00:25,300 --> 00:00:28,650
 Petala terluarnya ada satu elektron valens.
 
 9
-00:00:28,470 --> 00:00:33,245
+00:00:29,030 --> 00:00:33,882
 Atom klorin pula: 17 proton, 17 elektron,
 
 10
-00:00:33,245 --> 00:00:38,620
+00:00:33,882 --> 00:00:39,340
 susunan 2.8.7, dengan tujuh elektron valens.
 
 11
-00:00:38,730 --> 00:00:41,830
+00:00:39,720 --> 00:00:42,600
 Gelang ni cuma model petala, ya!
 
 12
-00:00:43,600 --> 00:00:46,830
+00:00:43,600 --> 00:00:46,990
 Sekarang, perhatikan elektron valens natrium ni.
 
 13
-00:00:46,830 --> 00:00:49,710
+00:00:46,990 --> 00:00:49,770
 Ia dipindahkan kepada atom klorin.
 
 14
-00:00:49,710 --> 00:00:52,076
+00:00:49,770 --> 00:00:52,058
 Inilah pemindahan elektron:
 
 15
-00:00:52,076 --> 00:00:54,780
+00:00:52,058 --> 00:00:54,680
 dipindahkan, bukan dikongsi.
 
 16
-00:00:54,850 --> 00:00:59,312
+00:00:54,990 --> 00:00:59,021
 Penanda emas cuma bantu kita ikut elektron yang sama,
 
 17
-00:00:59,312 --> 00:01:01,850
+00:00:59,021 --> 00:01:01,400
 sebab semua elektron serupa.
 
 18
-00:01:01,850 --> 00:01:05,684
+00:01:01,510 --> 00:01:05,129
 Dalam rajah ini, pangkah ialah elektron natrium,
 
 19
-00:01:05,684 --> 00:01:08,170
+00:01:05,129 --> 00:01:07,490
 titik ialah elektron klorin.
 
 20
-00:01:10,600 --> 00:01:16,821
+00:01:10,600 --> 00:01:16,384
 Natrium kini ada 11 proton tetapi 10 elektron:
 
 21
-00:01:16,821 --> 00:01:21,940
+00:01:16,384 --> 00:01:21,160
 ion natrium, bercas +1, susunan 2.8.
 
 22
-00:01:22,320 --> 00:01:27,628
+00:01:21,540 --> 00:01:26,306
 Klorin ada 17 proton dan 18 elektron:
 
 23
-00:01:27,628 --> 00:01:33,330
+00:01:26,306 --> 00:01:31,450
 ion klorida, bercas −1, susunan 2.8.8.
 
 24
-00:01:33,520 --> 00:01:35,926
+00:01:31,540 --> 00:01:33,756
 Bilangan proton tak berubah.
 
 25
-00:01:35,926 --> 00:01:39,760
+00:01:33,756 --> 00:01:37,360
 Ion natrium mengecil, ion klorida membesar.
 
 26
-00:01:39,760 --> 00:01:41,671
+00:01:37,360 --> 00:01:39,385
 Kedua-duanya kini ada susunan
 
 27
-00:01:41,671 --> 00:01:43,700
+00:01:39,385 --> 00:01:41,520
 elektron oktet yang stabil.
 
 28
-00:01:44,600 --> 00:01:48,190
+00:01:44,600 --> 00:01:48,640
 Ion positif dan ion negatif saling menarik!
 
 29
-00:01:48,190 --> 00:01:54,627
+00:01:48,770 --> 00:01:55,107
 Daya tarikan yang kuat antara ion bercas berlawanan ini ialah tarikan elektrostatik,
 
 30
-00:01:54,627 --> 00:01:56,170
+00:01:55,107 --> 00:01:56,640
 iaitu ikatan ion.
 
 31
-00:01:56,170 --> 00:01:59,310
+00:01:56,770 --> 00:01:59,710
 Tarikan ini berlaku ke semua arah.
 
 32
-00:02:01,600 --> 00:02:05,776
-Tapi secubit garam bukan ada satu pasangan ion je,
+00:02:01,600 --> 00:02:03,959
+Tapi secubit garam bukan ada
 
 33
-00:02:05,776 --> 00:02:06,310
-tau!
+00:02:03,959 --> 00:02:06,210
+satu pasangan ion je, tau!
 
 34
-00:02:06,310 --> 00:02:08,493
-Ada lebih sejuta trilion ion,
+00:02:06,210 --> 00:02:08,886
+Ada lebih seribu juta trilion ion,
 
 35
-00:02:08,493 --> 00:02:11,980
+00:02:08,886 --> 00:02:12,520
 tersusun berulang-ulang dalam tiga dimensi.
 
 36
-00:02:12,230 --> 00:02:16,171
+00:02:12,610 --> 00:02:16,728
 Setiap ion dikelilingi enam ion bercas berlawanan.
 
 37
-00:02:16,171 --> 00:02:17,830
-Inilah kisi ionik.
+00:02:16,728 --> 00:02:18,460
+Inilah kekisi ion.
 
 38
-00:02:17,830 --> 00:02:24,150
+00:02:18,530 --> 00:02:25,010
 Nisbahnya 1 : 1, maka formulanya NaCl.
 
 39
-00:02:26,600 --> 00:02:30,662
+00:02:26,600 --> 00:02:30,834
 Ringkasnya: atom, pemindahan elektron,
 
 40
-00:02:30,662 --> 00:02:35,080
-ion, tarikan elektrostatik, kisi ionik.
+00:02:30,834 --> 00:02:35,180
+ion, tarikan elektrostatik, kekisi ion.
 
 41
-00:02:35,110 --> 00:02:39,470
+00:02:35,180 --> 00:02:40,010
 Sebatian baharu, sifat baharu. Itulah ikatan ion!
 

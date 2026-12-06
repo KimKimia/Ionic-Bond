@@ -66,6 +66,8 @@ export const sceneCues = (sceneId: number, maxChars = 52): Cue[] => {
       t += dt;
     });
   });
+  // no overlaps: a cue ends where the next one starts (the next line can begin within the 0.25 s hold)
+  for (let i = 0; i < cues.length - 1; i++) cues[i].end = Math.min(cues[i].end, cues[i + 1].start);
   return cues;
 };
 

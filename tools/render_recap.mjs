@@ -5,6 +5,14 @@ import path from "node:path";
 import fs from "node:fs";
 const browserExecutable = "/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell";
 const chromiumOptions = { gl: "swangle" };
+// times are design times (the moment in the animation); they are mapped onto the current narration
+// with 05-audio/time-warp.json, so the same moment is captured after a re-recording.
+const warp = JSON.parse(fs.readFileSync(path.resolve("05-audio/time-warp.json"), "utf8")).scenes;
+const realT = (id, d) => {
+  const a = warp[id.replace("Scene", "")];
+  for (let i = 1; i < a.length; i++) if (d <= a[i][1]) return a[i - 1][0] + ((d - a[i - 1][1]) * (a[i][0] - a[i - 1][0])) / (a[i][1] - a[i - 1][1]);
+  return d;
+};
 export const RECAP = [
   ["atom", "Scene2", 19.8],
   ["transfer", "Scene3", 5.2],
@@ -18,6 +26,6 @@ const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts") });
 const inputProps = { subs: false, audio: false };
 for (const [name, id, t] of RECAP) {
   const composition = await selectComposition({ serveUrl, id, inputProps, browserExecutable, chromiumOptions });
-  await renderStill({ composition, serveUrl, output: path.join(dir, `${name}.jpg`), frame: Math.round(t * 30), inputProps, imageFormat: "jpeg", jpegQuality: 86, scale: 0.5, browserExecutable, chromiumOptions, overwrite: true });
+  await renderStill({ composition, serveUrl, output: path.join(dir, `${name}.jpg`), frame: Math.round(realT(id, t) * 30), inputProps, imageFormat: "jpeg", jpegQuality: 86, scale: 0.5, browserExecutable, chromiumOptions, overwrite: true });
   console.log("recap", name);
 }
