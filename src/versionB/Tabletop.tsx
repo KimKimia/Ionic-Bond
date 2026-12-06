@@ -183,9 +183,12 @@ export type ModelAtomProps = {
   badge?: number; // charge badge opacity
   stand?: number;
   frosted?: number; // opacity of the frosted size sphere
+  electronAppear?: (p: ElectronPlacement, i: number) => number; // 0..1 scale, for building the model
+  nucleusAppear?: number; // 0..1 scale of the nucleus
+  nucleusGlow?: number;
 };
 
-export const ModelAtom: React.FC<ModelAtomProps> = ({ species, position, height = 3.9, sizeMul = 1, hideElectron, electronGlow, shellGlow, shellOpacity, marker = true, badge = 1, stand = 1, frosted = 0 }) => {
+export const ModelAtom: React.FC<ModelAtomProps> = ({ species, position, height = 3.9, sizeMul = 1, hideElectron, electronGlow, shellGlow, shellOpacity, marker = true, badge = 1, stand = 1, frosted = 0, electronAppear, nucleusAppear = 1, nucleusGlow = 0 }) => {
   const el = species.id.startsWith("Na") ? "Na" : "Cl";
   const colour = el === "Na" ? B.sodium : B.chlorine;
   const nr = el === "Na" ? 0.42 : 0.46;
@@ -207,11 +210,15 @@ export const ModelAtom: React.FC<ModelAtomProps> = ({ species, position, height 
         </group>
       ) : null}
       <group position={[0, height, 0]}>
-        <mesh castShadow>
-          <sphereGeometry args={[nr, 64, 48]} />
-          {ceramic(colour)}
-        </mesh>
-        <TextSprite text={el} size={0.9} position={[0, 0, nr + 0.06]} color="#ffffff" />
+        {nucleusAppear > 0.001 ? (
+          <group scale={nucleusAppear}>
+            <mesh castShadow>
+              <sphereGeometry args={[nr, 64, 48]} />
+              {ceramic(colour, nucleusGlow * 0.6)}
+            </mesh>
+            <TextSprite text={el} size={0.9} position={[0, 0, nr + 0.06]} color="#ffffff" />
+          </group>
+        ) : null}
         {species.shells.map((_, i) => {
           const so = shellOpacity?.[i] ?? 1;
           if (so <= 0.001) return null;
@@ -224,8 +231,8 @@ export const ModelAtom: React.FC<ModelAtomProps> = ({ species, position, height 
           );
         })}
         {placements.map((p, i) =>
-          hideElectron?.(p, i) ? null : (
-            <GlassElectron key={i} position={p.position} glow={electronGlow?.(p, i) ?? 0} marker={marker && species.id === "Cl-" && p.origin === "Na" ? 1 : 0} />
+          hideElectron?.(p, i) || (electronAppear?.(p, i) ?? 1) <= 0.001 ? null : (
+            <GlassElectron key={i} position={p.position} scale={electronAppear?.(p, i) ?? 1} glow={electronGlow?.(p, i) ?? 0} marker={marker && species.id === "Cl-" && p.origin === "Na" ? 1 : 0} />
           ),
         )}
         {frosted > 0.001 ? (

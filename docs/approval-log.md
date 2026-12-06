@@ -32,3 +32,4 @@ so this file is the official record.)
 | 2026-12-06 | Version B new look: tabletop models | (this commit) | Based on reference video 3 (models on a dark wooden table, warm light, thin leader-line labels). 3 style frames (Scenes 2, 3, 6) presented for approval before Scene 1 is produced. Same narration, timings and science as Version A |
 | 2026-12-06 | Version B look (tabletop style frames) | **Approved** | Owner: "Yes, proceed with Scene 1" |
 | 2026-12-06 | Version B Scene 1 preview (16:9, 16 s) | – | `out/versionB/b-scene1-preview.mp4` sent (private, owner's voice). Waiting for the owner's approval before Scene 2 |
+| 2026-12-06 | Version B Scene 1 | **Approved** | Owner: "Approved, proceed with Scene 2" |
