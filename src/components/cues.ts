@@ -5,22 +5,46 @@ import timing from "../../05-audio/narration-timing.json";
 export type Cue = { start: number; end: number; bm: string; en: string };
 export const NARRATION_OFFSET = 0.6; // seconds of picture before the voice starts in each scene
 
-// strictMax (9:16 only): punctuation cuts that would leave a piece longer than strictMax are skipped
-const split = (text: string, parts: number, strictMax = 0) => {
-  if (parts === 1) return [text];
-  const out: string[] = [];
-  let rest = text;
+// Cut points: after , : ; . ? ! followed by a space, but never inside a ratio such as "1 : 1".
+const puncts = (text: string) => [...text.matchAll(/(?<! )[,:;.?!] /g)].map((m) => (m.index ?? 0) + 2);
+const spaces = (text: string) => [...text.matchAll(/ /g)].map((m) => (m.index ?? 0) + 1);
+const MIN_LAST = 10; // no tiny last piece such as "tau!" on its own
+const nearest = (pool: number[], target: number) => pool.reduce((a, b) => (Math.abs(b - target) < Math.abs(a - target) ? b : a), pool[0]);
+const cutAt = (text: string, cuts: number[]) => [0, ...cuts].map((c, i) => text.slice(c, i < cuts.length ? cuts[i] : undefined).trim());
+
+// Malay line -> pieces. strictMax (9:16 only): no piece longer than strictMax (+2) if a punctuation cut allows it.
+const splitBm = (text: string, parts: number, strictMax = 0) => {
+  const cuts: number[] = [];
+  let from = 0;
   for (let p = parts; p > 1; p--) {
-    const target = rest.length / p;
-    const ok = (c: number) => !strictMax || (c <= strictMax + 2 && rest.length - c <= strictMax * (p - 1) + 2);
-    const cands = [...rest.matchAll(/[,:;.?!] /g)].map((m) => (m.index ?? 0) + 2).filter(ok);
-    const pool = cands.length ? cands : [...rest.matchAll(/ /g)].map((m) => (m.index ?? 0) + 1);
-    const cut = pool.reduce((a, b) => (Math.abs(b - target) < Math.abs(a - target) ? b : a), pool[0]);
-    out.push(rest.slice(0, cut).trim());
-    rest = rest.slice(cut).trim();
+    const rest = text.length - from;
+    const ok = (c: number) =>
+      text.length - c >= MIN_LAST &&
+      (!strictMax || (c - from <= strictMax + 2 && text.length - c <= strictMax * (p - 1) + 2));
+    const cands = puncts(text).filter((c) => c > from && ok(c));
+    const pool = cands.length ? cands : spaces(text).filter((c) => c > from);
+    const cut = nearest(pool, from + rest / p);
+    cuts.push(cut);
+    from = cut;
   }
-  out.push(rest);
-  return out;
+  return cuts;
+};
+
+// English line -> the same number of pieces, cut where the Malay is cut, so each cue pair says the same thing.
+// 1) both lines have the same number of punctuation marks and the Malay cut is at one -> the matching English one;
+// 2) otherwise cut at the same fraction of the line, at nearby punctuation if there is some, else at a space.
+const alignEn = (bm: string, bmCuts: number[], en: string) => {
+  const pb = puncts(bm);
+  const pe = puncts(en);
+  let from = 0;
+  return bmCuts.map((c) => {
+    if (pb.length === pe.length && pb.includes(c) && pe[pb.indexOf(c)] > from) return (from = pe[pb.indexOf(c)]);
+    const target = (c / bm.length) * en.length;
+    const near = pe.filter((x) => x > from && Math.abs(x - target) <= en.length * 0.12);
+    const cut = nearest(near.length ? near : spaces(en).filter((x) => x > from), target);
+    from = cut;
+    return cut;
+  });
 };
 
 export const sceneCues = (sceneId: number, maxChars = 52): Cue[] => {
@@ -30,9 +54,10 @@ export const sceneCues = (sceneId: number, maxChars = 52): Cue[] => {
   sc.lines.forEach((ln, i) => {
     const [a, b] = tm.lines[i];
     const parts = Math.ceil(ln.bm.length / maxChars);
-    const strict = maxChars < 52 ? maxChars : 0; // 16:9 cues (and the SRT files) keep the original rule
-    const B = split(ln.bm, parts, strict);
-    const E = split(ln.en, parts, strict ? Math.ceil((ln.en.length / ln.bm.length) * maxChars) : 0);
+    const strict = maxChars < 52 ? maxChars : 0;
+    const bmCuts = parts > 1 ? splitBm(ln.bm, parts, strict) : [];
+    const B = cutAt(ln.bm, bmCuts);
+    const E = cutAt(ln.en, alignEn(ln.bm, bmCuts, ln.en));
     const total = B.reduce((s, x) => s + x.length, 0);
     let t = a;
     B.forEach((bm, k) => {

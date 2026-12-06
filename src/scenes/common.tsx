@@ -211,3 +211,30 @@ export const popIn = (t: number, at: number, dur = 0.35) => {
   const c1 = 1.70158;
   return 1 + (c1 + 1) * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2);
 };
+
+// Electron arrangement such as "2.8.1", written digit by digit as each number is spoken.
+// Clean reveal: nothing shows before its time (no faint placeholders), the dot appears together with its
+// digit, and each digit fades in from 80% size, so no half-drawn or overlapping frames.
+export const DigitReveal: React.FC<{ t: number; digits: string[]; times: number[]; size: number; glow?: boolean }> = ({ t, digits, times, size, glow = false }) => (
+  <span style={{ fontSize: size, fontWeight: 700, letterSpacing: 2, whiteSpace: "nowrap" }}>
+    {digits.map((d, i) => {
+      const p = kl(t, [times[i], times[i] + 0.15], [0, 1]);
+      const g = glow ? k(t, [times[i], times[i] + 0.15, times[i] + 0.8], [0, 1, 0]) : 0;
+      return (
+        <span
+          key={i}
+          style={{
+            display: "inline-block",
+            opacity: p,
+            transform: `scale(${0.8 + 0.2 * ease(p)})`,
+            color: g > 0.05 ? "#ffffff" : COLOURS.electron,
+            textShadow: g > 0 ? `0 0 ${18 * g}px ${COLOURS.electron}` : undefined,
+          }}
+        >
+          {i > 0 ? "." : ""}
+          {d}
+        </span>
+      );
+    })}
+  </span>
+);

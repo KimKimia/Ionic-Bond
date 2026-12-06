@@ -11,7 +11,7 @@ import { CHLORIDE_ION, CHLORINE_ATOM, COLOURS, SODIUM_ATOM, SODIUM_ION, electron
 import { Subtitles, sceneCues } from "../components/Subtitles";
 import {
   ATOM_Y, Background, CL_X, Cam, CardBox, Label, NA_X, SceneMusic, SceneProps, Sfx, Stage3D, TWO_SHOT, Title, Voice,
-  camAt, frame, k, popIn, subCues, toPx, twoShot, useT,
+  DigitReveal, camAt, frame, k, popIn, subCues, toPx, twoShot, useT,
 } from "./common";
 import { CL_ATOM_MUL, isNaValence } from "./Scene3";
 
@@ -47,16 +47,6 @@ export const GhostRing: React.FC<{ r: number; opacity: number }> = ({ r, opacity
     </group>
   );
 
-const Digits: React.FC<{ t: number; digits: string[]; times: number[]; size: number }> = ({ t, digits, times, size }) => (
-  <span style={{ fontSize: size, fontWeight: 700 }}>
-    {digits.map((d, i) => (
-      <span key={i} style={{ display: "inline-block", opacity: t >= times[i] ? 1 : 0.15, transform: `scale(${t >= times[i] ? popIn(t, times[i]) : 1})`, color: COLOURS.electron }}>
-        {i > 0 ? "." : ""}
-        {d}
-      </span>
-    ))}
-  </span>
-);
 
 const Row: React.FC<{ children: React.ReactNode; size?: number }> = ({ children, size = 40 }) => <div style={{ fontSize: size, fontWeight: 700, whiteSpace: "nowrap" }}>{children}</div>;
 const Muted: React.FC<{ children: React.ReactNode }> = ({ children }) => <span style={{ fontSize: 26, color: COLOURS.muted, fontWeight: 500 }}>{children}</span>;
@@ -161,7 +151,7 @@ export const Scene4: React.FC<SceneProps> = ({ music = true, subs = true, audio 
         <Row size={tall ? 36 : 40}>cas <span style={{ color: COLOURS.positive }}>+1</span> <Muted>(11 − 10 = +1)</Muted></Row>
       </Label>
       <Label t={t} at={W.naArr} until={12.0} {...P(0.73, 0.52, 0.57)}>
-        <Row size={30}><Muted>susunan elektron</Muted> <Digits t={t} digits={["2", "8"]} times={W.naDigits} size={44} /></Row>
+        <Row size={30}><Muted>susunan elektron</Muted> <DigitReveal t={t} digits={["2", "8"]} times={W.naDigits} size={44} /></Row>
       </Label>
       <Label t={t} at={8.0} until={12.0} {...P(0.73, 0.65, 0.62)}>
         <CardBox>
@@ -190,7 +180,7 @@ export const Scene4: React.FC<SceneProps> = ({ music = true, subs = true, audio 
         <Row size={tall ? 36 : 40}>cas <span style={{ color: COLOURS.negative }}>−1</span> <Muted>(17 − 18 = −1)</Muted></Row>
       </Label>
       <Label t={t} at={W.clArr} until={23.3} {...P(0.27, 0.52, 0.57)}>
-        <Row size={30}><Muted>susunan elektron</Muted> <Digits t={t} digits={["2", "8", "8"]} times={W.clDigits} size={44} /></Row>
+        <Row size={30}><Muted>susunan elektron</Muted> <DigitReveal t={t} digits={["2", "8", "8"]} times={W.clDigits} size={44} /></Row>
       </Label>
       <Label t={t} at={18.6} until={23.3} {...P(0.27, 0.65, 0.62)}>
         <CardBox>

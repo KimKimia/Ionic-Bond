@@ -10,7 +10,7 @@ import { CHLORINE_ATOM, COLOURS, SODIUM_ATOM, electronCount } from "../science/c
 import { Subtitles, sceneCues } from "../components/Subtitles";
 import {
   ATOM_Y, Background, CL_X, Cam, CardBox, Label, NA_X, SceneMusic, SceneProps, Sfx, Stage3D, TWO_SHOT, Title, Voice,
-  camAt, frame, k, kl, popIn, subCues, toPx, twoShot, useT,
+  DigitReveal, camAt, frame, k, kl, popIn, subCues, toPx, twoShot, useT,
 } from "./common";
 
 export const SCENE2_SECONDS = 27;
@@ -24,21 +24,6 @@ const W = {
 
 const shellFlash = (t: number, at: number) => k(t, [at - 0.05, at + 0.12, at + 0.9, at + 1.4], [0, 1, 1, 0.15]);
 
-// "2.8.1" written digit by digit as each number is spoken
-const Arrangement: React.FC<{ t: number; digits: string[]; times: number[]; size: number }> = ({ t, digits, times, size }) => (
-  <span style={{ fontSize: size, fontWeight: 700, letterSpacing: 2 }}>
-    {digits.map((d, i) => {
-      const s = popIn(t, times[i]);
-      const glow = k(t, [times[i], times[i] + 0.15, times[i] + 0.8], [0, 1, 0]);
-      return (
-        <span key={i} style={{ display: "inline-block", transform: `scale(${s})`, color: glow > 0.05 ? "#ffffff" : COLOURS.electron, textShadow: `0 0 ${18 * glow}px ${COLOURS.electron}` }}>
-          {i > 0 ? "." : ""}
-          {d}
-        </span>
-      );
-    })}
-  </span>
-);
 
 // Warp hand-off from Scene 1: the particle field gathers into the sodium nucleus.
 const Gather: React.FC<{ t: number; W: number; H: number; to: { left: number; top: number } }> = ({ t, W: Wd, H, to }) => {
@@ -172,12 +157,12 @@ export const Scene2: React.FC<SceneProps> = ({ music = true, subs = true, audio 
       <Label t={t} at={W.naArr} until={8.7} {...P([0.72, 0.58], [0.5, 0.64])}>
         {tall ? (
           <div style={{ fontSize: 30, color: COLOURS.muted }}>
-            Susunan elektron <Arrangement t={t} digits={["2", "8", "1"]} times={W.naDigits} size={52} />
+            Susunan elektron <DigitReveal glow t={t} digits={["2", "8", "1"]} times={W.naDigits} size={52} />
           </div>
         ) : (
           <>
             <div style={{ fontSize: 30, color: COLOURS.muted }}>Susunan elektron (electron arrangement)</div>
-            <Arrangement t={t} digits={["2", "8", "1"]} times={W.naDigits} size={64} />
+            <DigitReveal glow t={t} digits={["2", "8", "1"]} times={W.naDigits} size={64} />
           </>
         )}
       </Label>
@@ -206,10 +191,27 @@ export const Scene2: React.FC<SceneProps> = ({ music = true, subs = true, audio 
         <Title size={0.85} title={<>Atom klorin, <Chem>Cl</Chem></>} sub="(Chlorine atom)" stats={
           <>
             <span style={{ opacity: t > W.clP ? 1 : 0.15 }}>17 p⁺</span> · <span style={{ opacity: t > W.clE ? 1 : 0.15 }}>{clCount} e⁻</span> ·{" "}
-            {t > W.clArr ? <Arrangement t={t} digits={["2", "8", "7"]} times={W.clDigits} size={32} /> : <span style={{ opacity: 0.15 }}>2.8.7</span>}
+            {t > W.clArr ? <DigitReveal glow t={t} digits={["2", "8", "7"]} times={W.clDigits} size={32} /> : <span style={{ opacity: 0.15 }}>2.8.7</span>}
           </>
         } />
+        {/* Scene 1 showed Cl2 molecules: this explains the switch to a single atom */}
+        {!tall ? (
+          <div style={{ fontSize: 22, color: COLOURS.muted, marginTop: 6, opacity: k(t, [W.clNucleus + 0.5, W.clNucleus + 0.9], [0, 1]) }}>
+            satu atom <Chem>Cl</Chem> daripada molekul <Chem>Cl_2</Chem> (model)
+            <br />
+            (one <Chem>Cl</Chem> atom from a <Chem>Cl_2</Chem> molecule – model)
+          </div>
+        ) : null}
       </Label>
+      {tall ? (
+        <Label t={t} at={W.clNucleus + 0.5} until={22.7} left={Wd * 0.5} top={H * 0.528}>
+          <div style={{ fontSize: 24, color: COLOURS.muted, textAlign: "center" }}>
+            satu atom <Chem>Cl</Chem> daripada molekul <Chem>Cl_2</Chem> (model)
+            <br />
+            (one <Chem>Cl</Chem> atom from a <Chem>Cl_2</Chem> molecule – model)
+          </div>
+        </Label>
+      ) : null}
       <Label t={t} at={W.clValence + 0.1} until={22.7} left={clPx.left} top={clPx.top + (clR + 0.9) * (clPx.left - naPx.left) / (CL_X - NA_X)}>
         <Title size={0.75} title="7 elektron valens" sub="(7 valence electrons)" colour={COLOURS.electron} />
       </Label>
