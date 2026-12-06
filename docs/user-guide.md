@@ -8,6 +8,7 @@ A simple guide for using, sharing and (later) changing the video. No technical k
 |---|---|---|
 | `ionic-bond-16x9-1080p.mp4` | Main video, landscape, Full HD (1920×1080) | YouTube, Google Classroom, projector, WhatsApp |
 | `ionic-bond-16x9-4k-v2.mp4` | **Latest version (v2, 6 Dec)** in 4K (3840×2160): new recording and review changes | YouTube in the highest quality, big screens |
+| `ionic-bond-B-16x9-4k.mp4` | **Version B (6 Dec)** in 4K: same narration and science, new tabletop-model look | A second style of the same lesson: YouTube, big screens |
 | `ionic-bond-9x16-1080p-v2.mp4` | **Latest version (v2, 6 Dec)**, portrait (1080×1920) | TikTok, Instagram Reels, YouTube Shorts |
 | `ionic-bond-9x16-1080p.mp4` | Portrait version v1 (old recording) | kept for reference |
 | `06-subtitles/ionic-bond-bm.srt` | Malay subtitles (separate file) | Uploading captions that viewers can switch on/off |
@@ -43,6 +44,8 @@ All videos already have **bilingual subtitles burned in** (BM in white, English 
 | 2:01 | 6 Kekisi ion (ionic lattice) | Giant lattice, 6 neighbours, ratio 1 : 1 → NaCl (not a molecule) |
 | 2:26 | 7 Rumusan (recap) | Summary of the five steps; new compound, new properties |
 
+Version B uses exactly the same times and key ideas; only the look is different. Version B extras: a gold marker on the moving electron, the note "10 + 18 = 28" (the electron total stays 28) and dashed rings showing each atom's old size.
+
 The science check for every scene is in `03-science/final-science-review.md`.
 
 ## 4. Changing the video later (ask Claude to do these)
@@ -64,14 +67,16 @@ Requirements: Node.js 22, the npm packages in `package.json` (`npm install`), Ch
 npm run studio          # preview and edit in the browser
 npm run render:16x9     # out/final/ionic-bond-16x9-1080p.mp4
 npm run render:4k       # out/final/ionic-bond-16x9-4k.mp4 (slow: 25–60 min on 4 CPU cores)
+npm run render:B4k      # out/final/ionic-bond-B-16x9-4k.mp4 (Version B; slow)
 npm run render:9x16     # out/final/ionic-bond-9x16-1080p.mp4
 npm run srt             # rebuild the SRT files from the script + timings
 node tools/render_recap.mjs              # rebuild the Scene 7 recap pictures (after scene changes)
+node tools/render_recap.mjs B            # same for Version B (public/recapB)
 ```
 
 Place the cleaned narration files at `public/audio/voice/scene1.wav` … `scene7.wav` before rendering (this folder is ignored by git).
 
-Main folders: `01-scripts` (narration text), `02-storyboard` (storyboard and scene notes), `03-science` (science sheet and reviews), `05-audio` (timings, recording sheets), `06-subtitles` (SRT files), `src/scenes` (one file per scene), `tools` (helper scripts), `docs` (this guide and the approval log).
+Main folders: `01-scripts` (narration text), `02-storyboard` (storyboard and scene notes), `03-science` (science sheet and reviews), `05-audio` (timings, recording sheets), `06-subtitles` (SRT files), `src/scenes` (one file per scene), `src/versionB` (Version B scenes), `tools` (helper scripts), `docs` (this guide and the approval log).
 
 ## 6. Credits and licences
 - Narration: the owner's own voice (no voice credit, owner's choice).
