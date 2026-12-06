@@ -4,6 +4,7 @@
 // it never disappears or duplicates; 28 electrons are on the table at every moment (10 + 1 in flight + 17, then 10 + 18).
 // The gold marker appears the moment the electron leaves sodium. Transferred, not shared.
 import React from "react";
+import * as THREE from "three";
 import { AbsoluteFill } from "remotion";
 import { ElectronPlacement, electronPlacements } from "../components/Atom3D";
 import { CHLORIDE_ION, CHLORINE_ATOM, SODIUM_ATOM, electronCount } from "../science/constants";
@@ -121,10 +122,15 @@ export const Scene3B: React.FC<{ music?: boolean; subs?: boolean; audio?: boolea
             })
           : null}
         {landFlash > 0.01 ? (
-          <mesh position={END}>
-            <sphereGeometry args={[0.25 + 0.5 * landFlash, 24, 16]} />
-            <meshBasicMaterial color={B.gold} transparent opacity={0.45 * landFlash} depthWrite={false} />
-          </mesh>
+          <group position={END}>
+            {/* soft additive glow: three nested shells, brightest in the middle */}
+            {[0.18, 0.3, 0.45].map((r, i) => (
+              <mesh key={r}>
+                <sphereGeometry args={[r * (0.6 + 0.6 * landFlash), 24, 16]} />
+                <meshBasicMaterial color={B.gold} transparent opacity={(0.32 - i * 0.09) * landFlash} depthWrite={false} blending={THREE.AdditiveBlending} />
+              </mesh>
+            ))}
+          </group>
         ) : null}
       </TableStage>
 
