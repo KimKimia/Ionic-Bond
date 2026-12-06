@@ -8,12 +8,13 @@ A simple guide for using, sharing and (later) changing the video. No technical k
 |---|---|---|
 | `ionic-bond-16x9-1080p.mp4` | Main video, landscape, Full HD (1920×1080) | YouTube, Google Classroom, projector, WhatsApp |
 | `ionic-bond-16x9-4k-v2.mp4` | **Latest version (v2, 6 Dec)** in 4K (3840×2160): new recording and review changes | YouTube in the highest quality, big screens |
-| `ionic-bond-9x16-1080p.mp4` | Portrait version (1080×1920) | TikTok, Instagram Reels, YouTube Shorts |
+| `ionic-bond-9x16-1080p-v2.mp4` | **Latest version (v2, 6 Dec)**, portrait (1080×1920) | TikTok, Instagram Reels, YouTube Shorts |
+| `ionic-bond-9x16-1080p.mp4` | Portrait version v1 (old recording) | kept for reference |
 | `06-subtitles/ionic-bond-bm.srt` | Malay subtitles (separate file) | Uploading captions that viewers can switch on/off |
 | `06-subtitles/ionic-bond-en.srt` | English subtitles | Same as above, in English |
 | `06-subtitles/ionic-bond-bm-en.srt` | Both languages together | Platforms that accept only one caption file |
 
-> The 1080p and 9:16 files are still **v1** (old recording, "kisi ionik"). Ask Claude to render v2 of them if you need them.
+> The 16:9 1080p file is still **v1** (old recording, "kisi ionik"). Ask Claude to render a v2 of it if you need it.
 
 All videos already have **bilingual subtitles burned in** (BM in white, English in yellow), so they work even where captions cannot be uploaded.
 
@@ -26,7 +27,7 @@ All videos already have **bilingual subtitles burned in** (BM in white, English 
 2. In *Subtitles*, choose *Upload file → With timing*, then upload `ionic-bond-bm.srt` (language: Malay). Repeat with `ionic-bond-en.srt` (language: English).
 3. Suggested title: *Ikatan Ion (Ionic Bonding) | Kimia Tingkatan 4 KSSM*.
 
-**TikTok / Reels / Shorts:** upload `ionic-bond-9x16-1080p.mp4`. The text is placed away from the app buttons (top, bottom and right edges). The video is 2:44 long, so check that your app allows videos of this length (YouTube Shorts allows up to 3 minutes).
+**TikTok / Reels / Shorts:** upload `ionic-bond-9x16-1080p-v2.mp4`. The text is placed away from the app buttons (top, bottom and right edges). The video is 2:44 long, so check that your app allows videos of this length (YouTube Shorts allows up to 3 minutes).
 
 **Google Classroom / WhatsApp:** share the 1080p file (about 30 MB).
 
