@@ -34,3 +34,4 @@ so this file is the official record.)
 | 2026-12-06 | Version B Scene 1 preview (16:9, 16 s) | – | `out/versionB/b-scene1-preview.mp4` sent (private, owner's voice). Waiting for the owner's approval before Scene 2 |
 | 2026-12-06 | Version B Scene 1 | **Approved** | Owner: "Approved, proceed with Scene 2" |
 | 2026-12-06 | Version B Scene 2 preview (16:9, 27 s) | – | `out/versionB/b-scene2-preview.mp4` sent (private, owner's voice). Waiting for the owner's approval before Scene 3 |
+| 2026-12-06 | Version B Scene 2 | **Approved** | Owner: "Proceed" |

@@ -64,7 +64,8 @@ const Arc: React.FC<{ upto: number; opacity: number }> = ({ upto, opacity }) => 
 );
 
 // 2D dot-and-cross card (3E): crosses = sodium electrons, dots = chlorine electrons
-const DotCross: React.FC<{ t: number; Wd: number; H: number; tall: boolean }> = ({ t, Wd, H, tall }) => {
+// (exported so Version B can reuse the same card; `dim` only changes the backdrop colour behind it)
+export const DotCross: React.FC<{ t: number; Wd: number; H: number; tall: boolean; dim?: string }> = ({ t, Wd, H, tall, dim = "rgba(7,13,31,0.6)" }) => {
   const o = k(t, [W.diagram - 0.1, W.diagram + 0.5, 25.8, 26.5], [0, 1, 1, 0]);
   if (o <= 0.001) return null;
   if (tall) return <DotCrossTall t={t} Wd={Wd} H={H} o={o} />;
@@ -77,7 +78,7 @@ const DotCross: React.FC<{ t: number; Wd: number; H: number; tall: boolean }> = 
   const hl = (at: number) => k(t, [at, at + 0.25, at + 2.2, at + 2.6], [0, 1, 1, 0.25]);
   return (
     <AbsoluteFill style={{ opacity: o }}>
-      <AbsoluteFill style={{ background: "rgba(7,13,31,0.6)" }} />
+      <AbsoluteFill style={{ background: dim }} />
       <div style={{ position: "absolute", left, top, width: cw, height: 660, background: "#f7f9ff", borderRadius: 26, border: "2px solid #d5dcf0", color: "#1d2340", transform: `scale(${0.96 + 0.04 * o})` }}>
         <div style={{ position: "absolute", left: 110, top: 40 }}>
           <ShellDiagram species={SODIUM_ATOM} size={d} shellStep={step} highlightTransferred={false} />
