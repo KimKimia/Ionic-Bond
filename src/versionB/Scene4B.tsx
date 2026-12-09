@@ -146,9 +146,9 @@ export const Scene4B: React.FC<{ music?: boolean; subs?: boolean; audio?: boolea
         </group>
       </TableStage>
 
-      {/* focus: darken the other model behind the text column */}
-      <AbsoluteFill style={{ opacity: ans * k(t, [0.6, 2.0, 11.4, 12.4], [0, 1, 1, 0]), background: "linear-gradient(90deg, transparent 44%, rgba(11,8,6,0.88) 57%)" }} />
-      <AbsoluteFill style={{ opacity: ans * k(t, [12.0, 13.4, 22.8, 23.8], [0, 1, 1, 0]), background: "linear-gradient(270deg, transparent 44%, rgba(11,8,6,0.88) 57%)" }} />
+      {/* focus: darken the other model behind the text column (kept in Viewing 1: a visual cue, not an answer) */}
+      <AbsoluteFill style={{ opacity: k(t, [0.6, 2.0, 11.4, 12.4], [0, 1, 1, 0]), background: "linear-gradient(90deg, transparent 44%, rgba(11,8,6,0.88) 57%)" }} />
+      <AbsoluteFill style={{ opacity: k(t, [12.0, 13.4, 22.8, 23.8], [0, 1, 1, 0]), background: "linear-gradient(270deg, transparent 44%, rgba(11,8,6,0.88) 57%)" }} />
 
       {/* ---------- 4A: sodium ion ---------- */}
       <div style={{ position: "absolute", left: colR, top: H * 0.1, opacity: naO(1.0) }}>
