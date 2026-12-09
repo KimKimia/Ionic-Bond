@@ -13,7 +13,7 @@ import { fontFamily } from "../fonts";
 import { Subtitles, sceneCues } from "../components/Subtitles";
 import { SceneMusic, Sfx, Voice, k, popIn, useT } from "../scenes/common";
 import { CL_ATOM_MUL, DotCross, isNaValence } from "../scenes/Scene3";
-import { useCut } from "./research";
+import { HENTI1_DESIGN_T, useCut } from "./research";
 import { MiniKey } from "./ResearchUI";
 import { B, GlassElectron, Leader, ModelAtom, TableStage, TCam, lerpCam, project } from "./Tabletop";
 
@@ -21,8 +21,6 @@ export const SCENE3B_SECONDS = 27;
 
 const DEPART = 3.95;
 const LAND = 6.35;
-// research Viewing 2: Henti 1 freezes here, just after the landing and before the "after" counts and the 28 note
-export const HENTI1_DESIGN_T = 6.62; // = 6.69 s real: in the gap between narration lines 3.2 and 3.3
 const Wd = { watch: 0.76, title: 6.84, moved: 9.16, notShared: 10.28, gold: 11.98, same: 15.14, diagram: 18.98, cross: 20.52, dot: 23.18 };
 
 const NA: [number, number, number] = [-4.4, 0, 0];

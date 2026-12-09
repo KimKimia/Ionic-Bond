@@ -12,6 +12,14 @@ export const useCut = () => {
 };
 export const RESEARCH_VERSION = "1.0";
 
+// Viewing 2 pause points (design time of the scene; both fall in a pause of the narration):
+// Henti 1 just after the electron lands, before the "after" counts (= 6.69 s real, between lines 3.2 and 3.3);
+// Henti 3 after the lattice is built, before line 6.3 "Setiap ion dikelilingi enam ion..." (= 11.567 s real, frame 347: after the 6.2 subtitle ends at 11.52 s, before the 6.3 subtitle starts at 11.61 s).
+// Henti 2 is the cut between Scenes 3 and 4 (before the counts are spoken in line 4.1).
+export const HENTI1_DESIGN_T = 6.62;
+export const HENTI3_DESIGN_T = 11.055;
+export const HENTI_SECONDS = 5;
+
 // Words removed from the existing recording (owner's permission, 9 Dec 2026); no new voice is added.
 // The trimmed copies live in public/audio/voice/research/ (private, gitignored), same length as the originals.
 export const TRIMMED_VOICE_SCENES = [6, 7];

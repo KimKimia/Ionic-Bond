@@ -14,7 +14,7 @@ import { SceneMusic, Sfx, Voice, k, popIn, useT } from "../scenes/common";
 import { LAT_CAM_B, latRotS5B } from "./Scene5B";
 import { LAT_CENTRE, LAT_R_NA, LatticeB, SixLines, cheb, isPair, manh } from "./LatticeB";
 import { B, TableStage, TCam } from "./Tabletop";
-import { RESEARCH_LINES, useCut } from "./research";
+import { HENTI3_DESIGN_T, RESEARCH_LINES, useCut } from "./research";
 import { LayerView } from "./ResearchUI";
 
 export const SCENE6B_SECONDS = 25;
@@ -23,8 +23,6 @@ if (centralCoordination(5) !== LATTICE.coordinationNumber || centralCoordination
 
 const Wd = { pair: 1.1, bukan: 3.3, million: 6.3, threeD: 8.3, six: 11.4, kisi: 15.0, ratio: 17.6, formula: 20.6 };
 const ROT0 = latRotS5B(17); // where Scene 5 left the lattice
-// research Viewing 2: Henti 3 freezes here, after line 6.2 and before "Setiap ion dikelilingi enam ion..." (6.3)
-export const HENTI3_DESIGN_T = 11.15; // = 11.65 s real: in the pause before line 6.3
 
 // camera: same direction as the end of Scene 5, distance changes with the size of the lattice
 const DIR = [LAT_CAM_B.pos[0] - LAT_CAM_B.target[0], LAT_CAM_B.pos[1] - LAT_CAM_B.target[1], LAT_CAM_B.pos[2] - LAT_CAM_B.target[2]];

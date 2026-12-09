@@ -6,11 +6,9 @@
 //    Each answer appears only after its card. The music pauses during the cards (it follows the film's own time).
 import React from "react";
 import { AbsoluteFill, Audio, Freeze, Sequence, Series, interpolate, staticFile, useVideoConfig } from "remotion";
-import { CutCtx, Cut } from "./research";
+import { CutCtx, Cut, HENTI1_DESIGN_T, HENTI3_DESIGN_T } from "./research";
 import { HENTI_SECONDS, HentiCard, HentiFrame } from "./ResearchUI";
 import { FullB, FULLB_SECONDS, PARTS_B } from "./FullB";
-import { HENTI1_DESIGN_T } from "./Scene3B";
-import { HENTI3_DESIGN_T } from "./Scene6B";
 import { realT } from "../scenes/timewarp";
 
 const FPS = 30;

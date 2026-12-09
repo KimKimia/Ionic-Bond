@@ -1,0 +1,220 @@
+1
+00:00:00,600 --> 00:00:03,780
+Natrium: logam yang sangat reaktif.
+Sodium: a very reactive metal.
+
+2
+00:00:03,810 --> 00:00:07,270
+Klorin: gas kuning kehijauan yang beracun.
+Chlorine: a toxic, yellow-green gas.
+
+3
+00:00:07,270 --> 00:00:09,072
+Tapi bila bertindak balas,
+But when they react,
+
+4
+00:00:09,072 --> 00:00:12,290
+terhasillah garam yang kita guna setiap hari!
+they make the salt we use every day!
+
+5
+00:00:12,290 --> 00:00:15,290
+Macam mana boleh jadi? Jom, zum masuk!
+How is that possible? Let's zoom in!
+
+6
+00:00:16,600 --> 00:00:20,913
+Inilah atom natrium: 11 proton,
+This is a sodium atom: 11 protons,
+
+7
+00:00:20,913 --> 00:00:24,920
+11 elektron, susunan 2.8.1.
+11 electrons, arrangement 2.8.1.
+
+8
+00:00:25,300 --> 00:00:28,650
+Petala terluarnya ada satu elektron valens.
+Its outermost shell has one valence electron.
+
+9
+00:00:29,030 --> 00:00:33,882
+Atom klorin pula: 17 proton, 17 elektron,
+And the chlorine atom: 17 protons, 17 electrons,
+
+10
+00:00:33,882 --> 00:00:39,340
+susunan 2.8.7, dengan tujuh elektron valens.
+arrangement 2.8.7, with seven valence electrons.
+
+11
+00:00:39,720 --> 00:00:42,600
+Gelang ni cuma model petala, ya!
+These rings are just a model of the shells!
+
+12
+00:00:43,600 --> 00:00:46,990
+Sekarang, perhatikan elektron valens natrium ni.
+Now, watch this valence electron of sodium.
+
+13
+00:00:46,990 --> 00:00:49,700
+Ia dipindahkan kepada atom klorin.
+It is transferred to the chlorine atom.
+
+14
+00:00:49,850 --> 00:00:54,550
+[HENTI 1] Ke manakah elektron bertanda emas pergi? Berapakah jumlah elektron sebelum dan selepas?
+[PAUSE 1] Where did the gold-marked electron go? What is the total number of electrons before and after?
+
+15
+00:00:54,700 --> 00:00:54,770
+Ia dipindahkan kepada atom klorin.
+It is transferred to the chlorine atom.
+
+16
+00:00:54,770 --> 00:00:57,058
+Inilah pemindahan elektron:
+This is electron transfer:
+
+17
+00:00:57,058 --> 00:00:59,680
+dipindahkan, bukan dikongsi.
+transferred, not shared.
+
+18
+00:00:59,990 --> 00:01:04,021
+Penanda emas cuma bantu kita ikut elektron yang sama,
+The gold marker just helps us follow the same electron,
+
+19
+00:01:04,021 --> 00:01:06,400
+sebab semua elektron serupa.
+because all electrons are identical.
+
+20
+00:01:06,510 --> 00:01:10,129
+Dalam rajah ini, pangkah ialah elektron natrium,
+In this diagram, crosses are sodium's electrons and
+
+21
+00:01:10,129 --> 00:01:12,490
+titik ialah elektron klorin.
+dots are chlorine's electrons.
+
+22
+00:01:15,150 --> 00:01:19,850
+[HENTI 2] Kira proton dan elektron, kemudian tentukan cas setiap ion. (Cas = proton − elektron)
+[PAUSE 2] Count the protons and electrons, then work out the charge of each ion. (Charge = protons − electrons)
+
+23
+00:01:20,600 --> 00:01:26,384
+Natrium kini ada 11 proton tetapi 10 elektron:
+Sodium now has 11 protons but 10 electrons:
+
+24
+00:01:26,384 --> 00:01:31,160
+ion natrium, bercas +1, susunan 2.8.
+a sodium ion, charge +1, arrangement 2.8.
+
+25
+00:01:31,540 --> 00:01:36,306
+Klorin ada 17 proton dan 18 elektron:
+Chlorine has 17 protons and 18 electrons:
+
+26
+00:01:36,306 --> 00:01:41,450
+ion klorida, bercas −1, susunan 2.8.8.
+a chloride ion, charge −1, arrangement 2.8.8.
+
+27
+00:01:41,540 --> 00:01:43,756
+Bilangan proton tak berubah.
+The number of protons does not change.
+
+28
+00:01:43,756 --> 00:01:47,360
+Ion natrium mengecil, ion klorida membesar.
+The sodium ion gets smaller; the chloride ion gets larger.
+
+29
+00:01:47,360 --> 00:01:49,385
+Kedua-duanya kini ada susunan
+Both now have a stable octet
+
+30
+00:01:49,385 --> 00:01:51,520
+elektron oktet yang stabil.
+electron arrangement.
+
+31
+00:01:54,600 --> 00:01:58,640
+Ion positif dan ion negatif saling menarik!
+Positive and negative ions attract each other!
+
+32
+00:01:58,770 --> 00:02:05,107
+Daya tarikan yang kuat antara ion bercas berlawanan ini ialah tarikan elektrostatik,
+This strong attraction between oppositely charged ions is electrostatic attraction:
+
+33
+00:02:05,107 --> 00:02:06,640
+iaitu ikatan ion.
+the ionic bond.
+
+34
+00:02:06,770 --> 00:02:09,710
+Tarikan ini berlaku ke semua arah.
+This attraction acts in all directions.
+
+35
+00:02:11,600 --> 00:02:15,650
+Tapi secubit garam bukan ada satu pasangan ion!
+But a pinch of salt doesn't have just one pair of ions!
+
+36
+00:02:16,210 --> 00:02:18,886
+Ada lebih seribu juta trilion ion,
+It has more than a billion trillion ions,
+
+37
+00:02:18,886 --> 00:02:22,520
+tersusun berulang-ulang dalam tiga dimensi.
+in a repeating 3D arrangement.
+
+38
+00:02:22,717 --> 00:02:27,417
+[HENTI 3] Berapakah jiran bercas berlawanan bagi setiap ion? Adakah garam terdiri daripada pasangan ion yang berasingan?
+[PAUSE 3] How many oppositely charged neighbours does each ion have? Is salt made of separate ion pairs?
+
+39
+00:02:27,610 --> 00:02:31,728
+Setiap ion dikelilingi enam ion bercas berlawanan.
+Each ion is surrounded by six oppositely charged ions.
+
+40
+00:02:31,728 --> 00:02:33,460
+Inilah kekisi ion.
+This is an ionic lattice.
+
+41
+00:02:33,530 --> 00:02:40,010
+Nisbahnya 1 : 1, maka formulanya NaCl.
+The ratio is 1 : 1, so the formula is NaCl.
+
+42
+00:02:41,600 --> 00:02:45,834
+Ringkasnya: atom, pemindahan elektron,
+In short: atoms, electron transfer,
+
+43
+00:02:45,834 --> 00:02:50,430
+ion, tarikan elektrostatik, kekisi ion.
+ions, electrostatic attraction, ionic lattice.
+
+44
+00:02:53,150 --> 00:02:55,010
+Itulah ikatan ion!
+That's ionic bonding!
+

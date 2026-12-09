@@ -1,0 +1,176 @@
+1
+00:00:00,600 --> 00:00:03,780
+Sodium: a very reactive metal.
+
+2
+00:00:03,810 --> 00:00:07,270
+Chlorine: a toxic, yellow-green gas.
+
+3
+00:00:07,270 --> 00:00:09,072
+But when they react,
+
+4
+00:00:09,072 --> 00:00:12,290
+they make the salt we use every day!
+
+5
+00:00:12,290 --> 00:00:15,290
+How is that possible? Let's zoom in!
+
+6
+00:00:16,600 --> 00:00:20,913
+This is a sodium atom: 11 protons,
+
+7
+00:00:20,913 --> 00:00:24,920
+11 electrons, arrangement 2.8.1.
+
+8
+00:00:25,300 --> 00:00:28,650
+Its outermost shell has one valence electron.
+
+9
+00:00:29,030 --> 00:00:33,882
+And the chlorine atom: 17 protons, 17 electrons,
+
+10
+00:00:33,882 --> 00:00:39,340
+arrangement 2.8.7, with seven valence electrons.
+
+11
+00:00:39,720 --> 00:00:42,600
+These rings are just a model of the shells!
+
+12
+00:00:43,600 --> 00:00:46,990
+Now, watch this valence electron of sodium.
+
+13
+00:00:46,990 --> 00:00:49,700
+It is transferred to the chlorine atom.
+
+14
+00:00:49,850 --> 00:00:54,550
+[PAUSE 1] Where did the gold-marked electron go? What is the total number of electrons before and after?
+
+15
+00:00:54,700 --> 00:00:54,770
+It is transferred to the chlorine atom.
+
+16
+00:00:54,770 --> 00:00:57,058
+This is electron transfer:
+
+17
+00:00:57,058 --> 00:00:59,680
+transferred, not shared.
+
+18
+00:00:59,990 --> 00:01:04,021
+The gold marker just helps us follow the same electron,
+
+19
+00:01:04,021 --> 00:01:06,400
+because all electrons are identical.
+
+20
+00:01:06,510 --> 00:01:10,129
+In this diagram, crosses are sodium's electrons and
+
+21
+00:01:10,129 --> 00:01:12,490
+dots are chlorine's electrons.
+
+22
+00:01:15,150 --> 00:01:19,850
+[PAUSE 2] Count the protons and electrons, then work out the charge of each ion. (Charge = protons − electrons)
+
+23
+00:01:20,600 --> 00:01:26,384
+Sodium now has 11 protons but 10 electrons:
+
+24
+00:01:26,384 --> 00:01:31,160
+a sodium ion, charge +1, arrangement 2.8.
+
+25
+00:01:31,540 --> 00:01:36,306
+Chlorine has 17 protons and 18 electrons:
+
+26
+00:01:36,306 --> 00:01:41,450
+a chloride ion, charge −1, arrangement 2.8.8.
+
+27
+00:01:41,540 --> 00:01:43,756
+The number of protons does not change.
+
+28
+00:01:43,756 --> 00:01:47,360
+The sodium ion gets smaller; the chloride ion gets larger.
+
+29
+00:01:47,360 --> 00:01:49,385
+Both now have a stable octet
+
+30
+00:01:49,385 --> 00:01:51,520
+electron arrangement.
+
+31
+00:01:54,600 --> 00:01:58,640
+Positive and negative ions attract each other!
+
+32
+00:01:58,770 --> 00:02:05,107
+This strong attraction between oppositely charged ions is electrostatic attraction:
+
+33
+00:02:05,107 --> 00:02:06,640
+the ionic bond.
+
+34
+00:02:06,770 --> 00:02:09,710
+This attraction acts in all directions.
+
+35
+00:02:11,600 --> 00:02:15,650
+But a pinch of salt doesn't have just one pair of ions!
+
+36
+00:02:16,210 --> 00:02:18,886
+It has more than a billion trillion ions,
+
+37
+00:02:18,886 --> 00:02:22,520
+in a repeating 3D arrangement.
+
+38
+00:02:22,717 --> 00:02:27,417
+[PAUSE 3] How many oppositely charged neighbours does each ion have? Is salt made of separate ion pairs?
+
+39
+00:02:27,610 --> 00:02:31,728
+Each ion is surrounded by six oppositely charged ions.
+
+40
+00:02:31,728 --> 00:02:33,460
+This is an ionic lattice.
+
+41
+00:02:33,530 --> 00:02:40,010
+The ratio is 1 : 1, so the formula is NaCl.
+
+42
+00:02:41,600 --> 00:02:45,834
+In short: atoms, electron transfer,
+
+43
+00:02:45,834 --> 00:02:50,430
+ions, electrostatic attraction, ionic lattice.
+
+44
+00:02:53,150 --> 00:02:55,010
+That's ionic bonding!
+

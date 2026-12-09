@@ -10,7 +10,8 @@ import { fontFamily } from "../fonts";
 import { k } from "../scenes/common";
 import { B } from "./Tabletop";
 
-export const HENTI_SECONDS = 5;
+import { HENTI_SECONDS } from "./research";
+export { HENTI_SECONDS };
 
 export const HENTI: Record<1 | 2 | 3, { bm: string[]; en: string[]; tip?: string }> = {
   1: {
