@@ -11,7 +11,9 @@
     "render:4k": "remotion render src/index.ts Full out/final/ionic-bond-16x9-4k.mp4 --scale=2 --gl=swangle --crf=18",
     "render:B4k": "remotion render src/index.ts B-Full out/final/ionic-bond-B-16x9-4k.mp4 --scale=2 --gl=swangle --crf=18",
     "render:9x16": "remotion render src/index.ts Full9x16 out/final/ionic-bond-9x16-1080p.mp4 --gl=swangle --crf=20",
-    "srt": "python3 tools/make_srt.py"
+    "srt": "python3 tools/make_srt.py",
+    "render:R1": "remotion render src/index.ts R1-Full out/final/ikatan-ion-tontonan1-v1.0.mp4 --gl=swangle --crf=18",
+    "render:R2": "remotion render src/index.ts R2-Full out/final/ikatan-ion-tontonan2-v1.0.mp4 --gl=swangle --crf=18"
   },
   "dependencies": {
     "@react-three/drei": "10.7.9",

@@ -13,6 +13,9 @@ A simple guide for using, sharing and (later) changing the video. No technical k
 | `ionic-bond-16x9-240p-v2.mp4`, `ionic-bond-B-16x9-240p.mp4` | Smallest copies (426×240, about 4 MB) | Very slow internet only: small labels are hard to read |
 | `ionic-bond-9x16-1080p-v2.mp4` | **Latest version (v2, 6 Dec)**, portrait (1080×1920) | TikTok, Instagram Reels, YouTube Shorts |
 | `ionic-bond-9x16-1080p.mp4` | Portrait version v1 (old recording) | kept for reference |
+| `ikatan-ion-tontonan1-v1.0.mp4` | **Research version 1.0, Viewing 1 (9 Dec)**, 1080p, 164 s: music and effects only, no narration, subtitles or written answers | First viewing with the VisChem and Integrated groups (see `docs/research/teacher-guide.md`) |
+| `ikatan-ion-tontonan2-v1.0.mp4` | **Research version 1.0, Viewing 2 (9 Dec)**, 1080p, 179 s: narration, subtitles and three HENTI pause cards | Second viewing, with the module questions at each HENTI card |
+| `06-subtitles/research-v1.0/viewing2-*.srt` | Subtitles timed for Viewing 2 (BM, EN, both) | Uploading captions for Viewing 2 |
 | `06-subtitles/ionic-bond-bm.srt` | Malay subtitles (separate file) | Uploading captions that viewers can switch on/off |
 | `06-subtitles/ionic-bond-en.srt` | English subtitles | Same as above, in English |
 | `06-subtitles/ionic-bond-bm-en.srt` | Both languages together | Platforms that accept only one caption file |
@@ -33,6 +36,8 @@ All videos already have **bilingual subtitles burned in** (BM in white, English 
 **TikTok / Reels / Shorts:** upload `ionic-bond-9x16-1080p-v2.mp4`. The text is placed away from the app buttons (top, bottom and right edges). The video is 2:44 long, so check that your app allows videos of this length (YouTube Shorts allows up to 3 minutes).
 
 **Google Classroom / WhatsApp:** share the 1080p file (about 30 MB).
+
+**Research lessons (version 1.0):** play `ikatan-ion-tontonan1-v1.0.mp4` first, then `ikatan-ion-tontonan2-v1.0.mp4`. The HENTI cards in Viewing 2 already hold for 5 s; pause the player longer if students need more time. The Needham group does not use the animation. The reaction video is supplied and credited by the teacher. Full steps and answers: `docs/research/teacher-guide.md`.
 
 ## 3. What is in the video (for teachers)
 
@@ -72,11 +77,15 @@ npm run render:4k       # out/final/ionic-bond-16x9-4k.mp4 (slow: 25–60 min on
 npm run render:B4k      # out/final/ionic-bond-B-16x9-4k.mp4 (Version B; slow)
 npm run render:9x16     # out/final/ionic-bond-9x16-1080p.mp4
 npm run srt             # rebuild the SRT files from the script + timings
+npm run render:R1       # out/final/ikatan-ion-tontonan1-v1.0.mp4 (research Viewing 1)
+npm run render:R2       # out/final/ikatan-ion-tontonan2-v1.0.mp4 (research Viewing 2)
+python3 tools/make_srt_research.py      # rebuild the Viewing 2 SRT files
+node tools/render_recap.mjs R1          # recap pictures for Viewing 1 (R2 for Viewing 2)
 node tools/render_recap.mjs              # rebuild the Scene 7 recap pictures (after scene changes)
 node tools/render_recap.mjs B            # same for Version B (public/recapB)
 ```
 
-Place the cleaned narration files at `public/audio/voice/scene1.wav` … `scene7.wav` before rendering (this folder is ignored by git).
+Place the cleaned narration files at `public/audio/voice/scene1.wav` … `scene7.wav` before rendering (this folder is ignored by git). The research cuts also need the trimmed files `public/audio/voice/research/scene6.wav` and `scene7.wav`.
 
 Main folders: `01-scripts` (narration text), `02-storyboard` (storyboard and scene notes), `03-science` (science sheet and reviews), `05-audio` (timings, recording sheets), `06-subtitles` (SRT files), `src/scenes` (one file per scene), `src/versionB` (Version B scenes), `tools` (helper scripts), `docs` (this guide and the approval log).
 
