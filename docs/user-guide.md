@@ -9,6 +9,8 @@ A simple guide for using, sharing and (later) changing the video. No technical k
 | `ionic-bond-16x9-1080p.mp4` | Main video, landscape, Full HD (1920×1080) | YouTube, Google Classroom, projector, WhatsApp |
 | `ionic-bond-16x9-4k-v2.mp4` | **Latest version (v2, 6 Dec)** in 4K (3840×2160): new recording and review changes | YouTube in the highest quality, big screens |
 | `ionic-bond-B-16x9-4k.mp4` | **Version B (6 Dec)** in 4K: same narration and science, new tabletop-model look | A second style of the same lesson: YouTube, big screens |
+| `ionic-bond-16x9-360p-v2.mp4`, `ionic-bond-B-16x9-360p.mp4` | Small copies (640×360, about 6 MB) of Version A v2 and Version B | WhatsApp, slow internet, low phone data |
+| `ionic-bond-16x9-240p-v2.mp4`, `ionic-bond-B-16x9-240p.mp4` | Smallest copies (426×240, about 4 MB) | Very slow internet only: small labels are hard to read |
 | `ionic-bond-9x16-1080p-v2.mp4` | **Latest version (v2, 6 Dec)**, portrait (1080×1920) | TikTok, Instagram Reels, YouTube Shorts |
 | `ionic-bond-9x16-1080p.mp4` | Portrait version v1 (old recording) | kept for reference |
 | `06-subtitles/ionic-bond-bm.srt` | Malay subtitles (separate file) | Uploading captions that viewers can switch on/off |
