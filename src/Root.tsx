@@ -22,6 +22,7 @@ import { Scene5B, SCENE5B_SECONDS } from "./versionB/Scene5B";
 import { Scene6B, SCENE6B_SECONDS } from "./versionB/Scene6B";
 import { Scene7B, SCENE7B_SECONDS, EndCardB, ENDB_SECONDS } from "./versionB/Scene7B";
 import { FullB, FULLB_SECONDS } from "./versionB/FullB";
+import { R2_SECONDS, SCENES_B, ViewingOne, ViewingTwo, withCut } from "./versionB/ResearchB";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -41,6 +42,14 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="B-Scene7" component={Scene7B} durationInFrames={SCENE7B_SECONDS * 30} fps={30} width={1920} height={1080} />
       <Composition id="B-EndCard" component={EndCardB} durationInFrames={ENDB_SECONDS * 30} fps={30} width={1920} height={1080} />
       <Composition id="B-Full" component={FullB} durationInFrames={FULLB_SECONDS * 30} fps={30} width={1920} height={1080} />
+      {/* research version (Version B v1.0): Viewing 1 and Viewing 2 for the student modules */}
+      <Composition id="R1-Full" component={ViewingOne} durationInFrames={FULLB_SECONDS * 30} fps={30} width={1920} height={1080} />
+      <Composition id="R2-Full" component={ViewingTwo} durationInFrames={R2_SECONDS * 30} fps={30} width={1920} height={1080} />
+      {(["v1", "v2"] as const).flatMap((cut) =>
+        SCENES_B.map(({ id, C, s }) => (
+          <Composition key={`${cut}${id}`} id={`R${cut[1]}-${id}`} component={withCut(cut, C)} durationInFrames={s * 30} fps={30} width={1920} height={1080} />
+        )),
+      )}
       {/* Stage 2 reference images */}
       <Still id="ContinuitySheetA" component={ContinuitySheetA} width={1920} height={1080} />
       <Still id="ContinuitySheetB" component={ContinuitySheetB} width={1920} height={1080} />

@@ -1,6 +1,7 @@
 // Renders the Scene 7 recap thumbnails from the ACTUAL scene frames (no subtitles, no new designs).
 // `node tools/render_recap.mjs`   -> Version A (public/recap)
 // `node tools/render_recap.mjs B` -> Version B tabletop look (public/recapB, from the B-Scene compositions)
+// `node tools/render_recap.mjs R1` / `R2` -> research Viewing 1 / Viewing 2 (public/recapR1, recapR2)
 import { bundle } from "@remotion/bundler";
 import { renderStill, selectComposition } from "@remotion/renderer";
 import path from "node:path";
@@ -15,15 +16,17 @@ const realT = (id, d) => {
   for (let i = 1; i < a.length; i++) if (d <= a[i][1]) return a[i - 1][0] + ((d - a[i - 1][1]) * (a[i][0] - a[i - 1][0])) / (a[i][1] - a[i - 1][1]);
   return d;
 };
-const isB = process.argv[2] === "B";
+const mode = process.argv[2] ?? "";
+const isB = mode === "B" || mode === "R1" || mode === "R2";
+const prefix = mode === "B" ? "B-" : mode === "R1" ? "R1-" : mode === "R2" ? "R2-" : "";
 export const RECAP = [
   ["atom", "Scene2", 19.8],
   ["transfer", "Scene3", 5.2],
   ["ion", "Scene4", 29.2],
   ["attraction", "Scene5", 11.4],
   ["lattice", "Scene6", isB ? 16.0 : 15.8],
-].map(([n, id, t]) => [n, isB ? `B-${id}` : id, t]);
-const dir = path.resolve(isB ? "public/recapB" : "public/recap");
+].map(([n, id, t]) => [n, `${prefix}${id}`, t]);
+const dir = path.resolve(mode ? `public/recap${mode}` : "public/recap");
 fs.mkdirSync(dir, { recursive: true });
 const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts") });
 const inputProps = { subs: false, audio: false };

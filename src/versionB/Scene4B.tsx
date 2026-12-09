@@ -13,6 +13,7 @@ import { Subtitles, sceneCues } from "../components/Subtitles";
 import { DigitReveal, SceneMusic, Sfx, Voice, k, popIn, useT } from "../scenes/common";
 import { CL_ATOM_MUL, isNaValence } from "../scenes/Scene3";
 import { OctetCard } from "../scenes/Scene4";
+import { useCut } from "./research";
 import { B, ModelAtom, TableStage, TCam, lerpCam, project } from "./Tabletop";
 
 export const SCENE4B_SECONDS = 34;
@@ -84,6 +85,8 @@ const Card: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }>
 
 export const Scene4B: React.FC<{ music?: boolean; subs?: boolean; audio?: boolean }> = ({ music = true, subs = true, audio = true }) => {
   const { t, W, H } = useT(4);
+  const { research, v1 } = useCut();
+  const ans = v1 ? 0 : 1; // Viewing 1: counts, charges, arrangements and half-equations are not written
   const cam = camAt(t);
   const P = (p: V3) => project(cam, W, H, p);
   const lab = (at: number, until: number) => k(t, [at, at + 0.35, until - 0.3, until], [0, 1, 1, 0]);
@@ -144,8 +147,8 @@ export const Scene4B: React.FC<{ music?: boolean; subs?: boolean; audio?: boolea
       </TableStage>
 
       {/* focus: darken the other model behind the text column */}
-      <AbsoluteFill style={{ opacity: k(t, [0.6, 2.0, 11.4, 12.4], [0, 1, 1, 0]), background: "linear-gradient(90deg, transparent 44%, rgba(11,8,6,0.88) 57%)" }} />
-      <AbsoluteFill style={{ opacity: k(t, [12.0, 13.4, 22.8, 23.8], [0, 1, 1, 0]), background: "linear-gradient(270deg, transparent 44%, rgba(11,8,6,0.88) 57%)" }} />
+      <AbsoluteFill style={{ opacity: ans * k(t, [0.6, 2.0, 11.4, 12.4], [0, 1, 1, 0]), background: "linear-gradient(90deg, transparent 44%, rgba(11,8,6,0.88) 57%)" }} />
+      <AbsoluteFill style={{ opacity: ans * k(t, [12.0, 13.4, 22.8, 23.8], [0, 1, 1, 0]), background: "linear-gradient(270deg, transparent 44%, rgba(11,8,6,0.88) 57%)" }} />
 
       {/* ---------- 4A: sodium ion ---------- */}
       <div style={{ position: "absolute", left: colR, top: H * 0.1, opacity: naO(1.0) }}>
@@ -154,7 +157,7 @@ export const Scene4B: React.FC<{ music?: boolean; subs?: boolean; audio?: boolea
             <div style={{ fontSize: 54, fontWeight: 700, color: COLOURS.positive }}>
               Ion natrium, <Chem>Na^+</Chem>
             </div>
-            <div style={{ fontSize: 28, color: B.muted }}>(Sodium ion) – kation (cation)</div>
+            <div style={{ fontSize: 28, color: B.muted }}>{research ? "ion positif (kation) · sodium ion, a positive ion" : "(Sodium ion) – kation (cation)"}</div>
           </>
         ) : (
           <>
@@ -165,19 +168,19 @@ export const Scene4B: React.FC<{ music?: boolean; subs?: boolean; audio?: boolea
           </>
         )}
       </div>
-      <Row left={colR} top={H * 0.26} o={naO(Wd.naP)}>
+      <Row left={colR} top={H * 0.26} o={ans * naO(Wd.naP)}>
         <span style={{ color: B.sodium }}>11</span> proton <Muted>(tidak berubah)</Muted>
       </Row>
-      <Row left={colR} top={H * 0.34} o={naO(Wd.naE)}>
+      <Row left={colR} top={H * 0.34} o={ans * naO(Wd.naE)}>
         <span style={{ color: B.electron }}>10</span> elektron <Muted>(11 − 1)</Muted>
       </Row>
-      <Row left={colR} top={H * 0.42} o={naO(Wd.naCharge)}>
+      <Row left={colR} top={H * 0.42} o={ans * naO(Wd.naCharge)}>
         cas <span style={{ color: COLOURS.positive }}>+1</span> <Muted>(11 − 10 = +1)</Muted>
       </Row>
-      <Row left={colR} top={H * 0.5} o={naO(Wd.naArr)} size={30}>
+      <Row left={colR} top={H * 0.5} o={ans * naO(Wd.naArr)} size={30}>
         <Muted>susunan elektron</Muted> <DigitReveal t={t} digits={["2", "8"]} times={Wd.naDigits} size={44} />
       </Row>
-      <Card style={{ left: colR, top: H * 0.6, opacity: naO(8.0) }}>
+      <Card style={{ left: colR, top: H * 0.6, opacity: ans * naO(8.0) }}>
         <div style={{ fontSize: 22, color: B.muted }}>Persamaan setengah (half-equation)</div>
         <div style={{ fontSize: 44, fontWeight: 700 }}>
           <Chem>Na</Chem> → <Chem>Na^+</Chem> + <Chem>e^-</Chem>
@@ -191,7 +194,7 @@ export const Scene4B: React.FC<{ music?: boolean; subs?: boolean; audio?: boolea
             <div style={{ fontSize: 54, fontWeight: 700, color: COLOURS.negative }}>
               Ion klorida, <Chem>Cl^-</Chem>
             </div>
-            <div style={{ fontSize: 28, color: B.muted }}>(Chloride ion) – anion</div>
+            <div style={{ fontSize: 28, color: B.muted }}>{research ? "ion negatif (anion) · chloride ion, a negative ion" : "(Chloride ion) – anion"}</div>
           </>
         ) : (
           <>
@@ -202,19 +205,19 @@ export const Scene4B: React.FC<{ music?: boolean; subs?: boolean; audio?: boolea
           </>
         )}
       </div>
-      <Row left={colL} top={H * 0.26} o={clO(Wd.clP)}>
+      <Row left={colL} top={H * 0.26} o={ans * clO(Wd.clP)}>
         <span style={{ color: B.chlorine }}>17</span> proton <Muted>(tidak berubah)</Muted>
       </Row>
-      <Row left={colL} top={H * 0.34} o={clO(Wd.clE)}>
+      <Row left={colL} top={H * 0.34} o={ans * clO(Wd.clE)}>
         <span style={{ color: B.electron }}>18</span> elektron <Muted>(17 + 1)</Muted>
       </Row>
-      <Row left={colL} top={H * 0.42} o={clO(Wd.clCharge)}>
+      <Row left={colL} top={H * 0.42} o={ans * clO(Wd.clCharge)}>
         cas <span style={{ color: COLOURS.negative }}>−1</span> <Muted>(17 − 18 = −1)</Muted>
       </Row>
-      <Row left={colL} top={H * 0.5} o={clO(Wd.clArr)} size={30}>
+      <Row left={colL} top={H * 0.5} o={ans * clO(Wd.clArr)} size={30}>
         <Muted>susunan elektron</Muted> <DigitReveal t={t} digits={["2", "8", "8"]} times={Wd.clDigits} size={44} />
       </Row>
-      <Card style={{ left: colL, top: H * 0.6, opacity: clO(18.6) }}>
+      <Card style={{ left: colL, top: H * 0.6, opacity: ans * clO(18.6) }}>
         <div style={{ fontSize: 22, color: B.muted }}>Persamaan setengah (half-equation)</div>
         <div style={{ fontSize: 44, fontWeight: 700 }}>
           <Chem>Cl</Chem> + <Chem>e^-</Chem> → <Chem>Cl^-</Chem>
@@ -228,13 +231,13 @@ export const Scene4B: React.FC<{ music?: boolean; subs?: boolean; audio?: boolea
       ].map((c, i) => (
         <div key={i} style={{ position: "absolute", left: c.at.left - 250, width: 500, bottom: Math.min(H - c.at.top, H - 150), textAlign: "center", opacity: lab(24.0, 29.9) }}>
           <div style={{ fontSize: 40, fontWeight: 700, color: c.col, textShadow: "0 2px 12px #000" }}>{c.name}</div>
-          <div style={{ fontSize: 26 }}>{c.stats}</div>
+          <div style={{ fontSize: 26, opacity: ans }}>{c.stats}</div>
           <div style={{ fontSize: 32, fontWeight: 700, color: c.col, opacity: t > c.w ? 1 : 0, transform: `scale(${t > c.w ? popIn(t, c.w) : 0})` }}>
             {c.word} <Muted>{c.en}</Muted>
           </div>
         </div>
       ))}
-      <div style={{ position: "absolute", left: 0, right: 0, top: H * 0.74, textAlign: "center", opacity: lab(Wd.protons, 29.9) }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: H * 0.74, textAlign: "center", opacity: ans * lab(Wd.protons, 29.9) }}>
         <span style={{ fontSize: 30, fontWeight: 700, background: "rgba(20,12,6,0.72)", padding: "6px 18px" }}>
           Bilangan proton tidak berubah <Muted>(number of protons unchanged: 11 and 17)</Muted>
         </span>
@@ -246,7 +249,7 @@ export const Scene4B: React.FC<{ music?: boolean; subs?: boolean; audio?: boolea
       </div>
 
       {/* ---------- 4D: stable octet (same card as Version A, on a warm backdrop) ---------- */}
-      <OctetCard t={t} Wd={W} H={H} tall={false} dim="rgba(11,8,6,0.62)" />
+      {v1 ? null : <OctetCard t={t} Wd={W} H={H} tall={false} dim="rgba(11,8,6,0.62)" research={research} />}
 
       {subs ? <Subtitles cues={sceneCues(4, 52)} /> : null}
       {audio ? (

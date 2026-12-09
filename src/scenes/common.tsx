@@ -4,6 +4,7 @@
 // Because the camera always looks straight down -z, a world point on z = 0 projects with a single
 // scale factor, so labels can be anchored to atoms exactly (see `toPx`).
 import React, { useLayoutEffect } from "react";
+import { TRIMMED_VOICE_SCENES, useCut } from "../versionB/research";
 import { AbsoluteFill, Audio, Easing, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
@@ -174,9 +175,12 @@ export const CardBox: React.FC<{ children: React.ReactNode; light?: boolean; wid
 // ---------- audio ----------
 export const Voice: React.FC<{ scene: number }> = ({ scene }) => {
   const { fps } = useVideoConfig();
+  const { cut, research } = useCut();
+  if (cut === "v1") return null; // Viewing 1: sound off (no narration)
+  const file = research && TRIMMED_VOICE_SCENES.includes(scene) ? `research/scene${scene}` : `scene${scene}`;
   return (
     <Sequence from={Math.round(NARRATION_OFFSET * fps)}>
-      <Audio src={staticFile(`audio/voice/scene${scene}.wav`)} />
+      <Audio src={staticFile(`audio/voice/${file}.wav`)} />
     </Sequence>
   );
 };

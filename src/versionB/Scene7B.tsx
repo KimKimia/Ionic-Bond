@@ -11,6 +11,7 @@ import { Subtitles, sceneCues } from "../components/Subtitles";
 import { SceneMusic, Sfx, Voice, k, popIn, useT } from "../scenes/common";
 import { DeskMagnifier, SaltDish } from "./Scene1B";
 import { B, TableStage, TCam, lerpCam } from "./Tabletop";
+import { RESEARCH_LINES, RESEARCH_VERSION, useCut } from "./research";
 
 export const SCENE7B_SECONDS = 15;
 export const ENDB_SECONDS = 3;
@@ -45,6 +46,9 @@ export const Scene7B: React.FC<{ music?: boolean; subs?: boolean; audio?: boolea
   const pull = k(t, [9.0, 12.2], [0, 1]);
   const cam = lerpCam(CLOSE, WIDE, 1 - Math.pow(1 - pull, 2.2));
   const w = 330;
+  const { cut, research } = useCut();
+  // each cut shows recap pictures taken from its own scenes (Viewing 1's carry no written answers)
+  const recapDir = cut === "v1" ? "recapR1" : cut === "v2" ? "recapR2" : "recapB";
 
   return (
     <AbsoluteFill style={{ background: B.bg, fontFamily, color: B.label }}>
@@ -61,7 +65,7 @@ export const Scene7B: React.FC<{ music?: boolean; subs?: boolean; audio?: boolea
               <React.Fragment key={s.img}>
                 <div style={{ textAlign: "center", width: w, opacity: 0.28 + 0.72 * lit, transform: `scale(${0.94 + 0.06 * lit + 0.05 * k(t, [s.at, s.at + 0.2, s.at + 0.6], [0, 1, 0])})` }}>
                   <Img
-                    src={staticFile(`recapB/${s.img}.jpg`)}
+                    src={staticFile(`${recapDir}/${s.img}.jpg`)}
                     style={{ width: w, height: (w * 9) / 16, objectFit: "cover", border: `3px solid ${lit > 0.5 ? B.gold : "#4a3524"}`, boxShadow: lit > 0.5 ? `0 0 24px rgba(255,201,77,${0.35 * lit})` : "none" }}
                   />
                   <div style={{ fontSize: 27, fontWeight: 700, marginTop: 8 }}>
@@ -86,7 +90,23 @@ export const Scene7B: React.FC<{ music?: boolean; subs?: boolean; audio?: boolea
             </group>
           </TableStage>
           <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 50%, rgba(255,240,220,0) 0%, rgba(11,8,6,${k(t, [9.0, 9.9], [1, 0])}) 60%)` }} />
-          <div style={{ position: "absolute", left: 0, right: 0, top: H * 0.06, display: "flex", justifyContent: "center", opacity: lab(Wd.compound, 15.5) }}>
+          {/* research: "new compound, new properties" is gone (also cut from the voice); the closing says what the
+              ionic bond IS: the attraction between the ions, not the electron transfer */}
+          {research ? (
+            <div style={{ position: "absolute", left: 0, right: 0, top: H * 0.05, display: "flex", justifyContent: "center", opacity: lab(Wd.compound, 15.5) }}>
+              <div style={{ textAlign: "center", padding: "14px 30px", borderLeft: `3px solid ${B.gold}`, background: "rgba(20,12,6,0.8)", transform: `scale(${0.96 + 0.04 * popIn(t, Wd.compound, 0.5)})` }}>
+                <div style={{ fontSize: 44, fontWeight: 700 }}>
+                  <span style={{ color: B.gold }}>Ikatan ion</span> = tarikan elektrostatik antara ion bercas berlawanan
+                </div>
+                <div style={{ fontSize: 24, color: B.muted }}>(Ionic bond = the electrostatic attraction between oppositely charged ions)</div>
+                <div style={{ fontSize: 24, marginTop: 8, opacity: k(t, [Wd.compound + 1.2, Wd.compound + 1.6], [0, 1]) }}>
+                  Pemindahan elektron menerangkan bagaimana ion terbentuk.{" "}
+                  <span style={{ color: B.muted }}>(Electron transfer explains how the ions form.)</span>
+                </div>
+              </div>
+            </div>
+          ) : null}
+          <div style={{ position: "absolute", left: 0, right: 0, top: H * 0.06, display: research ? "none" : "flex", justifyContent: "center", opacity: lab(Wd.compound, 15.5) }}>
             <div style={{ textAlign: "center", padding: "12px 28px", borderLeft: `3px solid ${B.gold}`, background: "rgba(20,12,6,0.66)" }}>
               <div style={{ fontSize: 46, fontWeight: 700 }}>
                 Sebatian baharu
@@ -95,12 +115,12 @@ export const Scene7B: React.FC<{ music?: boolean; subs?: boolean; audio?: boolea
               <div style={{ fontSize: 24, color: B.muted }}>(New compound{t > Wd.props ? ", new properties" : ""})</div>
             </div>
           </div>
-          <div style={{ position: "absolute", left: W * 0.04, top: H * 0.27, display: "flex", flexDirection: "column", gap: 14, opacity: k(t, [Wd.props, Wd.props + 0.3], [0, 1]) }}>
+          <div style={{ position: "absolute", left: W * 0.04, top: H * 0.27, display: research ? "none" : "flex", flexDirection: "column", gap: 14, opacity: k(t, [Wd.props, Wd.props + 0.3], [0, 1]) }}>
             <Chip t={t} at={Wd.props} title={<Chem>Na</Chem>} bm="logam reaktif" en="reactive metal" colour={B.sodium} />
             <Chip t={t} at={Wd.props + 0.25} title={<Chem>Cl_2</Chem>} bm="gas beracun" en="toxic gas" colour={B.chlorine} />
           </div>
-          <div style={{ position: "absolute", left: W * 0.04 + 250, top: H * 0.4, fontSize: 60, color: B.gold, opacity: k(t, [Wd.props + 0.4, Wd.props + 0.7], [0, 1]) }}>→</div>
-          <div style={{ position: "absolute", left: W * 0.04 + 330, top: H * 0.35, opacity: k(t, [Wd.props + 0.6, Wd.props + 0.9], [0, 1]) }}>
+          <div style={{ position: "absolute", left: W * 0.04 + 250, top: H * 0.4, fontSize: 60, color: B.gold, opacity: research ? 0 : k(t, [Wd.props + 0.4, Wd.props + 0.7], [0, 1]) }}>→</div>
+          <div style={{ position: "absolute", left: W * 0.04 + 330, top: H * 0.35, opacity: research ? 0 : k(t, [Wd.props + 0.6, Wd.props + 0.9], [0, 1]) }}>
             <Chip t={t} at={Wd.props + 0.6} title={<Chem>NaCl</Chem>} bm="garam meja" en="table salt" colour="#ffffff" />
           </div>
           <div style={{ position: "absolute", left: W * 0.5, top: H * 0.24, width: W * 0.48, textAlign: "center", opacity: lab(Wd.bonding, 15.5) }}>
@@ -110,7 +130,7 @@ export const Scene7B: React.FC<{ music?: boolean; subs?: boolean; audio?: boolea
         </AbsoluteFill>
       ) : null}
 
-      {subs ? <Subtitles cues={sceneCues(7, 52)} /> : null}
+      {subs ? <Subtitles cues={sceneCues(7, 52, research ? RESEARCH_LINES : undefined)} /> : null}
       {audio ? (
         <>
           <Voice scene={7} />
@@ -121,7 +141,7 @@ export const Scene7B: React.FC<{ music?: boolean; subs?: boolean; audio?: boolea
               ...STEPS.map((s): [number, string, number] => [s.at, "tick", 0.22]),
               [8.9, "whoosh", 0.16],
               [Wd.compound, "sparkle", 0.12],
-              [Wd.props + 0.6, "pop", 0.14],
+              ...(research ? [] : [[Wd.props + 0.6, "pop", 0.14] as [number, string, number]]),
               [Wd.bonding, "chime", 0.16],
               [Wd.bonding + 0.1, "blip", 0.14],
             ]}
@@ -134,7 +154,8 @@ export const Scene7B: React.FC<{ music?: boolean; subs?: boolean; audio?: boolea
 
 // End card: title only, no voice credit (owner's decision). Same text as Version A, tabletop colours.
 export const EndCardB: React.FC<{ music?: boolean; subs?: boolean; audio?: boolean }> = () => {
-  const { t } = useT();
+  const { t, H } = useT();
+  const { research } = useCut();
   const o = k(t, [0, 0.5, 2.5, 3.0], [0, 1, 1, 0]);
   return (
     <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 55%, #2a1c12 0%, #0b0806 70%)", fontFamily, color: B.label }}>
@@ -144,6 +165,13 @@ export const EndCardB: React.FC<{ music?: boolean; subs?: boolean; audio?: boole
         <div style={{ width: 160, height: 3, background: B.gold, margin: "26px 0" }} />
         <div style={{ fontSize: 38, color: B.gold, fontWeight: 700 }}>Kimia Tingkatan 4 KSSM</div>
         <div style={{ fontSize: 28, color: B.muted }}>(Form 4 KSSM Chemistry)</div>
+        {research ? (
+          <div style={{ position: "absolute", left: 0, right: 0, top: H * 0.86, fontSize: 22, color: B.muted, lineHeight: 1.5 }}>
+            Versi {RESEARCH_VERSION} (Dis 2026) · Fon: Poppins (SIL OFL 1.1) · Muzik & kesan bunyi: asal
+            <br />
+            (Version {RESEARCH_VERSION}, Dec 2026 · Font: Poppins, SIL Open Font License 1.1 · Music & sound effects: original)
+          </div>
+        ) : null}
       </AbsoluteFill>
     </AbsoluteFill>
   );

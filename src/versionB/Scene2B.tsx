@@ -9,6 +9,7 @@ import { CHLORINE_ATOM, SODIUM_ATOM, electronCount } from "../science/constants"
 import { Chem } from "../Chem";
 import { fontFamily } from "../fonts";
 import { Subtitles, sceneCues } from "../components/Subtitles";
+import { useCut } from "./research";
 import { DigitReveal, SceneMusic, Sfx, Voice, k, kl, popIn, useT } from "../scenes/common";
 import { B, Leader, ModelAtom, TableStage, TCam, lerpCam, project } from "./Tabletop";
 
@@ -56,6 +57,8 @@ export const Scene2B: React.FC<{ music?: boolean; subs?: boolean; audio?: boolea
   const cam = camAt(t);
   const P = (p: [number, number, number]) => project(cam, W, H, p);
   const lab = (at: number, until: number) => k(t, [at, at + 0.35, until - 0.3, until], [0, 1, 1, 0]);
+  const { v1 } = useCut();
+  const ans = v1 ? 0 : 1; // Viewing 1: written counts hidden (students count from the models)
 
   if (electronCount(SODIUM_ATOM) !== 11 || electronCount(CHLORINE_ATOM) !== 17) throw new Error("Scene 2B electron counts");
 
@@ -128,23 +131,27 @@ export const Scene2B: React.FC<{ music?: boolean; subs?: boolean; audio?: boolea
         </div>
         <div style={{ fontSize: 30, color: B.muted }}>(Sodium atom)</div>
       </div>
-      <div style={{ position: "absolute", left: colX, top: H * 0.33, opacity: lab(Wd.naP, 8.7), fontSize: 44, fontWeight: 700, transform: `scale(${popIn(t, Wd.naP)})`, transformOrigin: "0 50%" }}>
+      <div style={{ position: "absolute", left: colX, top: H * 0.33, opacity: ans * lab(Wd.naP, 8.7), fontSize: 44, fontWeight: 700, transform: `scale(${popIn(t, Wd.naP)})`, transformOrigin: "0 50%" }}>
         <span style={{ color: B.sodium }}>11</span> proton <span style={{ color: B.muted, fontSize: 28, fontWeight: 500 }}>(protons, p⁺)</span>
       </div>
-      <div style={{ position: "absolute", left: colX, top: H * 0.42, opacity: lab(Wd.naE, 8.7), fontSize: 44, fontWeight: 700 }}>
+      <div style={{ position: "absolute", left: colX, top: H * 0.42, opacity: ans * lab(Wd.naE, 8.7), fontSize: 44, fontWeight: 700 }}>
         <span style={{ color: B.electron }}>{naCount}</span> elektron <span style={{ color: B.muted, fontSize: 28, fontWeight: 500 }}>(electrons, e⁻)</span>
       </div>
-      <div style={{ position: "absolute", left: colX, top: H * 0.52, opacity: lab(Wd.naArr, 8.7) }}>
+      <div style={{ position: "absolute", left: colX, top: H * 0.52, opacity: ans * lab(Wd.naArr, 8.7) }}>
         <div style={{ fontSize: 30, color: B.muted }}>Susunan elektron (electron arrangement)</div>
         <DigitReveal glow t={t} digits={["2", "8", "1"]} times={Wd.naDigits} size={64} />
       </div>
       <Leader from={naValPx} to={{ left: colX - 12, top: Math.max(naValPx.top + 40, H * 0.4) }} opacity={lab(Wd.valence + 0.2, 12.1)} size={50}>
         <div style={{ color: B.electron }}>Elektron valens</div>
         <div style={{ fontSize: 28, color: B.muted, fontWeight: 500 }}>(Valence electron)</div>
-        <div style={{ fontSize: 30, marginTop: 10, fontWeight: 500 }}>
-          Petala terluar: <b style={{ color: B.electron }}>1</b> elektron
-        </div>
-        <div style={{ fontSize: 22, color: B.muted, fontWeight: 500 }}>(outermost shell: 1 electron)</div>
+        {ans ? (
+          <>
+            <div style={{ fontSize: 30, marginTop: 10, fontWeight: 500 }}>
+              Petala terluar: <b style={{ color: B.electron }}>1</b> elektron
+            </div>
+            <div style={{ fontSize: 22, color: B.muted, fontWeight: 500 }}>(outermost shell: 1 electron)</div>
+          </>
+        ) : null}
       </Leader>
 
       {/* ---- two-shot: a label above each model ---- */}
@@ -153,14 +160,14 @@ export const Scene2B: React.FC<{ music?: boolean; subs?: boolean; audio?: boolea
           Atom natrium, <Chem>Na</Chem>
         </div>
         <div style={{ fontSize: 22, color: B.muted }}>(Sodium atom)</div>
-        <div style={{ fontSize: 28, marginTop: 4 }}>11 p⁺ · 11 e⁻ · 2.8.1</div>
+        <div style={{ fontSize: 28, marginTop: 4, opacity: ans }}>11 p⁺ · 11 e⁻ · 2.8.1</div>
       </div>
       <div style={{ position: "absolute", left: clTop.left - 330, width: 660, bottom: Math.min(H - clTop.top, H - 140), textAlign: "center", opacity: lab(Wd.clNucleus + 0.1, 22.7) }}>
         <div style={{ fontSize: 38, fontWeight: 700, textShadow: "0 2px 12px #000" }}>
           Atom klorin, <Chem>Cl</Chem>
         </div>
         <div style={{ fontSize: 22, color: B.muted }}>(Chlorine atom)</div>
-        <div style={{ fontSize: 28, marginTop: 4 }}>
+        <div style={{ fontSize: 28, marginTop: 4, opacity: ans }}>
           <span style={{ opacity: t > Wd.clP ? 1 : 0.15 }}>17 p⁺</span> · <span style={{ opacity: t > Wd.clE ? 1 : 0.15 }}>{clCount} e⁻</span> ·{" "}
           {t > Wd.clArr ? <DigitReveal glow t={t} digits={["2", "8", "7"]} times={Wd.clDigits} size={28} /> : <span style={{ opacity: 0.15 }}>2.8.7</span>}
         </div>
@@ -179,8 +186,8 @@ export const Scene2B: React.FC<{ music?: boolean; subs?: boolean; audio?: boolea
         </div>
       </Leader>
       <Leader from={clValPx} to={{ left: clValPx.left - 50, top: clValPx.top + 70 }} align="right" opacity={lab(Wd.clValence + 0.1, 22.7)} size={34}>
-        <div style={{ color: B.electron }}>7 elektron valens</div>
-        <div style={{ fontSize: 22, color: B.muted, fontWeight: 500 }}>(7 valence electrons)</div>
+        <div style={{ color: B.electron }}>{ans ? "7 elektron valens" : "Elektron valens"}</div>
+        <div style={{ fontSize: 22, color: B.muted, fontWeight: 500 }}>{ans ? "(7 valence electrons)" : "(valence electrons)"}</div>
       </Leader>
       <div style={{ position: "absolute", left: 0, right: 0, top: H * 0.7, textAlign: "center", opacity: lab(20.6, 22.7) }}>
         <span style={{ fontSize: 24, color: B.muted, background: "rgba(20,12,6,0.6)", padding: "4px 14px" }}>Saiz relatif – tidak mengikut skala sebenar (relative size, not to scale)</span>

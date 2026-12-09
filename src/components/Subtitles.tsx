@@ -3,6 +3,7 @@
 import React from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import { fontFamily } from "../fonts";
+import { useCut } from "../versionB/research";
 
 export type { Cue } from "./cues";
 export { sceneCues, NARRATION_OFFSET } from "./cues";
@@ -12,6 +13,8 @@ export const Subtitles: React.FC<{ cues: Cue[]; tall?: boolean }> = ({ cues, tal
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const t = frame / fps;
+  const { v1 } = useCut();
+  if (v1) return null; // Viewing 1: no subtitles
   const cue = cues.find((c) => t >= c.start && t < c.end);
   if (!cue) return null;
   const top = tall ? height * 0.66 : height * 0.8;

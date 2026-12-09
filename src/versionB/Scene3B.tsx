@@ -13,12 +13,16 @@ import { fontFamily } from "../fonts";
 import { Subtitles, sceneCues } from "../components/Subtitles";
 import { SceneMusic, Sfx, Voice, k, popIn, useT } from "../scenes/common";
 import { CL_ATOM_MUL, DotCross, isNaValence } from "../scenes/Scene3";
+import { useCut } from "./research";
+import { MiniKey } from "./ResearchUI";
 import { B, GlassElectron, Leader, ModelAtom, TableStage, TCam, lerpCam, project } from "./Tabletop";
 
 export const SCENE3B_SECONDS = 27;
 
 const DEPART = 3.95;
 const LAND = 6.35;
+// research Viewing 2: Henti 1 freezes here, just after the landing and before the "after" counts and the 28 note
+export const HENTI1_DESIGN_T = 6.62; // = 6.69 s real: in the gap between narration lines 3.2 and 3.3
 const Wd = { watch: 0.76, title: 6.84, moved: 9.16, notShared: 10.28, gold: 11.98, same: 15.14, diagram: 18.98, cross: 20.52, dot: 23.18 };
 
 const NA: [number, number, number] = [-4.4, 0, 0];
@@ -73,6 +77,11 @@ export const Scene3B: React.FC<{ music?: boolean; subs?: boolean; audio?: boolea
   const cam = camAt(t);
   const P = (p: V3) => project(cam, W, H, p);
   const lab = (at: number, until: number) => k(t, [at, at + 0.35, until - 0.3, until], [0, 1, 1, 0]);
+  const { research, v1, v2 } = useCut();
+  // counters: full film = as approved; Viewing 1 = hidden; Viewing 2 = only the "before" numbers (11, 17) until the
+  // electron leaves; the "after" numbers come in the "10 + 18 = 28" note once Henti 1 is over
+  const counterO = v1 ? 0 : v2 ? lab(2.2, DEPART + 0.25) : lab(DEPART - 0.4, Wd.title + 0.1);
+  const v2Before = v2 && t < HENTI1_DESIGN_T;
 
   const p = k(t, [DEPART, LAND], [0, 1]);
   const flying = t >= DEPART && t < LAND;
@@ -142,10 +151,10 @@ export const Scene3B: React.FC<{ music?: boolean; subs?: boolean; audio?: boolea
 
       {/* electron counters: the same 28 electrons all the time */}
       {[
-        { at: naTop, name: "Na", n: naCount, pop: t >= DEPART ? popIn(t, DEPART) : 1 },
-        { at: clTop, name: "Cl", n: clCount, pop: landed ? popIn(t, LAND) : 1 },
+        { at: naTop, name: "Na", n: v2Before ? 11 : naCount, pop: v2 ? 1 : t >= DEPART ? popIn(t, DEPART) : 1 },
+        { at: clTop, name: "Cl", n: v2Before ? 17 : clCount, pop: v2 ? 1 : landed ? popIn(t, LAND) : 1 },
       ].map((c) => (
-        <div key={c.name} style={{ position: "absolute", left: c.at.left - 200, width: 400, bottom: Math.min(H - c.at.top, H - 110), textAlign: "center", opacity: lab(DEPART - 0.4, Wd.title + 0.1) }}>
+        <div key={c.name} style={{ position: "absolute", left: c.at.left - 200, width: 400, bottom: Math.min(H - c.at.top, H - 110), textAlign: "center", opacity: counterO }}>
           <div style={{ fontSize: 36, fontWeight: 700, textShadow: "0 2px 12px #000" }}>
             <Chem>{c.name}</Chem>
           </div>
@@ -156,7 +165,7 @@ export const Scene3B: React.FC<{ music?: boolean; subs?: boolean; audio?: boolea
         <div style={{ fontSize: 34, fontWeight: 700, color: B.gold, textShadow: "0 2px 12px #000" }}>dalam perjalanan: 1 e⁻</div>
         <div style={{ fontSize: 22, color: B.muted }}>(in transit: 1 electron)</div>
       </div>
-      <div style={{ position: "absolute", left: 0, right: 0, top: H * 0.72, textAlign: "center", opacity: lab(LAND + 0.2, 11.6) }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: H * 0.72, textAlign: "center", opacity: v1 ? 0 : v2 ? lab(HENTI1_DESIGN_T + 0.05, 11.6) : lab(LAND + 0.2, 11.6) }}>
         <span style={{ fontSize: 24, color: B.muted, background: "rgba(20,12,6,0.6)", padding: "4px 14px" }}>
           10 + 18 = 28 · Jumlah elektron tetap 28 – tiada yang hilang (total stays 28 – none lost)
         </span>
@@ -197,7 +206,9 @@ export const Scene3B: React.FC<{ music?: boolean; subs?: boolean; audio?: boolea
       </Card>
 
       {/* 3E: dot-and-cross card (same card as Version A, on a warm backdrop) */}
-      <DotCross t={t} Wd={W} H={H} tall={false} dim="rgba(11,8,6,0.62)" />
+      <DotCross t={t} Wd={W} H={H} tall={false} dim="rgba(11,8,6,0.62)" research={research} hideNumbers={v1} />
+      {/* research: x / dot key during the 3D transfer (the 3D electrons stay identical) */}
+      {research ? <MiniKey o={lab(DEPART - 0.6, 11.6)} left={24} top={22} scale={0.84} /> : null}
 
       {subs ? <Subtitles cues={sceneCues(3, 52)} /> : null}
       {audio ? (

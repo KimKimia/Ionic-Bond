@@ -12,6 +12,7 @@ import { fontFamily } from "../fonts";
 import { Subtitles, sceneCues } from "../components/Subtitles";
 import { SceneMusic, Sfx, Voice, k, popIn, useT } from "../scenes/common";
 import { CL_B, HGT_B, NA_B } from "./Scene4B";
+import { useCut } from "./research";
 import { LAT_CENTRE, LAT_R_CL, LAT_R_NA, LAT_ROT0, LAT_S, LatticeB, SixLines, isPair, latWorld, manh, cheb } from "./LatticeB";
 import { B, Leader, ModelAtom, TableStage, TCam, lerpCam, project } from "./Tabletop";
 
@@ -85,6 +86,7 @@ const Card: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }>
 
 export const Scene5B: React.FC<{ music?: boolean; subs?: boolean; audio?: boolean }> = ({ music = true, subs = true, audio = true }) => {
   const { t, rt, W, H } = useT(5);
+  const { research } = useCut();
   const cam = camAt(t);
   const P = (p: V3) => project(cam, W, H, p);
   const lab = (at: number, until: number) => k(t, [at, at + 0.35, until - 0.3, until], [0, 1, 1, 0]);
@@ -195,7 +197,7 @@ export const Scene5B: React.FC<{ music?: boolean; subs?: boolean; audio?: boolea
       </div>
       <div style={{ position: "absolute", left: W * 0.06, top: H * 0.55, fontSize: 26, textAlign: "center", opacity: lab(14.2, 17.6) }}>
         <span style={{ color: B.sodium, fontWeight: 700 }}>● Na⁺</span>&nbsp;&nbsp;<span style={{ color: B.chlorine, fontWeight: 700 }}>● Cl⁻</span>
-        <div style={{ fontSize: 22, color: B.muted }}>1 ion → 6 jiran (6 neighbours)</div>
+        {research ? null : <div style={{ fontSize: 22, color: B.muted }}>1 ion → 6 jiran (6 neighbours)</div>}
       </div>
 
       {subs ? <Subtitles cues={sceneCues(5, 52)} /> : null}

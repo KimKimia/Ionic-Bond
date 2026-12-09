@@ -52,7 +52,9 @@ const Row: React.FC<{ children: React.ReactNode; size?: number }> = ({ children,
 const Muted: React.FC<{ children: React.ReactNode }> = ({ children }) => <span style={{ fontSize: 26, color: COLOURS.muted, fontWeight: 500 }}>{children}</span>;
 
 // 4D stable-octet card (exported so Version B can reuse it; `dim` only changes the backdrop colour behind it)
-export const OctetCard: React.FC<{ t: number; Wd: number; H: number; tall: boolean; dim?: string }> = ({ t, Wd, H, tall, dim = "rgba(7,13,31,0.6)" }) => {
+// research (Version B research cut only): module wording "susunan elektron yang stabil (oktet)" + the Group 18 link.
+export const OctetCard: React.FC<{ t: number; Wd: number; H: number; tall: boolean; dim?: string; research?: boolean }> = ({ t, Wd, H, tall, dim = "rgba(7,13,31,0.6)", research = false }) => {
+    const ds = research ? 380 : tall ? 360 : 420;
     const o = k(t, [W.octet - 0.1, W.octet + 0.5, 33.2, 33.8], [0, 1, 1, 0]);
     if (o <= 0.001) return null;
     return (
@@ -61,19 +63,34 @@ export const OctetCard: React.FC<{ t: number; Wd: number; H: number; tall: boole
         <div style={{ position: "absolute", left: (Wd - (tall ? 980 : 1300)) / 2, top: H * (tall ? 0.1 : 0.07), width: tall ? 980 : 1300, height: tall ? 1060 : 660, background: "#f7f9ff", borderRadius: 26, border: "2px solid #d5dcf0", color: "#1d2340", transform: `scale(${0.96 + 0.04 * o})`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
           <div style={{ display: "flex", flexDirection: tall ? "column" : "row", alignItems: "center", gap: tall ? 0 : 40 }}>
             <div style={{ textAlign: "center" }}>
-              <ShellDiagram species={SODIUM_ION} size={tall ? 360 : 420} shellStep={tall ? 46 : 54} highlightTransferred={false} />
+              <ShellDiagram species={SODIUM_ION} size={ds} shellStep={research ? 49 : tall ? 46 : 54} highlightTransferred={false} />
               <div style={{ fontSize: 32, fontWeight: 700 }}><Chem>[Na]^+</Chem> · 2.8</div>
             </div>
             <div style={{ fontSize: tall ? 50 : 60, fontWeight: 700, lineHeight: 1 }}>+</div>
             <div style={{ textAlign: "center" }}>
-              <ShellDiagram species={CHLORIDE_ION} size={tall ? 360 : 420} shellStep={tall ? 46 : 54} />
+              <ShellDiagram species={CHLORIDE_ION} size={ds} shellStep={research ? 49 : tall ? 46 : 54} />
               <div style={{ fontSize: 32, fontWeight: 700 }}><Chem>[Cl]^-</Chem> · 2.8.8</div>
             </div>
           </div>
-          <div style={{ fontSize: 30, fontWeight: 700, marginTop: 10, padding: "0 30px", transform: `scale(${popIn(t, 31.0)})` }}>
-            Kedua-dua ion: susunan elektron <span style={{ color: "#c77800" }}>oktet yang stabil</span>
-          </div>
-          <div style={{ fontSize: 22, color: "#5b6385", padding: "0 30px" }}>(Both ions: stable octet electron arrangement – 8 electrons in the outermost shell)</div>
+          {research ? (
+            <>
+              <div style={{ fontSize: 30, fontWeight: 700, marginTop: 8, padding: "0 30px", transform: `scale(${popIn(t, 31.0)})` }}>
+                Kedua-dua ion: <span style={{ color: "#c77800" }}>susunan elektron yang stabil</span> (oktet)
+              </div>
+              <div style={{ fontSize: 21, color: "#5b6385", padding: "0 30px" }}>(Both ions: a stable electron arrangement – 8 electrons in the outermost shell)</div>
+              <div style={{ fontSize: 26, fontWeight: 700, marginTop: 12, padding: "6px 22px", background: "#fff3dc", borderRadius: 12, opacity: k(t, [31.6, 32.0], [0, 1]) }}>
+                <Chem>Na^+</Chem> 2.8 = seperti neon, Ne · <Chem>Cl^-</Chem> 2.8.8 = seperti argon, Ar <span style={{ color: "#c77800" }}>(gas adi, Kumpulan 18)</span>
+              </div>
+              <div style={{ fontSize: 20, color: "#5b6385", opacity: k(t, [31.6, 32.0], [0, 1]) }}>(same arrangement as neon and argon: noble gases, Group 18)</div>
+            </>
+          ) : (
+            <>
+              <div style={{ fontSize: 30, fontWeight: 700, marginTop: 10, padding: "0 30px", transform: `scale(${popIn(t, 31.0)})` }}>
+                Kedua-dua ion: susunan elektron <span style={{ color: "#c77800" }}>oktet yang stabil</span>
+              </div>
+              <div style={{ fontSize: 22, color: "#5b6385", padding: "0 30px" }}>(Both ions: stable octet electron arrangement – 8 electrons in the outermost shell)</div>
+            </>
+          )}
         </div>
       </AbsoluteFill>
     );

@@ -47,12 +47,17 @@ const alignEn = (bm: string, bmCuts: number[], en: string) => {
   });
 };
 
-export const sceneCues = (sceneId: number, maxChars = 52): Cue[] => {
+// `lines` replaces the text (and optionally the start/end) of individual lines, e.g. the research version's trimmed lines.
+export type LineOverride = Record<string, { bm: string; en: string; start?: number; end?: number }>;
+export const sceneCues = (sceneId: number, maxChars = 52, lines?: LineOverride): Cue[] => {
   const sc = narration.scenes.find((s) => s.id === sceneId)!;
   const tm = timing.scenes.find((s) => s.id === sceneId)!;
   const cues: Cue[] = [];
-  sc.lines.forEach((ln, i) => {
-    const [a, b] = tm.lines[i];
+  sc.lines.forEach((ln0, i) => {
+    const o = lines?.[ln0.id];
+    const ln = o ? { ...ln0, bm: o.bm, en: o.en } : ln0;
+    const a = o?.start ?? tm.lines[i][0];
+    const b = o?.end ?? tm.lines[i][1];
     const parts = Math.ceil(ln.bm.length / maxChars);
     const strict = maxChars < 52 ? maxChars : 0;
     const bmCuts = parts > 1 ? splitBm(ln.bm, parts, strict) : [];

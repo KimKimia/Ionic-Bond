@@ -7,13 +7,15 @@ import React from "react";
 import { AbsoluteFill } from "remotion";
 import { centralCoordination } from "../components/Lattice3D";
 import { Chem } from "../Chem";
-import { LATTICE } from "../science/constants";
+import { COLOURS, LATTICE } from "../science/constants";
 import { fontFamily } from "../fonts";
 import { Subtitles, sceneCues } from "../components/Subtitles";
 import { SceneMusic, Sfx, Voice, k, popIn, useT } from "../scenes/common";
 import { LAT_CAM_B, latRotS5B } from "./Scene5B";
 import { LAT_CENTRE, LAT_R_NA, LatticeB, SixLines, cheb, isPair, manh } from "./LatticeB";
 import { B, TableStage, TCam } from "./Tabletop";
+import { RESEARCH_LINES, useCut } from "./research";
+import { LayerView } from "./ResearchUI";
 
 export const SCENE6B_SECONDS = 25;
 
@@ -21,6 +23,8 @@ if (centralCoordination(5) !== LATTICE.coordinationNumber || centralCoordination
 
 const Wd = { pair: 1.1, bukan: 3.3, million: 6.3, threeD: 8.3, six: 11.4, kisi: 15.0, ratio: 17.6, formula: 20.6 };
 const ROT0 = latRotS5B(17); // where Scene 5 left the lattice
+// research Viewing 2: Henti 3 freezes here, after line 6.2 and before "Setiap ion dikelilingi enam ion..." (6.3)
+export const HENTI3_DESIGN_T = 11.15; // = 11.65 s real: in the pause before line 6.3
 
 // camera: same direction as the end of Scene 5, distance changes with the size of the lattice
 const DIR = [LAT_CAM_B.pos[0] - LAT_CAM_B.target[0], LAT_CAM_B.pos[1] - LAT_CAM_B.target[1], LAT_CAM_B.pos[2] - LAT_CAM_B.target[2]];
@@ -44,6 +48,7 @@ export const Scene6B: React.FC<{ music?: boolean; subs?: boolean; audio?: boolea
   const cam = camAt(t);
   const lab = (at: number, until: number) => k(t, [at, at + 0.35, until - 0.3, until], [0, 1, 1, 0]);
   const rotY = ROT0 + rt * 0.12;
+  const { research, v1 } = useCut();
 
   const phase = t < 5.3 ? 3 : t < 16.9 ? 5 : 7;
   const appear = (i: number, j: number, kk: number) => {
@@ -63,7 +68,10 @@ export const Scene6B: React.FC<{ music?: boolean; subs?: boolean; audio?: boolea
   };
   // outermost layer faint: the lattice carries on far beyond what we show
   const opacityOf = (i: number, j: number, kk: number) => (phase === 7 && cheb(i, j, kk) === 3 ? 0.16 : 1);
-  const highlight = phase === 3 ? k(t, [0.3, 1.0], [1, 0]) : k(t, [Wd.six, Wd.six + 1.0, 16.3, 16.85], [0, 1, 1, 0]);
+  // research: the centre ion and its 6 neighbours light up BEFORE Henti 3, so students can count them; the number
+  // 6 is only written afterwards (6C)
+  const highlight =
+    phase === 3 ? k(t, [0.3, 1.0], [1, 0]) : research ? k(t, [HENTI3_DESIGN_T - 0.9, HENTI3_DESIGN_T - 0.2, 16.3, 16.85], [0, 1, 1, 0]) : k(t, [Wd.six, Wd.six + 1.0, 16.3, 16.85], [0, 1, 1, 0]);
 
   return (
     <AbsoluteFill style={{ background: B.bg, fontFamily, color: B.label }}>
@@ -95,10 +103,14 @@ export const Scene6B: React.FC<{ music?: boolean; subs?: boolean; audio?: boolea
       {/* 6C */}
       <Top o={lab(Wd.six, 16.7)}>
         <Card style={{ position: "relative", textAlign: "center" }}>
-          <div style={{ fontSize: 34, fontWeight: 700 }}>
-            Setiap ion: <span style={{ color: B.gold }}>6</span> jiran bercas berlawanan
-          </div>
-          <div style={{ fontSize: 22, color: B.muted }}>(Each ion: 6 oppositely charged neighbours)</div>
+          {v1 ? null : (
+            <>
+              <div style={{ fontSize: 34, fontWeight: 700 }}>
+                Setiap ion: <span style={{ color: B.gold }}>6</span> jiran bercas berlawanan
+              </div>
+              <div style={{ fontSize: 22, color: B.muted }}>(Each ion: 6 oppositely charged neighbours)</div>
+            </>
+          )}
           {t > Wd.kisi ? (
             <div style={{ fontSize: 50, fontWeight: 700, color: B.gold, marginTop: 4, transform: `scale(${popIn(t, Wd.kisi)})` }}>
               Kekisi ion <span style={{ fontSize: 26, color: B.muted, fontWeight: 500 }}>(Ionic lattice)</span>
@@ -107,8 +119,14 @@ export const Scene6B: React.FC<{ music?: boolean; subs?: boolean; audio?: boolea
         </Card>
       </Top>
       {/* 6D */}
-      <Top o={lab(Wd.ratio, 25.6)}>
+      <Top o={v1 ? 0 : lab(Wd.ratio, 25.6)}>
         <Card style={{ position: "relative", textAlign: "center", width: 1240 }}>
+          {research ? (
+            <div style={{ fontSize: 30, fontWeight: 700, marginBottom: 2 }}>
+              Imbangkan cas: <span style={{ color: COLOURS.positive }}>(+1)</span> + <span style={{ color: COLOURS.negative }}>(−1)</span> = 0{" "}
+              <span style={{ fontSize: 22, color: B.muted, fontWeight: 500 }}>(balance the charges: one Na⁺ for every Cl⁻)</span>
+            </div>
+          ) : null}
           <div style={{ fontSize: 46, fontWeight: 700 }}>
             <Chem>Na^+</Chem> : <Chem>Cl^-</Chem> = 1 : 1
             {t > Wd.formula ? (
@@ -120,13 +138,15 @@ export const Scene6B: React.FC<{ music?: boolean; subs?: boolean; audio?: boolea
           <div style={{ fontSize: 23, color: B.muted }}>(nisbah dalam kekisi gergasi, bukan molekul · a ratio in a giant lattice, not a molecule)</div>
         </Card>
       </Top>
+      {/* research: one flat layer, true sizes: equal numbers of Na+ and Cl- (the big Cl- hide the Na+ in 3D) */}
+      {research ? <LayerView o={lab(Wd.ratio - 0.3, 25.6)} left={W * 0.03} top={H * 0.25} t={t - Wd.ratio} numbers={!v1} six={k(t, [Wd.ratio + 0.8, Wd.ratio + 1.4], [0, 1])} /> : null}
       <div style={{ position: "absolute", right: W * 0.045, top: H * 0.6, fontSize: 24, textAlign: "center", opacity: lab(6.0, 25.6) }}>
         <span style={{ color: B.sodium, fontWeight: 700 }}>● Na⁺</span>&nbsp;&nbsp;<span style={{ color: B.chlorine, fontWeight: 700 }}>● Cl⁻</span>
         <div style={{ fontSize: 20, color: B.muted }}>tiada batang antara ion</div>
         <div style={{ fontSize: 20, color: B.muted }}>(no sticks: attraction only)</div>
       </div>
 
-      {subs ? <Subtitles cues={sceneCues(6, 52)} /> : null}
+      {subs ? <Subtitles cues={sceneCues(6, 52, research ? RESEARCH_LINES : undefined)} /> : null}
       {audio ? (
         <>
           <Voice scene={6} />

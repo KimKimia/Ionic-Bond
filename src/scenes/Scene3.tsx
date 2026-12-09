@@ -65,7 +65,9 @@ const Arc: React.FC<{ upto: number; opacity: number }> = ({ upto, opacity }) => 
 
 // 2D dot-and-cross card (3E): crosses = sodium electrons, dots = chlorine electrons
 // (exported so Version B can reuse the same card; `dim` only changes the backdrop colour behind it)
-export const DotCross: React.FC<{ t: number; Wd: number; H: number; tall: boolean; dim?: string }> = ({ t, Wd, H, tall, dim = "rgba(7,13,31,0.6)" }) => {
+// research (Version B research cut only): module terms in the key, laid out on two lines so nothing is clipped.
+// hideNumbers (Viewing 1): no electron arrangements written under the diagrams.
+export const DotCross: React.FC<{ t: number; Wd: number; H: number; tall: boolean; dim?: string; research?: boolean; hideNumbers?: boolean }> = ({ t, Wd, H, tall, dim = "rgba(7,13,31,0.6)", research = false, hideNumbers = false }) => {
   const o = k(t, [W.diagram - 0.1, W.diagram + 0.5, 25.8, 26.5], [0, 1, 1, 0]);
   if (o <= 0.001) return null;
   if (tall) return <DotCrossTall t={t} Wd={Wd} H={H} o={o} />;
@@ -102,16 +104,24 @@ export const DotCross: React.FC<{ t: number; Wd: number; H: number; tall: boolea
             markerEnd={draw > 0.97 ? "url(#ah)" : undefined}
           />
         </svg>
-        <div style={{ position: "absolute", left: 110, width: d, top: 40 + d + 4, textAlign: "center", fontSize: 32, fontWeight: 700 }}>Na · 2.8.1</div>
-        <div style={{ position: "absolute", left: cw - 110 - d, width: d, top: 40 + d + 4, textAlign: "center", fontSize: 32, fontWeight: 700 }}>Cl · 2.8.7</div>
-        <div style={{ position: "absolute", left: 0, width: cw, top: 560, display: "flex", justifyContent: "center", gap: 28, fontSize: 24, whiteSpace: "nowrap" }}>
+        <div style={{ position: "absolute", left: 110, width: d, top: 40 + d + 4, textAlign: "center", fontSize: 32, fontWeight: 700 }}>{hideNumbers ? "Na" : "Na · 2.8.1"}</div>
+        <div style={{ position: "absolute", left: cw - 110 - d, width: d, top: 40 + d + 4, textAlign: "center", fontSize: 32, fontWeight: 700 }}>{hideNumbers ? "Cl" : "Cl · 2.8.7"}</div>
+        <div style={{ position: "absolute", left: 0, width: cw, top: research ? 548 : 560, display: "flex", flexDirection: research ? "column" : "row", alignItems: "center", justifyContent: "center", gap: research ? 4 : 28, fontSize: 24, whiteSpace: "nowrap" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "6px 16px", borderRadius: 14, background: `rgba(255,154,60,${0.25 * hl(W.cross)})`, transform: `scale(${1 + 0.06 * hl(W.cross)})` }}>
             <svg width={34} height={34}><DiagramMark x={17} y={17} origin="Na" s={12} /></svg>
-            <span><b>pangkah</b> = elektron natrium <span style={{ color: "#5b6385" }}>(cross = sodium electron)</span></span>
+            {research ? (
+              <span>= elektron natrium <span style={{ color: "#5b6385" }}>(pangkah · cross = sodium electron)</span></span>
+            ) : (
+              <span><b>pangkah</b> = elektron natrium <span style={{ color: "#5b6385" }}>(cross = sodium electron)</span></span>
+            )}
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "6px 16px", borderRadius: 14, background: `rgba(139,90,43,${0.25 * hl(W.dot)})`, transform: `scale(${1 + 0.06 * hl(W.dot)})` }}>
             <svg width={34} height={34}><DiagramMark x={17} y={17} origin="Cl" s={12} /></svg>
-            <span><b>titik</b> = elektron klorin <span style={{ color: "#5b6385" }}>(dot = chlorine electron)</span></span>
+            {research ? (
+              <span>= elektron klorin <span style={{ color: "#5b6385" }}>(titik · dot = chlorine electron)</span></span>
+            ) : (
+              <span><b>titik</b> = elektron klorin <span style={{ color: "#5b6385" }}>(dot = chlorine electron)</span></span>
+            )}
           </div>
         </div>
       </div>
